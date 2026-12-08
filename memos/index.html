@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memos for Mac</title>
+<style>
+:root{color-scheme:light;--paper:#f6f5ee;--ink:#262d24;--moss:#34563c;--line:#c5c9bb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}main{max-width:50rem;margin:auto;padding:3rem 1.5rem}header{font-weight:650;letter-spacing:-.02em;border-bottom:1px solid var(--line);padding-bottom:.9rem}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08}h1{font-size:clamp(3rem,8vw,5.4rem);letter-spacing:-.06em;margin:2.8rem 0 1rem}h2{font-size:1.9rem;margin:0 0 1rem}.intro{font-size:1.18rem;max-width:35rem}section{border-top:1px solid var(--line);padding:1.6rem 0}a{color:var(--moss);text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:3px solid #bc681c;outline-offset:4px}.download{display:inline-block;background:var(--moss);color:white;border-radius:.45rem;padding:.65rem 1rem;text-decoration:none;font-weight:600}small{display:block;color:#535e50;margin:.7rem 0 2.2rem}audio{width:min(100%,28rem)}ol{padding-left:1.4rem}li{padding:.2rem 0}button{font:inherit;color:var(--moss);border:1px solid var(--line);background:transparent;border-radius:.4rem;cursor:pointer;padding:.2rem .6rem}.cues{display:flex;gap:.4rem;flex-wrap:wrap;margin:.45rem 0}footer{font-size:.92rem}
+</style>
+</head>
+<body><main><header>Chul-Ho Kim / Memos</header>
+<h1>Memos for Mac</h1>
+<p class="intro">Find the idea you spoke out loud. Open a report, follow a passage back to the recording, or ask a local model what connects several memos.</p>
+<p><a class="download" href="Memos-Beta-Mac.zip" download>Download Memos Beta for Mac ↓</a></p>
+<small>Apple silicon (M1 or later) · macOS 13+ · Independent tester build</small>
+<section><h2>Try the sample</h2>
+<p>Garden bells. Three rising notes with a timestamped listening guide.</p>
+<audio id="audio" controls preload="metadata" src="garden-bells.m4a" aria-label="Garden bells recording"></audio>
+<div class="cues"><button data-time="0">0:00 · Low</button><button data-time="2">0:02 · Middle</button><button data-time="4">0:04 · High</button></div>
+</section>
+<section><h2>Test it on your Mac</h2>
+<ol>
+<li>Unzip the download, move <strong>Memos Beta</strong> to Applications, and open it. This beta is ad-hoc signed. If macOS blocks the first launch and you trust this download, use <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, then confirm. If your Mac is managed, the option may be unavailable.</li>
+<li>If prompted, choose <strong>Download</strong> for the verified 26 MB runtime. Your browser opens a private reader on this Mac. Play <strong>Garden bells</strong>, open <strong>Notes</strong>, and save “I heard the high bell.” Reopen Memos Beta and check the note.</li>
+<li>In <strong>Setup → Connect Voice Memos</strong>, approve the Recordings folder. Record a new 15-second memo on the Mac, then choose <strong>Scan now</strong>. It also checks every five minutes. For a manual test, choose <strong>Open Inbox</strong> and drag in an exported M4A.</li>
+<li>Play your memo and open <strong>Transcript</strong>. Apple transcripts appear when embedded. Audio-only recordings stay playable. If you run Ollama with a local text model, try <strong>Topic lab → Freeze sources → Run on frozen sources</strong>.</li>
+</ol><p>Optional for Codex users: click <strong>Setup → Connect to Codex</strong>. Start a fresh chat and type <strong>memos</strong>. Excerpts you discuss in Codex enter that chat.</p>
+<p>Tell me your Mac model, macOS version, which step you reached, and the exact wording of the first unexpected prompt. Keep your recordings and transcripts private.</p>
+</section><footer><a href="https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src">Source and removal instructions</a> · <a href="https://support.apple.com/en-us/102445">Apple’s first-open guidance</a></footer>
+</main><script>const player=document.querySelector('audio');for(const button of document.querySelectorAll('[data-time]'))button.onclick=()=>{player.currentTime=Number(button.dataset.time);player.play().catch(()=>player.focus());};</script></body></html>

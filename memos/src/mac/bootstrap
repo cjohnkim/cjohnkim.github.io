@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+umask 077
+resources="$(cd "$(dirname "$0")" && pwd)"
+base="$HOME/Library/Application Support/Memos Beta"
+mkdir -p "$base"
+exec 2>"$base/setup.err"
+alert() {
+  /usr/bin/osascript - "$1" <<'OSA'
+on run argv
+    display alert "Memos Beta" message (item 1 of argv)
+end run
+OSA
+}
+runtime="$base/python-3.14.10/bin/python3"
+if [ ! -x "$runtime" ]; then
+  for candidate in /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+    if [ -x "$candidate" ] && "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then
+      runtime="$candidate"
+      break
+    fi
+  done
+fi
+if [ ! -x "$runtime" ]; then
+  /usr/bin/osascript -e 'display dialog "Memos needs a private Python runtime (26 MB) to open its local reader. Download it from GitHub now?" buttons {"Cancel","Download"} default button "Download" with title "Memos Beta"' >/dev/null || exit 0
+  temp="$(mktemp -d "$base/runtime.XXXXXX")"
+  trap 'rm -rf "$temp"' EXIT
+  archive=cpython-3.14.10+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz
+  if ! /usr/bin/curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error --retry 2 --max-time 300 -o "$temp/python.tgz" "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/$archive"; then
+    alert 'The Python download failed. Check your internet connection and reopen Memos Beta.'
+    exit 1
+  fi
+  actual="$(/usr/bin/shasum -a 256 "$temp/python.tgz" | /usr/bin/cut -d' ' -f1)"
+  if [ "$actual" != 3106ec6408d5b9ebbb759ca09a1206e5191223d571af57de5fb34fe8c30fa703 ]; then
+    alert 'The runtime checksum did not match. Reopen Memos Beta to retry.'
+    exit 1
+  fi
+  /usr/bin/tar -xzf "$temp/python.tgz" -C "$temp"
+  if [ ! -d "$base/python-3.14.10" ]; then mv "$temp/python" "$base/python-3.14.10"; fi
+fi
+if ! "$runtime" "$resources/install.py"; then
+  alert 'Memos could not start. Setup details are in ~/Library/Application Support/Memos Beta/setup.err.'
+  exit 1
+fi
