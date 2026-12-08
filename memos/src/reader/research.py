@@ -1,4 +1,5 @@
 """Local, portable transcript snapshots and repeatable passage-based inquiries."""
+from contextlib import closing, contextmanager
 import fcntl
 import hashlib
 import json
@@ -300,13 +301,14 @@ def topic_panel(entries):
     return write_view(STORE / "Topics.md", lines)
 
 
+@contextmanager
 def queue_db():
     path = ROOT / ".memos" / "research-jobs.sqlite3"
-    db = sqlite3.connect(path, timeout=10)
-    db.row_factory = sqlite3.Row
-    db.execute("""CREATE TABLE IF NOT EXISTS jobs
-               (id TEXT PRIMARY KEY, payload TEXT, state TEXT, result TEXT)""")
-    return db
+    with closing(sqlite3.connect(path, timeout=10)) as db, db:
+        db.row_factory = sqlite3.Row
+        db.execute("""CREATE TABLE IF NOT EXISTS jobs
+                   (id TEXT PRIMARY KEY, payload TEXT, state TEXT, result TEXT)""")
+        yield db
 
 
 def enqueue(p):
@@ -361,7 +363,14 @@ def worker():
 
 
 def start_worker():
-    threading.Thread(target=worker, name="memo-research", daemon=True).start()
+    def supervise():
+        while True:
+            try:
+                worker()
+                return  # Another process already owns the worker lock.
+            except (sqlite3.OperationalError, OSError):
+                time.sleep(5)
+    threading.Thread(target=supervise, name="memo-research", daemon=True).start()
 
 
 def dispatch(p, entries, title):

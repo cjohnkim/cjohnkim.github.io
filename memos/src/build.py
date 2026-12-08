@@ -23,7 +23,7 @@ def app(path, name, executable, identifier):
     (contents / "MacOS").mkdir(parents=True)
     (contents / "Info.plist").write_bytes(plistlib.dumps(dict(
         CFBundleName=name, CFBundleIdentifier=identifier, CFBundleExecutable=executable,
-        CFBundlePackageType="APPL", CFBundleVersion="1", CFBundleShortVersionString="0.1",
+        CFBundlePackageType="APPL", CFBundleVersion="2", CFBundleShortVersionString="0.1.1",
         LSMinimumSystemVersion="13.0", NSHighResolutionCapable=True)))
     return contents
 

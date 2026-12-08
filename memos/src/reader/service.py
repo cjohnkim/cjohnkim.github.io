@@ -93,7 +93,10 @@ def setup(data):
 def scanner():
     while True:
         wake.clear()
-        subprocess.run([sys.executable, str(CODE / "scripts/memos.py"), "scan"])
+        try:
+            subprocess.run([sys.executable, str(CODE / "scripts/memos.py"), "scan"], check=True)
+        except (OSError, subprocess.CalledProcessError) as exc:
+            print(f"Scan failed; will retry: {exc}", file=sys.stderr, flush=True)
         wake.wait(300)
 
 
