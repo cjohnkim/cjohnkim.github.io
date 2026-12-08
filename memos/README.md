@@ -1,8 +1,10 @@
 # Try Memos for Mac
 
+[**Try one recording in your browser**](https://cjohnkim.com/memos/try/) — play the sample, choose an exported recording, and save a note on this device. No install.
+
 [**Download Memos Beta for Mac ↓**](https://github.com/cjohnkim/cjohnkim.github.io/raw/refs/heads/main/memos/Memos-Beta-Mac.zip)
 
-Apple silicon (M1 or later), macOS 13 or newer. Allow about 10 minutes. This is a tester build with an ad-hoc signature.
+Apple silicon (M1 or later), macOS 13 or newer. Allow about 10 minutes. This is a tester build with an ad-hoc signature. Chrome may flag the new archive as an uncommon download. The browser trial also works without downloading the app.
 
 1. Unzip, move **Memos Beta** to Applications, and open it. If macOS blocks it and you trust the download, go to **System Settings → Privacy & Security → Open Anyway**, then confirm. If prompted, approve a 26 MB runtime download.
 2. In the local reader, play **Garden bells**, click **Notes**, and save “I heard the high bell.” Reopen Memos Beta and check the note is there.
