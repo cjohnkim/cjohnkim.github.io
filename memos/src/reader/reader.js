@@ -408,3 +408,44 @@ $('noteForm').onsubmit=async event=>{
   try{await api('note',{id:doc.id,turns:[{speaker:'You',text:$('noteText').value}]});$('noteText').value='';await refreshNotes();}
   catch(e){fail(e);}
 };
+
+let listeningMix=null;
+const mixPlayer=$('remixPlayer');
+function mixClip(){
+  if(!listeningMix)return null;
+  return [...listeningMix.clips].reverse().find(c=>c.offset<=mixPlayer.currentTime)||listeningMix.clips[0];
+}
+function mixSourceTime(c){return Math.min(c.end,c.start+Math.max(0,mixPlayer.currentTime-c.offset));}
+function mixPosition(){
+  const c=mixClip();if(!c)return;
+  $('remixPosition').textContent='Remix '+time(mixPlayer.currentTime)+' / '+time(listeningMix.duration)+' · '+c.title+' · Source '+time(mixSourceTime(c))+' / '+time(c.duration);
+  [...$('remixList').children].forEach((b,i)=>b.setAttribute('aria-current',listeningMix.clips[i]===c?'true':'false'));
+}
+mixPlayer.ontimeupdate=mixPosition;
+$('remixOpen').onclick=()=>{$('remixDialog').showModal();};
+$('remixClose').onclick=()=>$('remixDialog').close();
+$('remixDialog').onclose=()=>mixPlayer.pause();
+$('remixForm').onsubmit=async e=>{
+  e.preventDefault();
+  const submit=e.submitter||$('remixForm').querySelector('button');
+  if(submit.disabled)return;
+  submit.disabled=true;mixPlayer.pause();await api('pause');
+  $('remixStatus').textContent='Finding passages and assembling audio…';
+  try{
+    const mix=await api('remix',{prompt:$('remixPrompt').value});
+    listeningMix=mix;mixPlayer.src='/mix-audio?key='+encodeURIComponent(mix.key);
+    $('remixList').replaceChildren(...mix.clips.map(c=>{
+      const b=el('button',time(c.offset)+' · '+c.title+' · '+time(c.start)+'–'+time(c.end));
+      b.title=c.text;b.onclick=()=>{mixPlayer.currentTime=c.offset;mixPlayer.play().catch(fail);};return b;
+    }));
+    $('remixFlag').disabled=false;mixPosition();
+    $('remixStatus').textContent=mix.clips.length+' excerpts · '+time(mix.duration);
+    if($('remixDialog').open)await mixPlayer.play().catch(()=>{});
+  }catch(err){$('remixStatus').textContent=err.message;}
+  finally{submit.disabled=false;}
+};
+$('remixFlag').onclick=async()=>{
+  const c=mixClip();if(!c)return;
+  try{const f=await api('flag',{id:c.memo,position:mixSourceTime(c)});$('remixStatus').textContent='Flagged '+time(f.start)+' · '+f.label;}
+  catch(err){$('remixStatus').textContent=err.message;}
+};

@@ -33,3 +33,9 @@ rm -f "$HOME/Library/LaunchAgents/io.github.cjohnkim.memos-beta.plist"
 ```
 
 Move Memos Beta.app to the Trash. The library and your notes remain under `~/Library/Application Support/Memos Beta/Library`. You can archive that folder before removing the Memos Beta support folder. If you opted into Codex, remove the Memos Beta skill from `~/.agents/skills/memos` after checking that it still belongs to this app.
+
+## Listening across recordings
+
+In the terminal panel, choose **Remix…** or press **x** and type a spoken topic. From a topic's memo list the search is scoped to that group. From the library it searches across recordings. The reader ranks transcript matches, selects distinct passages, then arranges them by recording date and source time. **Play remix** assembles one local audio file with 12 ms edge fades. Click a row to jump inside it. **Source** opens the original recording at the current instant. **f** saves an auto-labeled flag in the original memo. On Recording, use **[** and **]** or click **Prev** and **Next** to jump between moments.
+
+The Mac's local browser reader also has **Remix**. Enter a topic, choose **Build remix**, and use the audio scrubber or click an excerpt. The source clock and flag button follow the passage currently playing.

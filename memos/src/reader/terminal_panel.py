@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Mouse-driven memo reader for an iTerm split beside Codex."""
+from bisect import bisect_right
+from concurrent.futures import ThreadPoolExecutor
 import curses
 import os
 import re
@@ -12,6 +14,7 @@ from datetime import datetime
 
 import reader
 import research
+import remix
 
 
 def clock(seconds):
@@ -33,10 +36,19 @@ class Panel:
         self.targets = {}
         self.rows = []
         self.player = None
+        self.timeline = []
+        self.starts = []
+        self.follow_playhead = True
+        self.pending_time = None
         self.position = 0
         self.started = None
         self.message = ""
         self.link_style = curses.A_UNDERLINE
+        self.mix = None
+        self.mix_path = None
+        self.render_future = None
+        self.mix_seek = None
+        self.renderer = ThreadPoolExecutor(max_workers=1)
         self.last_chat_focus = None
         self.refresh()
 
@@ -48,6 +60,10 @@ class Panel:
     def focus(self):
         record = dict(groups=[self.group] if self.group else [], view=self.view,
                       surface="terminal", selected_at=datetime.now().astimezone().isoformat())
+        if self.mix and self.view == "Remix":
+            clip = self.mix["clips"][self.mix_index()]
+            record.update(key=self.mix["key"], id=clip["memo"], title=clip["title"],
+                          position=round(self.source_time(),2))
         if self.memo:
             record.update(id=self.memo["id"], title=self.memo["title"])
             if self.view == "Recording":
@@ -60,6 +76,10 @@ class Panel:
             return
         self.last_chat_focus = focus
         self.refresh()
+        if focus.get("view") == "Remix":
+            self.open_mix(reader.dispatch(dict(action="remix",key=focus["key"])))
+            return
+        self.mix = self.mix_seek = None
         memo_id = focus.get("id")
         if memo_id and memo_id not in self.entries:
             self.message = "The selected recording is no longer in the library."
@@ -68,12 +88,42 @@ class Panel:
             self.stop()
         self.memo = reader.document(self.entries[memo_id]) if memo_id else None
         self.group = next((g for g in focus.get("groups", []) if g in self.groups), None)
+        self.load_moments()
         self.view = focus["view"]
         self.reset_selection()
         self.message = ""
 
     def elapsed(self):
         return self.position + (time.monotonic() - self.started if self.started is not None else 0)
+
+    def load_moments(self):
+        self.timeline = []
+        if self.memo:
+            for seg in self.memo["segments"]:
+                text = " ".join(seg["text"].split())
+                if text:
+                    self.timeline.append((seg["start"], False, text))
+            for item in reader.flags(self.memo["id"]):
+                self.timeline.append((item["start"], True, item["label"]))
+        self.timeline.sort(key=lambda item: (item[0], item[1]))
+        self.starts = [item[0] for item in self.timeline]
+        self.follow_playhead = True
+        self.pending_time = None
+
+    def jump(self, step):
+        if not self.starts:
+            self.message = "No marked moments yet. Press f while listening."
+            return
+        current = max(0, bisect_right(self.starts, self.elapsed() + 0.01) - 1)
+        target = max(0, min(len(self.starts)-1, current+step))
+        self.play(self.starts[target])
+
+    def flag(self):
+        position = min(self.elapsed(), self.memo["duration"])
+        item = reader.flag_moment(self.entries[self.memo["id"]], position)
+        self.load_moments()
+        self.pending_time = item["start"]
+        self.message = "Flagged " + clock(item["start"]) + " · " + item["label"]
 
     def stop(self):
         if self.player and self.player.poll() is None:
@@ -87,7 +137,7 @@ class Panel:
         self.player = self.started = None
         self.position = 0
 
-    def play(self, start=None):
+    def start_audio(self, audio, duration, start=None):
         if self.player and self.player.poll() is None and start is None:
             if self.started is None:
                 os.kill(self.player.pid, signal.SIGCONT)
@@ -98,20 +148,128 @@ class Panel:
                 self.started = None
         else:
             self.stop()
-            audio = reader.dispatch(dict(action="audio", id=self.memo["id"]))
             from paths import MEDIA
-            self.position = max(0, min(start or 0, self.memo["duration"] - 0.1))
+            self.position = max(0, min(start or 0, max(0,duration-0.05)))
             self.player = subprocess.Popen([MEDIA, "play", audio, str(self.position)], stdin=subprocess.DEVNULL,
                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             self.started = time.monotonic()
+
+    def play(self, start=None):
+        audio = reader.dispatch(dict(action="audio", id=self.memo["id"]))
+        self.start_audio(audio, self.memo["duration"], start)
         if self.view != "Recording":
             self.view = "Recording"
             self.reset_selection()
+        if start is not None or self.cursor < 0:
+            self.follow_playhead = True
+            self.pending_time = self.position
         self.focus()
+
+    def open_mix(self, mix):
+        self.stop()
+        self.memo = None
+        self.mix, self.view = mix, "Remix"
+        self.mix_path = self.mix_seek = None
+        self.render_future = None
+        self.reset_selection()
+        self.follow_playhead = True
+        self.focus()
+
+    def prompt_mix(self):
+        h,w = self.screen.getmaxyx()
+        label = "Remix topic: "
+        chars = []
+        self.screen.timeout(-1)
+        curses.curs_set(1)
+        try:
+            while True:
+                self.screen.move(h-1,0)
+                self.screen.clrtoeol()
+                visible = max(1,w-len(label)-2)
+                self.screen.addnstr(h-1,0,label+"".join(chars[-visible:]),w-1)
+                self.screen.refresh()
+                key = self.screen.get_wch()
+                if key in ("\n","\r",curses.KEY_ENTER):
+                    break
+                if key == "\x1b":
+                    return
+                if key in ("\x7f","\b",curses.KEY_BACKSPACE):
+                    if chars: chars.pop()
+                elif isinstance(key,str) and key.isprintable() and len(chars)<1000:
+                    chars.append(key)
+        finally:
+            curses.curs_set(0)
+            self.screen.timeout(350)
+        prompt = "".join(chars).strip()
+        if not prompt:
+            return
+        self.open_mix(remix.select(prompt, self.entries.values(),
+                                   self.groups.get(self.group) if self.group else None))
+
+    def mix_index(self):
+        return max(0,bisect_right([c["offset"] for c in self.mix["clips"]],self.elapsed()+0.001)-1)
+
+    def source_time(self):
+        clip = self.mix["clips"][self.mix_index()]
+        return min(clip["end"],clip["start"]+max(0,self.elapsed()-clip["offset"]))
+
+    def play_mix(self, index=None):
+        start = self.mix["clips"][index]["offset"] if index is not None else None
+        if self.mix_path:
+            self.start_audio(self.mix_path,self.mix["duration"],start)
+            self.follow_playhead = True
+            self.focus()
+            return
+        self.mix_seek = start or 0
+        if self.render_future is None:
+            self.render_future = self.renderer.submit(remix.render,self.mix["key"])
+        self.message = "Assembling continuous audio…"
+
+    def poll_mix(self):
+        if self.view != "Remix" or not self.render_future or not self.render_future.done():
+            return
+        future,self.render_future = self.render_future,None
+        try:
+            self.mix_path = str(future.result())
+            self.start_audio(self.mix_path,self.mix["duration"],self.mix_seek)
+            self.message = ""
+            self.follow_playhead = True
+            self.focus()
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            self.message = str(exc)
 
     def navigate(self, action):
         kind, value = action
         self.message = ""
+        if kind == "newmix":
+            self.prompt_mix()
+            return
+        if kind == "mixclip":
+            self.play_mix(value)
+            return
+        if kind == "mixsource":
+            clip = self.mix["clips"][self.mix_index()]
+            pos = self.source_time()
+            self.navigate(("memo",clip["memo"]))
+            self.play(pos)
+            return
+        if kind == "flag":
+            if self.view == "Remix":
+                clip = self.mix["clips"][self.mix_index()]
+                item = reader.flag_moment(self.entries[clip["memo"]],self.source_time())
+                self.message = "Flagged "+clock(item["start"])+" in "+clip["title"]
+            else:
+                self.flag()
+            return
+        if kind == "jump":
+            if self.view == "Remix":
+                self.play_mix(max(0,min(len(self.mix["clips"])-1,self.mix_index()+value)))
+            else:
+                self.jump(value)
+            return
+        if kind == "moment":
+            self.play(self.timeline[value][0])
+            return
         if kind == "play":
             self.play(value)
             return
@@ -128,6 +286,7 @@ class Panel:
             doc = reader.dispatch(dict(action="open", id=value))
             self.stop()
             self.memo, self.view = doc, "Report"
+            self.load_moments()
         elif kind == "view":
             self.view = value
             if value in ("Topics", "Memos"):
@@ -136,12 +295,17 @@ class Panel:
                 if value == "Topics":
                     self.group = None
                     self.refresh()
+        if self.view != "Remix":
+            self.mix = self.mix_seek = None
+            self.render_future = None
         self.reset_selection()
         self.focus()
 
     def back(self):
         if self.memo:
             self.navigate(("view", "Memos"))
+        elif self.view == "Remix":
+            self.navigate(("view","Memos"))
         elif self.view == "Memos":
             self.navigate(("view", "Topics"))
 
@@ -163,6 +327,12 @@ class Panel:
                 if key in ids:
                     add(reader.memos.title(entry), ("memo", key), curses.A_BOLD)
                     add(entry["recorded_at"][:10] + "  ·  " + clock(entry["duration_seconds"]), ("memo", key), link_prefix="")
+        elif self.view == "Remix":
+            active = self.mix_index()
+            for i,clip in enumerate(self.mix["clips"]):
+                label = ("▶ " if i==active else "")+clock(clip["offset"])+"  "+clip["title"]
+                add(label,("mixclip",i),curses.A_BOLD)
+                add(clock(clip["start"])+"–"+clock(clip["end"])+"  "+textwrap.shorten(clip["text"],max(30,width*2),placeholder="…"),("mixclip",i),link_prefix="")
         elif self.view == "Report":
             for line in self.memo["report"].splitlines():
                 if line.startswith("# ") or ("../raw/" in line and ".raw.md" in line):
@@ -192,12 +362,14 @@ class Panel:
             if not self.rows:
                 add("No transcript available.")
         else:
-            add(self.memo["name"] or self.memo["title"])
-            add(f"{clock(self.elapsed())} / {clock(self.memo['duration'])}")
-            verb = "Pause" if self.started is not None else "Play"
-            add(verb, ("play", None), curses.A_BOLD)
-            add("Back 15 seconds", ("seek", -15))
-            add("Forward 15 seconds", ("seek", 15))
+            active = bisect_right(self.starts, self.elapsed()+0.01)-1
+            for i,(stamp,flag,label) in enumerate(self.timeline):
+                prefix = ("▶ " if i == active else "") + ("⚑ " if flag else "") + clock(stamp)
+                excerpt = textwrap.shorten(label, width=max(32, width*2-14), placeholder="…")
+                add(prefix + "  " + excerpt, ("moment", i),
+                    curses.A_BOLD if i == active or flag else 0, link_prefix=prefix)
+            if not self.timeline:
+                add("Press f at any point to mark your first moment.")
 
     def reset_selection(self):
         self.offset = 0
@@ -205,6 +377,9 @@ class Panel:
         self.menu_index = None
 
     def menu(self):
+        if self.view == "Remix":
+            return [("‹ Memos",("view","Memos")),("Ⅱ Pause" if self.started is not None else "▶ Play remix",("mixclip",None)),
+                    ("Source",("mixsource",None)),("New remix",("newmix",None))]
         if self.memo:
             tabs = [("‹ Memos",("view","Memos"))]+[(v,("view",v)) for v in ("Report","Transcript","Recording","Notes")]
             if self.view != "Recording":
@@ -213,7 +388,9 @@ class Panel:
             tabs = [("‹ Topics",("view","Topics"))]
         else:
             tabs = [(label,("layer",layer)) for label,layer in (("Threads","Thread"),("Tags","Tag"),("Collections","Collection"))]
-        return tabs
+        if self.view == "Recording" and self.memo:
+            tabs.append(("Ⅱ Pause" if self.started is not None else "▶ Play", ("play", None)))
+        return tabs + [("Remix…",("newmix",None))]
 
     def current_tab(self, tabs):
         return next((i for i, (_, action) in enumerate(tabs)
@@ -225,6 +402,7 @@ class Panel:
         self.menu_index = (index + step) % len(tabs)
 
     def move_item(self, step):
+        self.follow_playhead = False
         if self.menu_index is not None:
             if step < 0:
                 return
@@ -283,12 +461,58 @@ class Panel:
             paint(y,x,label,style,action)
             x+=len(label)+2
         heading=self.memo["title"] if self.memo else (self.group.split("/",1)[1] if self.group else ("All recordings" if self.view=="Memos" else "Choose a topic"))
-        for line in textwrap.wrap(heading,max(4,w-2)):
+        if self.view == "Remix":
+            heading = self.mix["prompt"]
+        for line in textwrap.wrap(heading,max(4,w-2))[:2]:
             y+=1
             paint(y,1,line,curses.A_BOLD)
+        if self.memo and self.view == "Recording":
+            pos = min(self.elapsed(), self.memo["duration"])
+            duration = self.memo["duration"]
+            y += 1
+            paint(y,1,clock(pos)+" / "+clock(duration),curses.A_BOLD)
+            bar = max(1, min(48,w-3))
+            head = min(bar-1, int((bar-1)*pos/max(duration,0.001)))
+            y += 1
+            paint(y,1,"━"*head+"●"+"─"*(bar-head-1),curses.A_BOLD)
+            for i in range(bar):
+                self.targets[y,1+i] = ("play", duration*i/max(1,bar-1))
+            x=1
+            y+=1
+            for label, action in [("↑ Prev",("jump",-1)),("↓ Next",("jump",1)),
+                                  ("⚑ Flag",("flag",None)),("−15s",("seek",-15)),("+15s",("seek",15))]:
+                if x+len(label)>=w and x>1:
+                    y+=1
+                    x=1
+                paint(y,x,label,self.link_style,action)
+                x+=len(label)+2
+        if self.view == "Remix":
+            clip=self.mix["clips"][self.mix_index()]
+            for label in (clock(self.elapsed())+" / "+clock(self.mix["duration"])+"  ·  Remix",
+                          str(self.mix_index()+1)+"/"+str(len(self.mix["clips"]))+"  "+clip["title"],
+                          "Source "+clock(self.source_time())+" / "+clock(clip["duration"])):
+                y+=1
+                paint(y,1,label,curses.A_BOLD)
+            y+=1
+            for x,label,action in [(1,"↑ Prev",("jump",-1)),(9,"↓ Next",("jump",1)),(17,"⚑ Flag",("flag",None))]:
+                paint(y,x,label,self.link_style,action)
         self.top=y+2
         self.page=max(1,h-self.top-1)
         self.build(w)
+        if self.view == "Recording" and self.timeline and self.follow_playhead and self.menu_index is None:
+            position = self.elapsed() if self.pending_time is None else self.pending_time
+            self.pending_time = None
+            index = max(0,bisect_right(self.starts,position+0.01)-1)
+            target = next((i for i,row in enumerate(self.rows) if row[1] == ("moment",index)),0)
+            self.cursor = target
+            if not self.offset <= target < self.offset+self.page:
+                self.offset = max(0,target-self.page//2)
+        if self.view == "Remix" and self.follow_playhead and self.menu_index is None:
+            active=self.mix_index()
+            target=next((i for i,row in enumerate(self.rows) if row[1]==("mixclip",active)),0)
+            self.cursor=target
+            if not self.offset <= target < self.offset+self.page:
+                self.offset=max(0,target-self.page//2)
         self.offset=max(0,min(self.offset,len(self.rows)-self.page))
         if self.cursor >= 0:
             self.cursor=max(self.offset,min(self.cursor,self.offset+self.page-1,max(0,len(self.rows)-1)))
@@ -303,7 +527,8 @@ class Panel:
                     paint(row,0,"›",curses.A_BOLD)
                 for col in range(w):
                     self.targets[row,col]=act
-        paint(h-1,0,self.message or "←→ menu · ↑↓ items · Enter open · Esc back",curses.A_DIM)
+        hint = "↑↓ select · Enter play · [ ] jump · f flag" if self.view=="Recording" else "←→ menu · ↑↓ items · Enter open · Esc back"
+        paint(h-1,0,self.message or hint,curses.A_DIM)
         win.refresh()
 
     def run(self):
@@ -323,18 +548,24 @@ class Panel:
         self.screen.timeout(350)
         while True:
             self.follow_chat()
+            self.poll_mix()
             if self.player and self.player.poll() is not None:
                 if self.player.returncode:
                     self.message = "Playback failed. Open another recording or try again."
+                duration=(self.mix if self.view=="Remix" else self.memo)["duration"]
+                self.position=min(self.elapsed(),duration) if self.player.returncode else duration
                 self.player=self.started=None
-                self.position=0
             self.draw()
             key=self.screen.getch()
             try:
                 if key==curses.KEY_MOUSE:
                     _,x,y,_,state=curses.getmouse()
-                    if state & getattr(curses,"BUTTON4_PRESSED",0): self.offset-=3
-                    elif state & getattr(curses,"BUTTON5_PRESSED",0): self.offset+=3
+                    if state & getattr(curses,"BUTTON4_PRESSED",0):
+                        self.follow_playhead=False
+                        self.offset-=3
+                    elif state & getattr(curses,"BUTTON5_PRESSED",0):
+                        self.follow_playhead=False
+                        self.offset+=3
                     elif state & (curses.BUTTON1_CLICKED | curses.BUTTON1_PRESSED) and (y,x) in self.targets:
                         self.navigate(self.targets[y,x])
                 elif key in (curses.KEY_LEFT,curses.KEY_RIGHT):
@@ -343,6 +574,7 @@ class Panel:
                     self.move_item(1 if key==curses.KEY_DOWN else -1)
                 elif key in (curses.KEY_NPAGE,curses.KEY_PPAGE):
                     self.menu_index = None
+                    self.follow_playhead=False
                     self.offset+=self.page*(1 if key==curses.KEY_NPAGE else -1)
                 elif key in (10,13,curses.KEY_ENTER):
                     if self.menu_index is not None:
@@ -351,12 +583,17 @@ class Panel:
                         self.navigate(action)
                     elif 0 <= self.cursor < len(self.rows) and self.rows[self.cursor][1]:
                         self.navigate(self.rows[self.cursor][1])
-                elif key==27 and self.memo and self.menu_index is None:
+                elif key==27 and (self.memo or self.mix) and self.menu_index is None:
                     self.menu_index = self.current_tab(self.menu())
                 elif key in (27,curses.KEY_BACKSPACE):
                     self.back()
                 elif key in (ord("r"),ord("t"),ord("a"),ord("n")) and self.memo:
                     self.navigate(("view",{ord("r"):"Report",ord("t"):"Transcript",ord("a"):"Recording",ord("n"):"Notes"}[key]))
+                elif key in (ord("x"),ord("X")): self.prompt_mix()
+                elif key==ord("f") and self.view in ("Recording","Remix"): self.navigate(("flag",None))
+                elif key in (ord("["),ord("]")) and self.view in ("Recording","Remix"):
+                    self.navigate(("jump",1 if key==ord("]") else -1))
+                elif key==32 and self.view=="Remix": self.play_mix()
                 elif key==32 and self.memo: self.play()
                 elif key==ord("q"): return
             except (ValueError, OSError, curses.error) as exc:
@@ -369,6 +606,7 @@ def main(screen):
         panel.run()
     finally:
         panel.stop()
+        panel.renderer.shutdown(wait=False,cancel_futures=True)
 
 
 if __name__=="__main__":

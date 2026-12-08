@@ -20,3 +20,4 @@
 .recordingLinks{max-height:13rem;overflow:auto;margin-bottom:.7rem}
 #topicBack{max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #setupStatus,#noteList p{white-space:pre-wrap}#notesDialog textarea{width:100%;box-sizing:border-box;font:inherit}#noteList{max-height:40vh;overflow:auto}
+#remixDialog{width:min(560px,90vw)}#remixForm label,#remixForm input,#remixPlayer{display:block;width:100%;box-sizing:border-box}#remixForm input{margin:5px 0 10px;padding:.55em}#remixList{max-height:34vh;overflow:auto}#remixList button{display:block;width:100%;text-align:left;margin:4px 0}#remixList button[aria-current=true]{font-weight:bold;border-color:var(--accent)}

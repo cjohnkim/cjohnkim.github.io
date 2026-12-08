@@ -201,6 +201,42 @@ def answer(params, e, entries):
                     blocks=[dict(text=r["text"],refs=[i]) for i,r in enumerate(refs[:4])])
 
 
+def flags(memo_id):
+    return load(ROOT / "Library" / "Flags" / (memo_id + ".json"), [])
+
+
+def flag_moment(entry, position):
+    if isinstance(position, bool) or not isinstance(position, (int, float)) or not math.isfinite(position):
+        raise ValueError("Choose a time in the recording.")
+    if not 0 <= position <= entry["duration_seconds"]:
+        raise ValueError("Choose a time in the recording.")
+    position = round(position, 2)
+    label = None
+    for segment in segments(entry):
+        if segment["start"] <= position < segment["end"]:
+            words = segment["text"].split()
+            if words:
+                fraction = (position - segment["start"]) / (segment["end"] - segment["start"])
+                start = max(0, min(len(words)-9, int(len(words)*fraction)-2))
+                label = " ".join(words[start:start+9])
+            break
+    path = ROOT / "Library" / "Flags" / (entry["id"] + ".json")
+    lock = ROOT / ".memos" / "flags.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("a") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        items = flags(entry["id"])
+        for item in items:
+            if abs(item["start"] - position) < 0.5:
+                return item
+        minute, second = divmod(int(position), 60)
+        item = dict(id=uuid.uuid4().hex, memo=entry["id"], start=position,
+                    label=label or f"Moment at {minute}:{second:02d}",
+                    created=datetime.now().astimezone().isoformat())
+        memos.write(path, sorted(items + [item], key=lambda f: f["start"]))
+        return item
+
+
 def memo_notes(memo_id):
     return load(ROOT / "Library" / "Notes" / (memo_id + ".json"), [])
 
@@ -250,6 +286,16 @@ def saved(action, p, entry):
 
 def dispatch(p):
     action=p["action"]
+    if action=="remix":
+        import remix
+        import research
+        if p.get("key"):
+            mix = dict(research.read("remixes", p["key"]), key=p["key"])
+        else:
+            mix = remix.select(p.get("prompt", ""), catalog(), p.get("ids"))
+        if p.get("select"):
+            memos.write(ROOT/".memos/reader-focus.json", dict(surface="chat",view="Remix",key=mix["key"],selected_at=datetime.now().astimezone().isoformat()))
+        return mix
     if action=="focus":
         return load(ROOT/".memos/reader-focus.json", None)
     if action=="browse":
@@ -283,6 +329,8 @@ def dispatch(p):
         return doc
     if action=="note": return add_note(e, p.get("turns"))
     if action=="notes": return memo_notes(e["id"])
+    if action=="flags": return flags(e["id"])
+    if action=="flag": return flag_moment(e, p.get("position"))
     if action=="audio": return str((ROOT/"raw"/e["source_filename"]).resolve(strict=True))
     if action=="ask": return answer(p,e,entries)
     if action=="sources": return sources(p,e,entries)

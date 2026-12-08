@@ -103,7 +103,17 @@ def scanner():
 def main():
     os.umask(0o077)
     initialize()
-    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+    lock = (ROOT / ".memos/service.lock").open("a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return
+    previous = reader.load(ROOT / ".memos/endpoint.json", {})
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1",int(previous.get("port",0))), Handler)
+    except OSError:
+        server = ThreadingHTTPServer(("127.0.0.1",0), Handler)
+    with server:
         reader.memos.write(ROOT / ".memos/endpoint.json", {"port":server.server_port, "pid":os.getpid(), "build":(CODE / "BUILD").read_text().strip()})
         threading.Thread(target=scanner, daemon=True).start()
         research.start_worker()

@@ -43,9 +43,16 @@ def activate():
     domain = "gui/" + str(os.getuid())
     plist = Path.home() / "Library/LaunchAgents" / (LABEL+".plist")
     plist.parent.mkdir(parents=True, exist_ok=True)
-    spec = dict(Label=LABEL, ProgramArguments=[str(PYTHON), str(engine / "reader/service.py")],
+    serve = BASE / "serve"
+    serve_text = "#!/bin/sh\nexec "+shlex.quote(str(PYTHON))+" "+shlex.quote(str(engine/"reader/service.py"))+"\n"
+    updated = not serve.exists() or serve.read_text() != serve_text
+    staged = BASE / "serve.new"
+    staged.write_text(serve_text)
+    staged.chmod(0o700)
+    staged.replace(serve)
+    spec = dict(Label=LABEL, ProgramArguments=["/bin/sh", str(serve)],
                 EnvironmentVariables={"PATH":"/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"},
-                RunAtLoad=True, KeepAlive=True, ThrottleInterval=15,
+                RunAtLoad=True, KeepAlive={"SuccessfulExit":False}, ThrottleInterval=15,
                 StandardErrorPath=str(BASE/"service.err"))
     data = plistlib.dumps(spec)
     changed = not plist.exists() or plist.read_bytes() != data
@@ -58,8 +65,19 @@ def activate():
         staged = plist.with_suffix(".new")
         staged.write_bytes(data)
         staged.replace(plist)
+    if loaded and updated:
+        subprocess.run(["launchctl","kickstart","-k",service],check=True)
     if not loaded:
-        subprocess.run(["launchctl","bootstrap",domain,str(plist)],check=True)
+        for _ in range(12):
+            result = subprocess.run(["launchctl","bootstrap",domain,str(plist)],capture_output=True,text=True)
+            if result.returncode == 0:
+                break
+            time.sleep(0.5)
+        else:
+            # The login job may be disabled on a managed Mac. Keep the reader usable in this session.
+            with (BASE/"service.err").open("ab") as log:
+                subprocess.Popen(["/bin/sh",str(serve)],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+                                 stderr=log,start_new_session=True,env=dict(os.environ,PATH=spec["EnvironmentVariables"]["PATH"]))
     opener = build_opener(ProxyHandler({}))
     for _ in range(100):
         try:

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
-READER = ["index.html", "reader.css", "reader.js", "reader.py", "research.py", "service.py", "terminal_panel.py", "web_reader.py"]
+READER = ["index.html", "reader.css", "reader.js", "reader.py", "remix.py", "research.py", "service.py", "terminal_panel.py", "web_reader.py"]
 SCRIPTS = ["build_index.py","memo_report.py","memos.py","paths.py","local_models.py","transcribe_local.py"]
 
 
@@ -23,7 +23,7 @@ def app(path, name, executable, identifier):
     (contents / "MacOS").mkdir(parents=True)
     (contents / "Info.plist").write_bytes(plistlib.dumps(dict(
         CFBundleName=name, CFBundleIdentifier=identifier, CFBundleExecutable=executable,
-        CFBundlePackageType="APPL", CFBundleVersion="2", CFBundleShortVersionString="0.1.1",
+        CFBundlePackageType="APPL", CFBundleVersion="3", CFBundleShortVersionString="0.2",
         LSMinimumSystemVersion="13.0", NSHighResolutionCapable=True)))
     return contents
 

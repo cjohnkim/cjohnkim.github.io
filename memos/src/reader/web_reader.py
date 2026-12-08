@@ -79,13 +79,16 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= 8 * 1024 * 1024:
                 return self.send_error(413)
             data = json.loads(self.rfile.read(length))
-            if not isinstance(data, dict) or data.get("action") not in {"library","open","ask","saved","save","restore","research","note","notes","setup"}:
+            if not isinstance(data, dict) or data.get("action") not in {"library","open","ask","saved","save","restore","research","note","notes","setup","remix","flag","flags"}:
                 raise ValueError("Unknown reader action")
             if data["action"] == "setup":
                 import service
                 result = service.setup(data)
             else:
                 result = reader.dispatch(data)
+                if data["action"] == "remix":
+                    import remix
+                    remix.render(result["key"])
         except (KeyError, ValueError, TypeError, IndexError) as error:
             return self.json(400, {"error": str(error)})
         except Exception:
@@ -103,12 +106,20 @@ class Handler(BaseHTTPRequestHandler):
         if url.path in STATIC:
             file, mime = STATIC[url.path]
             return self.body(200, (ASSETS/file).read_bytes(), mime)
-        if url.path != "/audio":
+        if url.path not in ("/audio","/mix-audio"):
             return self.send_error(404)
         if self.headers.get("Sec-Fetch-Site") == "cross-site":
             return self.send_error(403)
         try:
-            path = browser_audio(parse_qs(url.query)["id"][0])
+            if url.path == "/mix-audio":
+                key = parse_qs(url.query)["key"][0]
+                if not re.fullmatch(r"[a-f0-9]{64}",key):
+                    raise ValueError("Unknown remix")
+                path = reader.ROOT / ".memos/remix-audio" / (key+".wav")
+                if not path.is_file():
+                    raise ValueError("Remix audio unavailable")
+            else:
+                path = browser_audio(parse_qs(url.query)["id"][0])
         except (ValueError, KeyError, OSError, subprocess.SubprocessError):
             return self.send_error(404)
         total = path.stat().st_size
@@ -128,7 +139,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 return
         self.send_response(HTTPStatus.PARTIAL_CONTENT if part else HTTPStatus.OK)
-        self.send_header("Content-Type", "audio/mp4")
+        self.send_header("Content-Type", "audio/wav" if url.path == "/mix-audio" else "audio/mp4")
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Length", str(end-start+1))
         if part:
