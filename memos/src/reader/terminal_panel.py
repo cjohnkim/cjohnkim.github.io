@@ -193,7 +193,9 @@ class Panel:
     def discover_story(self, prompt):
         self.open_stories()
         if not self.story_future:
-            self.story_future = self.renderer.submit(stories.discover,prompt,list(self.entries.values()))
+            ids = self.groups[self.group] if self.group else self.entries
+            entries = [self.entries[mid] for mid in ids]
+            self.story_future = self.renderer.submit(stories.discover, prompt, entries)
         self.message = "Reading scenes across recordings…"
 
     def open_mix(self, mix):
@@ -208,11 +210,15 @@ class Panel:
 
     def prompt_mix(self):
         h,w = self.screen.getmaxyx()
-        label = "Remix topic: "
+        label = "> "
         chars = []
         self.screen.timeout(-1)
         curses.curs_set(1)
         try:
+            if h >= 2:
+                self.screen.move(h-2,0)
+                self.screen.clrtoeol()
+                self.screen.addnstr(h-2,0,"What would you like to hear?  Enter to create · Esc to cancel",w-1)
             while True:
                 self.screen.move(h-1,0)
                 self.screen.clrtoeol()
@@ -235,10 +241,7 @@ class Panel:
         if not prompt:
             return
         if re.search(r"\bstor(?:y|ies)\b",prompt,re.I):
-            if stories.shelf() and re.search(r"\b(all|good|best)\b",prompt,re.I):
-                self.open_stories()
-            else:
-                self.discover_story(prompt)
+            self.discover_story(prompt)
             return
         self.open_mix(remix.select(prompt, self.entries.values(),
                                    self.groups.get(self.group) if self.group else None))
@@ -438,10 +441,10 @@ class Panel:
 
     def menu(self):
         if self.view == "Stories":
-            return [("‹ Memos",("view","Memos")),("New story",("discover",None))]
+            return [("‹ Memos",("view","Memos")),("New story",("discover",None)),("Make a remix",("newmix",None))]
         if self.view == "Remix":
             return [("‹ Memos",("view","Memos")),("Ⅱ Pause" if self.started is not None else "▶ Play remix",("mixclip",None)),
-                    ("Source",("mixsource",None)),("New remix",("newmix",None))]
+                    ("Source",("mixsource",None)),("Make a remix",("newmix",None))]
         if self.memo:
             tabs = [("‹ Memos",("view","Memos"))]+[(v,("view",v)) for v in ("Report","Transcript","Recording","Notes")]
             if self.view != "Recording":
@@ -452,7 +455,7 @@ class Panel:
             tabs = [(label,("layer",layer)) for label,layer in (("Threads","Thread"),("Tags","Tag"),("Collections","Collection"))]
         if self.view == "Recording" and self.memo:
             tabs.append(("Ⅱ Pause" if self.started is not None else "▶ Play", ("play", None)))
-        return tabs + [("Remix…",("newmix",None)),("Stories",("stories",None))]
+        return tabs + [("Make a remix",("newmix",None)),("Stories",("stories",None))]
 
     def current_tab(self, tabs):
         return next((i for i, (_, action) in enumerate(tabs)

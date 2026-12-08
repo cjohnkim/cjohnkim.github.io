@@ -1,16 +1,18 @@
-# Try Memos for Mac
+# Memos for Mac
 
-[**Try one recording in your browser**](https://cjohnkim.com/memos/try/) — play the sample, choose an exported recording, and save a note on this device. No install.
+Memos turns your Voice Memos into a searchable library. A remix plays excerpts from different recordings as one continuous track. Each excerpt links back to the moment you recorded it.
 
-[**Download Memos Beta for Mac ↓**](https://github.com/cjohnkim/cjohnkim.github.io/raw/refs/heads/main/memos/Memos-Beta-Mac.zip)
+1. **Open Memos.** Download the Apple silicon beta, unzip it, move **Memos Beta** to Applications and open it. Play **Garden bells** to try the sample. [Download and first-open instructions](https://cjohnkim.com/memos/)
+2. **Add a recording.** Choose **Setup → Connect Voice Memos** to import new recordings as they sync to your Mac. For an older memo, drag its exported M4A into **Setup → Open Inbox**.
+3. **Make a remix.** Click **Make a remix**, type “Bring together the parts about the bell,” and press Enter. Click an excerpt to jump there. Try words you remember saying in any transcribed recording.
+4. **Ask from chat.** Choose **Setup → Connect to Codex**, start a fresh chat, and type `memos`. Try “Make a remix of the rehearsal moments” or “Find me a story across my recordings.” Excerpts you discuss become part of that chat.
 
-Apple silicon (M1 or later), macOS 13 or newer. Allow about 10 minutes. This is a tester build with an ad-hoc signature. Chrome may flag the new archive as an uncommon download. The browser trial also works without downloading the app.
+To listen beside chat, run this in a second terminal pane. Select a topic to narrow the remix, press **x** to create it, and choose **Play remix**. Press **f** to flag the current moment.
 
-1. Unzip, move **Memos Beta** to Applications, and open it. If macOS blocks it and you trust the download, go to **System Settings → Privacy & Security → Open Anyway**, then confirm. If prompted, approve a 26 MB runtime download.
-2. In the local reader, play **Garden bells**, click **Notes**, and save “I heard the high bell.” Reopen Memos Beta and check the note is there.
-3. Click **Setup → Connect Voice Memos** and approve the Recordings folder. Record a fresh 15-second memo on the Mac. Click **Setup → Scan now**. After processing, refresh the reader and play your recording. You can also drop an exported M4A into **Setup → Open Inbox**.
-4. If the recording has an Apple transcript, open **Transcript** and try a timestamp. Choose **Remix**, enter words you spoke, and play matching excerpts as one recording. If you already use Ollama, try a question in **Topic lab**. If you already use Codex, click **Setup → Connect to Codex** and type **memos** in a new chat.
+```sh
+"$HOME/Library/Application Support/Memos Beta/memos" panel
+```
 
-Send back your Mac model, macOS version, which step worked, and the text of any unexpected prompt. No recordings or transcripts needed.
+**Notes** saves your observations. **Topic lab** compares prompts and local Ollama models on the same transcripts.
 
-[Listen to the public sample](garden-bells.m4a) · [Build and removal instructions](src/README.md)
+[Try one recording in your browser](https://cjohnkim.com/memos/try/) · [Build, local model setup, and removal](src/DEVELOPMENT.md)
