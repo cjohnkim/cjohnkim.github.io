@@ -79,12 +79,14 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= 8 * 1024 * 1024:
                 return self.send_error(413)
             data = json.loads(self.rfile.read(length))
-            if not isinstance(data, dict) or data.get("action") not in {"library","open","ask","saved","save","restore","research","note","notes","setup","remix","flag","flags"}:
+            if not isinstance(data, dict) or data.get("action") not in {"library","open","ask","saved","save","restore","research","note","notes","setup","remix","flag","flags","story"}:
                 raise ValueError("Unknown reader action")
             if data["action"] == "setup":
                 import service
                 result = service.setup(data)
             else:
+                if data["action"] == "story" and data.get("op") not in ("list","discover"):
+                    raise ValueError("Unsupported story action")
                 result = reader.dispatch(data)
                 if data["action"] == "remix":
                     import remix
@@ -103,6 +105,20 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path == "/health":
             return self.json(200, {"build": (ASSETS.parent / "BUILD").read_text().strip()})
+        listen = re.fullmatch(r"/listen/([0-9a-f]{64})/?",url.path)
+        if listen:
+            import remix
+            from listening_page import page
+            try:
+                key = listen[1]
+                try:
+                    data = research.read("remixes", key)
+                    remix.render(key)
+                except FileNotFoundError:
+                    data = json.loads((remix.LINKS/(key+".json")).read_text())
+                return self.body(200, page(data, key), "text/html; charset=utf-8")
+            except (ValueError,OSError,subprocess.SubprocessError):
+                return self.send_error(404, "This mix could not be opened")
         if url.path in STATIC:
             file, mime = STATIC[url.path]
             return self.body(200, (ASSETS/file).read_bytes(), mime)
@@ -116,6 +132,9 @@ class Handler(BaseHTTPRequestHandler):
                 if not re.fullmatch(r"[a-f0-9]{64}",key):
                     raise ValueError("Unknown remix")
                 path = reader.ROOT / ".memos/remix-audio" / (key+".wav")
+                if not path.is_file():
+                    import remix
+                    path = remix.LINKS/(key+".wav")
                 if not path.is_file():
                     raise ValueError("Remix audio unavailable")
             else:

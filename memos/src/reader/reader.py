@@ -286,6 +286,17 @@ def saved(action, p, entry):
 
 def dispatch(p):
     action=p["action"]
+    if action=="story":
+        import stories
+        op = p.get("op","list")
+        if op=="list": return stories.shelf()
+        if op=="survey": return stories.survey(catalog())
+        if op=="compose": return stories.compose(p.get("title",""),p.get("beats"),catalog(),p.get("editor","Memos chat"))
+        if op=="discover": return stories.discover(p.get("prompt","Find the good stories"),catalog())
+        raise ValueError("Unknown story operation")
+    if action=="listen":
+        import remix
+        return remix.listen_link(p["key"])
     if action=="remix":
         import remix
         import research
@@ -294,7 +305,7 @@ def dispatch(p):
         else:
             mix = remix.select(p.get("prompt", ""), catalog(), p.get("ids"))
         if p.get("select"):
-            memos.write(ROOT/".memos/reader-focus.json", dict(surface="chat",view="Remix",key=mix["key"],selected_at=datetime.now().astimezone().isoformat()))
+            memos.write(ROOT/".memos/reader-focus.json", dict(surface="chat",view="Report",id=mix["clips"][0]["memo"],remix_key=mix["key"],selected_at=datetime.now().astimezone().isoformat()))
         return mix
     if action=="focus":
         return load(ROOT/".memos/reader-focus.json", None)

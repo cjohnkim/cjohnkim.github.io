@@ -2,6 +2,7 @@
 from array import array
 import shutil
 import wave
+import json
 import math
 import os
 import subprocess
@@ -113,3 +114,26 @@ def render(key):
                 out.writeframes(pcm.tobytes())
         os.replace(dest,target)
     return target
+
+# Only explicitly opened listening links enter this per-user playback cache.
+LINKS = Path.home() / "Library/Application Support/Memos Listening"
+
+def listen_link(key):
+    mix = research.read("remixes", key)
+    audio = render(key)
+    LINKS.mkdir(mode=0o700,parents=True,exist_ok=True)
+    dest = LINKS/(key+".wav")
+    if not dest.exists():
+        try:
+            os.link(audio,dest)
+        except FileExistsError:
+            pass
+        except OSError:
+            with tempfile.TemporaryDirectory(dir=LINKS) as temp:
+                staged = Path(temp)/"mix.wav"
+                shutil.copyfile(audio,staged)
+                os.replace(staged,dest)
+    reader.memos.write(LINKS/(key+".json"),mix)
+    endpoint = Path.home()/"Library/Application Support/Memos Beta/Library/.memos/endpoint.json"
+    port = reader.load(endpoint,{"port":8766})["port"]
+    return dict(url=f"http://127.0.0.1:{port}/listen/{key}",key=key)

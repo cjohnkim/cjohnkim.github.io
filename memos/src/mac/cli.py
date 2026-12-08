@@ -8,8 +8,8 @@ import reader
 from paths import CODE, ROOT
 
 args = sys.argv[1:]
-if args == ["panel"]:
-    os.execv(sys.executable, [sys.executable, str(CODE / "reader/terminal_panel.py")])
+if args == ["panel"] or args[:1] == ["stories"]:
+    os.execv(sys.executable, [sys.executable, str(CODE / "reader/terminal_panel.py"),*(args if args[:1]==["stories"] else [])])
 elif args == ["json"]:
     print(json.dumps(reader.dispatch(json.load(sys.stdin)), ensure_ascii=False))
 elif args == ["list"]:

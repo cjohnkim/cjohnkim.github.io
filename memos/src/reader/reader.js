@@ -422,7 +422,13 @@ function mixPosition(){
   [...$('remixList').children].forEach((b,i)=>b.setAttribute('aria-current',listeningMix.clips[i]===c?'true':'false'));
 }
 mixPlayer.ontimeupdate=mixPosition;
-$('remixOpen').onclick=()=>{$('remixDialog').showModal();};
+$('remixOpen').onclick=async()=>{
+  $('remixDialog').showModal();
+  try{
+    const items=await api('story',{op:'list'});
+    $('storyShelf').replaceChildren(new Option('Choose a story…',''),...items.map(i=>new Option(i.title,i.key)));
+  }catch(err){$('remixStatus').textContent=err.message;}
+};
 $('remixClose').onclick=()=>$('remixDialog').close();
 $('remixDialog').onclose=()=>mixPlayer.pause();
 $('remixForm').onsubmit=async e=>{
@@ -432,14 +438,19 @@ $('remixForm').onsubmit=async e=>{
   submit.disabled=true;mixPlayer.pause();await api('pause');
   $('remixStatus').textContent='Finding passages and assembling audio…';
   try{
-    const mix=await api('remix',{prompt:$('remixPrompt').value});
+    let key=$('storyShelf').value;
+    const prompt=$('remixPrompt').value.trim();
+    if(!key&&/\bstor(?:y|ies)\b/i.test(prompt)){
+      const story=await api('story',{op:'discover',prompt});key=story.key;
+    }
+    const mix=await api('remix',key?{key}:{prompt});
     listeningMix=mix;mixPlayer.src='/mix-audio?key='+encodeURIComponent(mix.key);
     $('remixList').replaceChildren(...mix.clips.map(c=>{
       const b=el('button',time(c.offset)+' · '+c.title+' · '+time(c.start)+'–'+time(c.end));
       b.title=c.text;b.onclick=()=>{mixPlayer.currentTime=c.offset;mixPlayer.play().catch(fail);};return b;
     }));
     $('remixFlag').disabled=false;mixPosition();
-    $('remixStatus').textContent=mix.clips.length+' excerpts · '+time(mix.duration);
+    $('remixStatus').textContent=mix.clips.length+(mix.clips.length===1?' excerpt · ':' excerpts · ')+time(mix.duration);
     if($('remixDialog').open)await mixPlayer.play().catch(()=>{});
   }catch(err){$('remixStatus').textContent=err.message;}
   finally{submit.disabled=false;}
@@ -449,3 +460,9 @@ $('remixFlag').onclick=async()=>{
   try{const f=await api('flag',{id:c.memo,position:mixSourceTime(c)});$('remixStatus').textContent='Flagged '+time(f.start)+' · '+f.label;}
   catch(err){$('remixStatus').textContent=err.message;}
 };
+
+$('storyShelf').onchange=()=>{
+  const option=$('storyShelf').selectedOptions[0];
+  if(option?.value){$('remixPrompt').value=option.text;$('remixForm').requestSubmit();}
+};
+$('remixPrompt').oninput=()=>{$('storyShelf').value='';};

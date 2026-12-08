@@ -15,6 +15,8 @@ from datetime import datetime
 import reader
 import research
 import remix
+import stories
+import sys
 
 
 def clock(seconds):
@@ -44,11 +46,14 @@ class Panel:
         self.started = None
         self.message = ""
         self.link_style = curses.A_UNDERLINE
+        self.story_future = None
+        self.story_list = []
         self.mix = None
         self.mix_path = None
         self.render_future = None
         self.mix_seek = None
         self.renderer = ThreadPoolExecutor(max_workers=1)
+        self.restore_focus = True
         self.last_chat_focus = None
         self.refresh()
 
@@ -72,24 +77,36 @@ class Panel:
 
     def follow_chat(self):
         focus = reader.dispatch({"action":"focus"}) or {}
-        if focus.get("surface") != "chat" or focus == self.last_chat_focus:
+        first = self.restore_focus
+        self.restore_focus = False
+        if not isinstance(focus,dict) or focus == self.last_chat_focus:
+            return
+        if focus.get("surface") != "chat" and not (first and focus.get("surface") == "terminal"):
             return
         self.last_chat_focus = focus
         self.refresh()
-        if focus.get("view") == "Remix":
-            self.open_mix(reader.dispatch(dict(action="remix",key=focus["key"])))
-            return
-        self.mix = self.mix_seek = None
+        view = focus.get("view", "Memos")
+        key = focus.get("remix_key") or (focus.get("key") if view == "Remix" else None)
+        if key:
+            try:
+                self.open_mix(reader.dispatch(dict(action="remix",key=key)))
+                return
+            except (OSError, ValueError, KeyError):
+                self.message = "The saved remix is unavailable."
         memo_id = focus.get("id")
-        if memo_id and memo_id not in self.entries:
-            self.message = "The selected recording is no longer in the library."
-            return
-        if not self.memo or self.memo["id"] != memo_id:
+        if view not in ("Report","Transcript","Recording","Notes","Topics","Memos"):
+            view = "Memos"
+        if view in ("Topics","Memos") or memo_id not in self.entries:
+            memo_id = None
+            if view != "Topics":
+                view = "Memos"
+        if self.mix or not self.memo or self.memo["id"] != memo_id:
             self.stop()
+        self.mix = self.mix_seek = self.render_future = None
         self.memo = reader.document(self.entries[memo_id]) if memo_id else None
         self.group = next((g for g in focus.get("groups", []) if g in self.groups), None)
         self.load_moments()
-        self.view = focus["view"]
+        self.view = view
         self.reset_selection()
         self.message = ""
 
@@ -165,6 +182,20 @@ class Panel:
             self.pending_time = self.position
         self.focus()
 
+    def open_stories(self):
+        self.stop()
+        self.memo = self.mix = self.render_future = None
+        self.story_list = stories.shelf()
+        self.view = "Stories"
+        self.reset_selection()
+        self.focus()
+
+    def discover_story(self, prompt):
+        self.open_stories()
+        if not self.story_future:
+            self.story_future = self.renderer.submit(stories.discover,prompt,list(self.entries.values()))
+        self.message = "Reading scenes across recordings…"
+
     def open_mix(self, mix):
         self.stop()
         self.memo = None
@@ -203,6 +234,12 @@ class Panel:
         prompt = "".join(chars).strip()
         if not prompt:
             return
+        if re.search(r"\bstor(?:y|ies)\b",prompt,re.I):
+            if stories.shelf() and re.search(r"\b(all|good|best)\b",prompt,re.I):
+                self.open_stories()
+            else:
+                self.discover_story(prompt)
+            return
         self.open_mix(remix.select(prompt, self.entries.values(),
                                    self.groups.get(self.group) if self.group else None))
 
@@ -226,6 +263,15 @@ class Panel:
         self.message = "Assembling continuous audio…"
 
     def poll_mix(self):
+        if self.story_future and self.story_future.done():
+            future,self.story_future = self.story_future,None
+            try:
+                story = future.result()
+                if self.view == "Stories":
+                    self.message = ""
+                    self.open_mix(story)
+            except (ValueError,OSError) as exc:
+                self.message = str(exc)
         if self.view != "Remix" or not self.render_future or not self.render_future.done():
             return
         future,self.render_future = self.render_future,None
@@ -241,6 +287,16 @@ class Panel:
     def navigate(self, action):
         kind, value = action
         self.message = ""
+        if kind == "stories":
+            self.open_stories()
+            return
+        if kind == "story":
+            self.open_mix(reader.dispatch(dict(action="remix",key=value)))
+            self.play_mix(0)
+            return
+        if kind == "discover":
+            self.discover_story("Find a good story across these recordings")
+            return
         if kind == "newmix":
             self.prompt_mix()
             return
@@ -304,7 +360,7 @@ class Panel:
     def back(self):
         if self.memo:
             self.navigate(("view", "Memos"))
-        elif self.view == "Remix":
+        elif self.view in ("Remix","Stories"):
             self.navigate(("view","Memos"))
         elif self.view == "Memos":
             self.navigate(("view", "Topics"))
@@ -316,7 +372,11 @@ class Panel:
             for index, line in enumerate(lines):
                 link_length = len(line) if link_prefix is None else (len(link_prefix) if index == 0 else 0)
                 self.rows.append((line, action, style, link_length if action else 0))
-        if self.view == "Topics":
+        if self.view == "Stories":
+            for item in self.story_list:
+                add(item["title"]+"  ·  "+clock(item["duration"]),("story",item["key"]),curses.A_BOLD)
+            add("Find another story across recordings",("discover",None))
+        elif self.view == "Topics":
             add(f"All recordings  ({len(self.entries)})", ("group", None), curses.A_BOLD)
             for name, ids in self.groups.items():
                 if name.startswith(self.layer + "/"):
@@ -377,6 +437,8 @@ class Panel:
         self.menu_index = None
 
     def menu(self):
+        if self.view == "Stories":
+            return [("‹ Memos",("view","Memos")),("New story",("discover",None))]
         if self.view == "Remix":
             return [("‹ Memos",("view","Memos")),("Ⅱ Pause" if self.started is not None else "▶ Play remix",("mixclip",None)),
                     ("Source",("mixsource",None)),("New remix",("newmix",None))]
@@ -390,7 +452,7 @@ class Panel:
             tabs = [(label,("layer",layer)) for label,layer in (("Threads","Thread"),("Tags","Tag"),("Collections","Collection"))]
         if self.view == "Recording" and self.memo:
             tabs.append(("Ⅱ Pause" if self.started is not None else "▶ Play", ("play", None)))
-        return tabs + [("Remix…",("newmix",None))]
+        return tabs + [("Remix…",("newmix",None)),("Stories",("stories",None))]
 
     def current_tab(self, tabs):
         return next((i for i, (_, action) in enumerate(tabs)
@@ -461,6 +523,8 @@ class Panel:
             paint(y,x,label,style,action)
             x+=len(label)+2
         heading=self.memo["title"] if self.memo else (self.group.split("/",1)[1] if self.group else ("All recordings" if self.view=="Memos" else "Choose a topic"))
+        if self.view == "Stories":
+            heading = "Choose a story to play"
         if self.view == "Remix":
             heading = self.mix["prompt"]
         for line in textwrap.wrap(heading,max(4,w-2))[:2]:
@@ -603,6 +667,17 @@ class Panel:
 def main(screen):
     panel=Panel(screen)
     try:
+        if sys.argv[1:2] == ["stories"]:
+            panel.restore_focus = False
+            panel.last_chat_focus = reader.dispatch({"action":"focus"})
+            panel.open_stories()
+            title = " ".join(sys.argv[2:]).strip().casefold()
+            if title:
+                found = next((v for v in panel.story_list if v["title"].casefold()==title),None)
+                if found:
+                    panel.navigate(("story",found["key"]))
+                else:
+                    panel.message = "Choose a saved story below."
         panel.run()
     finally:
         panel.stop()
