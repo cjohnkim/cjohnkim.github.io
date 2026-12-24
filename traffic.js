@@ -26,7 +26,7 @@
   function send(event) {
     try {
       fetch('https://script.google.com/macros/s/AKfycbwFypTXgO8DyM3opTpQtFMIqomVnnTmncWBzkl24rH7O6KGF1qHBzMp-JzQdvLcqeiM/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,
-        referrerPolicy:'no-referrer',redirect:'manual',
+        referrerPolicy:'no-referrer',
         body:JSON.stringify({site:'cjohnkim.com',page,event,tags})}).catch(()=>{});
     } catch {}
   }
