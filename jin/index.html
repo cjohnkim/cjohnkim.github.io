@@ -64,7 +64,27 @@
  #projector .vtransport button{height:48px}
  #projector #vplay svg{width:23px}
 }
-</style><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="Jin · 22:08. Press Play or step through with the arrow keys."><script defer src="/traffic.js?v=2" data-page="jin"></script></head><body><dialog id="projector" autofocus aria-label="Jin viewer">
+/* The title and the final decay have no chrome during playback. */
+#projector #vcard{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;background:#000;color:white;text-align:center;cursor:pointer;touch-action:manipulation;user-select:none;z-index:1}
+#projector #vheading{margin:0;padding:0;font:700 min(9.6vw,19dvh,172px)/.99 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.055em;color:#fff;white-space:nowrap}
+#projector #vheading span{white-space:nowrap}
+#projector.card .vt,#projector.card .vbottom{z-index:2;position:relative;pointer-events:none}
+#projector.card .vt strong,#projector.card #vnum,#projector.card #vtrack,#projector.card .viewport{visibility:hidden}
+#projector.card .vt button,#projector.card .vbottom button{pointer-events:auto}
+#projector.card button:disabled{visibility:hidden}
+#projector.card.rolling .vt,#projector.card.rolling .vbottom{opacity:0;pointer-events:none}
+#projector.card.rolling .vt button,#projector.card.rolling .vbottom button{pointer-events:none}
+#projector #vmessage{position:absolute;bottom:17dvh;left:7%;width:86%;z-index:4;background:#111b;color:#fff;font-size:15px;text-align:center;padding:10px 14px}
+#projector #voptions #vsound{border:1px solid #373c44;background:#171b20;display:flex;width:100%;justify-content:space-between;padding:10px 14px;margin-top:18px;border-radius:6px;min-height:48px}
+#projector #voptions #vsound span{color:#c7cdd3}
+@media(orientation:portrait){
+ #projector #vheading{font-size:min(16.3vw,13dvh,152px)}
+ #projector #vheading span{display:block}
+}
+</style><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="Jin · 22:25. Press Play or step through with the arrow keys."><script defer src="/traffic.js?v=2" data-page="jin"></script></head><body><dialog id="projector" autofocus aria-label="Jin viewer">
+<div id="vcard" hidden><h1 id="vheading">Baby's <span>first breath</span></h1></div>
+<div id="vmessage" role="status" hidden></div>
+<audio id="vpiano" preload="auto" playsinline src="/jin/opening/breath-53a6fb76ecdf.m4a"></audio>
 <header class="vt"><strong>JIN</strong><span id="vnum"></span>
 <button id="vmenu" aria-label="Playback menu" aria-expanded="false" aria-controls="voptions"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M2 5h22M2 12h22M2 19h22" stroke="currentColor" stroke-width="2"/></svg></button></header>
 <div class="viewport">
@@ -84,6 +104,7 @@
 <label for="vlist">Scene</label><select id="vlist" aria-label="Choose a scene"></select>
 <div class="ends"><button id="vfirst">First shot</button><button id="vlast">Last shot</button></div>
 <button id="valt" hidden>Second shot</button>
+<button id="vsound" aria-pressed="true">Sound <span id="vsoundstate">On</span></button>
 <label for="vspeed">Playback speed</label>
 <select id="vspeed" aria-label="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
 <div class="ends"><button id="vsave" hidden>Share</button><button id="vback" hidden>Back to editor</button></div>
@@ -98,7 +119,7 @@ const pad=i=>String(i).padStart(2,'0'),stamp=t=>Math.floor((t+.00001)/60)+':'+pa
 const current=()=>film.frames[at],duration=()=>current().seconds
 const set=(id,v)=>get(id).textContent=v
 function fit(){
- if(!d.open)return
+ if(!d.open||!film||!current()||card())return
  const block=get('vblock'),page=get('vpage'),view=d.querySelector('.viewport')
  view.style.removeProperty('grid-template-rows')
  block.style.fontSize=''
@@ -176,43 +197,158 @@ function clock(){reveal();
   if(i!==subframe){get('vstill').src=film.images[i?inserts[i-1]:current().img];subframe=i;shade(i?inserts[i-1]:current().img)}
  }
  if(inserts?.length&&get('valt').textContent!==(subframe?'First shot':'Second shot'))set('valt',subframe?'First shot':'Second shot')
- let total=0,t=elapsed
- film.frames.forEach((f,i)=>{if(i<at)t+=f.seconds;total+=f.seconds})
+ const total=endTime,t=position()
  
  get('vline').style.transform='scaleX('+Math.min(t/total,1)+')'
  const tt=stamp(t/speed())+' / '+stamp(total/speed())
  if(get('vduration').textContent!==tt)set('vduration',tt)
 }
-function stop(){
- playing=false;reveal()
- cancelAnimationFrame(raf)
- animation?.pause()
+// The original shot array stays intact for the editor. A card and the final
+// piano decay are playback intervals with their own positions, not shot IDs.
+const music=get('vpiano'),message=get('vmessage')
+const TITLE=5, RECORDING=274
+let cue=[],endTime=0,scored=false,audioEnd=0,fromTrack=false,epoch=0,waitingFor=null
+let zero=0,shotCount=0,tail=-1,frameAtEnd=0,silent=false
+const card=()=>!!current()?.card
+const position=()=>cue[at]+elapsed
+function prepare(pack){
+ const cut=readingCut(pack)
+ shotCount=cut.frames.length
+ const release=cut.frames.findIndex(f=>f.id==='underFlash754')
+ scored=!!music&&cut.frames[0]?.id==='underFlash901'&&release>=0
+ zero=scored?1:0
+ tail=-1
+ if(scored){
+  const intro={card:'title',title:"Baby's first breath",seconds:TITLE,id:cut.frames[0].id}
+  const last=cut.frames[release]
+  const remaining=Math.round(1000*(RECORDING-TITLE-cut.frames.slice(0,release+1).reduce((total,f)=>total+f.seconds,0)))/1000
+  cut.frames.unshift(intro)
+  if(remaining>.01){
+   tail=release+2
+   cut.frames.splice(tail,0,{card:'black',title:'Closing piano',seconds:remaining,id:last.id})
+  }
+ }
+ frameAtEnd=cut.frames.length-1
+ if(frameAtEnd===tail)frameAtEnd--
+ let ms=0
+ cue=cut.frames.map(f=>{const start=ms;ms+=Math.round(f.seconds*1000);return start/1000})
+ endTime=ms/1000
+ audioEnd=scored?Math.min(RECORDING,endTime):0
+ get('vsound').hidden=!scored
+ if(music)music.muted=silent
+ reflectSound()
+ return cut
+}
+function number(i){
+ return i+1-zero-Number(tail>=0&&i>tail)
+}
+function reflectSound(){
+ get('vsound').setAttribute('aria-pressed',String(!silent))
+ set('vsoundstate',silent?'Off':'On')
+}
+function warn(){
+ stop()
+ message.hidden=false
+ message.textContent='Sound could not start. Tap Play to retry or turn sound off in the menu.'
+}
+function paintPause(){
+ d.classList.remove('rolling')
  get('vplay').setAttribute('aria-label',finished?'Replay':'Play')
 }
-function tick(t){
- if(!playing||!d.open)return
- elapsed=Math.max(0,(t-start)*speed()/1000)
- if(elapsed>=duration()){
-  if(at===film.frames.length-1){finished=true;elapsed=duration();clock();stop();return}
-  show(at+1,true);return
- }
- clock();raf=requestAnimationFrame(tick)
+function stop(){
+ playing=false
+ epoch++
+ waitingFor=null
+ if(fromTrack&&music)music.pause()
+ fromTrack=false
+ cancelAnimationFrame(raf)
+ animation?.pause()
+ reveal()
+ paintPause()
+}
+function playAnimation(){
+ if(animation){animation.playbackRate=speed();animation.currentTime=elapsed*1000;animation.play()}
+}
+function startAudio(pos){
+ const token=epoch
+ try{
+  if(music.error)music.load()
+  music.playbackRate=speed()
+  waitingFor=music.readyState===0&&pos>.015?pos:null
+  if(waitingFor===null&&Math.abs(music.currentTime-pos)>.012)music.currentTime=pos
+  const play=music.play()
+  play?.catch(()=>{if(epoch===token&&playing&&fromTrack)warn()})
+ }catch{warn()}
 }
 function run(){
- if(finished)return show(0,true)
- start=performance.now()-elapsed*1000/speed()
- playing=true;reveal();get('vplay').setAttribute('aria-label','Pause')
- if(animation){animation.playbackRate=speed();animation.currentTime=elapsed*1000;animation.play()}
+ if(playing)return
+ if(finished){show(0);return run()}
+ epoch++
+ message.hidden=true
+ const pos=position()
+ playing=true
+ d.classList.add('rolling')
+ get('vplay').setAttribute('aria-label','Pause')
+ reveal()
+ start=performance.now()-pos*1000/speed()
+ fromTrack=scored&&pos<audioEnd&&!silent
+ if(fromTrack)startAudio(pos)
+ if(!playing)return
+ playAnimation()
+ raf=requestAnimationFrame(tick)
+}
+function tick(now){
+ if(!playing||!d.open)return
+ let pos
+ if(fromTrack){
+  if(music.ended||music.currentTime>=audioEnd-.0001){
+   pos=audioEnd
+   fromTrack=false
+   music.pause()
+   start=now-pos*1000/speed()
+  }else if(waitingFor!==null||music.seeking){
+   raf=requestAnimationFrame(tick)
+   return
+  }else pos=music.currentTime
+ }else pos=Math.max(cue[at],(now-start)*speed()/1000)
+ if(pos>=endTime-.00001){
+  const last=film.frames.length-1
+  if(at!==last)show(last,false,true)
+  elapsed=duration()
+  finished=true
+  clock()
+  stop()
+  return
+ }
+ let next=at
+ while(next+1<cue.length&&pos>=cue[next+1]-.00001)next++
+ if(next!==at)show(next,false,true)
+ elapsed=Math.max(0,pos-cue[at])
+ clock()
  raf=requestAnimationFrame(tick)
 }
 function toggle(){if(playing)stop();else run()}
+if(music){
+ music.addEventListener('loadedmetadata',()=>{
+  if(waitingFor!==null&&fromTrack&&playing){
+   const pos=waitingFor;waitingFor=null
+   music.currentTime=pos
+  }
+ })
+ music.addEventListener('pause',()=>{
+  if(fromTrack&&playing&&music.paused&&!music.ended&&!music.seeking&&music.currentTime<audioEnd-.05)stop()
+ })
+ music.addEventListener('error',()=>{if(playing&&fromTrack)warn()})
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()})
+window.addEventListener('pagehide',()=>{if(playing)stop()})
 let warmed=new Map()
 function warmNeighbors(){
  if(typeof Image==='undefined')return
  const keep=new Map()
  for(const i of [at-1,at,at+1]){
   const f=film.frames[i]
-  if(!f)continue
+  if(!f||f.card)continue
   for(const key of [f.img,...(f.cuts||[])]){
    let img=warmed.get(key)
    if(!img){
@@ -225,25 +361,50 @@ function warmNeighbors(){
  }
  warmed=keep
 }
-function show(n,go=false){
+function show(n,go=false,continuous=false){
  if(n<0||n>=film.frames.length)return
- finished=false;stop();at=n;elapsed=0
+ if(!continuous)stop()
+ finished=false;at=n;elapsed=0
  const f=current(),pic=get('vstill')
- set('vchapter',f.chapter);set('vtitle',f.title);set('vwords',f.text);timedCaption(f);set('vnotes',f.notes||'')
- set('vnum',String(n+1).padStart(2,'0')+' / '+film.frames.length)
- get('vfirst').disabled=n===0;get('vlast').disabled=n===film.frames.length-1
- get('vnext').disabled=n===film.frames.length-1;get('vprev').disabled=n===0
+ const slate=card()
+ message.hidden=true
+ get('vcard').hidden=!slate
+ get('vheading').hidden=f.card!=='title'
+ if(slate)d.classList.add('card')
+ else d.classList.remove('card')
+ get('vfirst').disabled=n===zero
+ get('vlast').disabled=n===frameAtEnd
+ get('vprev').disabled=n===0
+ get('vnext').disabled=n>=frameAtEnd
  get('vlist').selectedIndex=n
- subframe=0;pic.src=film.images[f.img];shade(f.img)
  get('valt').hidden=!f.cuts?.length
  get('valt').onclick=()=>{dismiss();stop();finished=false;elapsed=subframe?0:duration()/2+.01;clock();fit()}
  animation?.cancel()
- animation=null
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !f.cuts?.length && (f.img.startsWith('away')||!f.id.startsWith('underF') && f.img.startsWith('high')) && (n%4===1 || n%4===3)){
-  animation=pic.animate?.([{transform:'scale(1)'},{transform:'scale(1.035)'}],{duration:f.seconds*1000,fill:'both'})
-  animation?.pause()
+ animation=null;subframe=0;lastLine=null
+ if(!slate){
+  set('vchapter',f.chapter);set('vtitle',f.title);set('vwords',f.text);timedCaption(f);set('vnotes',f.notes||'')
+  set('vnum',String(number(n)).padStart(2,'0')+' / '+shotCount)
+  pic.src=film.images[f.img];shade(f.img)
+  const originalIndex=number(n)-1
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!f.cuts?.length&&(f.img.startsWith('away')||!f.id.startsWith('underF')&&f.img.startsWith('high'))&&originalIndex%2===1){
+   animation=pic.animate?.([{transform:'scale(1)'},{transform:'scale(1.035)'}],{duration:f.seconds*1000,fill:'both'})
+   animation?.pause()
+   if(continuous)playAnimation()
+  }
+  fit()
+ }else{
+  set('vnum','')
+  set('vchapter','');set('vtitle','');set('vwords','');set('vnotes','')
  }
- clock();fit();if(go)run();warmNeighbors()
+ clock()
+ if(!continuous)paintPause()
+ if(go)run()
+ warmNeighbors()
+}
+function step(delta){
+ let n=at+delta
+ if(n===tail&&tail>=0)n+=delta
+ if(n>=0&&n<film.frames.length)show(n)
 }
 function close(){
  if(!back)return
@@ -269,15 +430,15 @@ function readingCut(pack){
  })
  return {...pack,frames}
 }
-function open(pack,n,go,exit,share,full){
- film=readingCut(pack);back=exit;save=share?()=>share(pack):null
+function open(pack,n,go,exit,share,includeTitle=true){
+ if(film)stop()
+ film=prepare(pack);back=exit;save=share?()=>share(pack):null
  get('vback').hidden=!exit;get('vsave').hidden=!share
- set('vtname',pack.name==='Jin'?(film.frames.length===53?'Opening':'Film'):pack.name)
- get('vlist').replaceChildren(...pack.frames.map((f,j)=>new Option(String(j+1).padStart(2,'0')+' · '+f.title,j)))
+ set('vtname',pack.name==='Jin'?(shotCount===53?'Opening':'Film'):pack.name)
+ get('vlist').replaceChildren(...film.frames.map((f,j)=>new Option(f.card?f.title:String(number(j)).padStart(2,'0')+' · '+f.title,j)))
  if(!d.open)d.showModal()
-
- show(Math.max(0,n),go)
-
+ const initial=n===0&&includeTitle?0:Math.max(n,0)+zero
+ show(initial+(tail>=0&&initial>=tail?1:0),go)
 }
 const options=get('voptions'),menu=get('vmenu')
 let resumeOnClose=false
@@ -327,12 +488,19 @@ function tap(id,fn){
   if(!button.disabled)fn(e)
  }
 }
-tap('vimage',e=>{const b=get('vimage').getBoundingClientRect();show(at+(e.clientX<b.left+b.width/2?-1:1))})
-tap('vprev',()=>show(at-1))
-tap('vnext',()=>show(at+1))
-tap('vplay',toggle)
-get('vfirst').onclick=()=>{dismiss();show(0)}
-get('vlast').onclick=()=>{dismiss();show(film.frames.length-1)}
+tap('vimage',e=>{const b=get('vimage').getBoundingClientRect();step(e.clientX<b.left+b.width/2?-1:1)})
+tap('vprev',()=>step(-1))
+tap('vnext',()=>step(1))
+get('vplay').onclick=toggle
+get('vcard').onclick=toggle
+get('vsound').onclick=()=>{
+ silent=!silent
+ music.muted=silent
+ message.hidden=true
+ reflectSound()
+}
+get('vfirst').onclick=()=>{dismiss();show(zero)}
+get('vlast').onclick=()=>{dismiss();show(frameAtEnd)}
 get('vlist').onchange=e=>{const n=+e.target.value;e.target.blur();dismiss();show(n)}
 get('vspeed').onchange=e=>{const go=playing;stop();clock();if(go)run();e.target.blur()}
 get('vback').onclick=()=>{dismiss();close()}
@@ -344,14 +512,14 @@ document.addEventListener('keydown',e=>{
  if(!['ArrowLeft','ArrowRight',' ','Home','End'].includes(k))return
  if(k===' '&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return
  e.preventDefault();e.stopImmediatePropagation()
- if(k==='ArrowLeft')show(at-1)
- else if(k==='ArrowRight')show(at+1)
+ if(k==='ArrowLeft')step(-1)
+ else if(k==='ArrowRight')step(1)
  else if(k==='Home')show(0)
- else if(k==='End')show(film.frames.length-1)
+ else if(k==='End')show(frameAtEnd)
  else if(!e.repeat)toggle()
 },true)
 window.addEventListener('resize',fit)
 return {open}
 })()
-if(document.getElementById('singleCut'))window.jinViewer.open(JSON.parse(document.getElementById('singleCut').textContent),0,false,null,null,false)
+if(document.getElementById('singleCut'))window.jinViewer.open(JSON.parse(document.getElementById('singleCut').textContent),0,false,null,null,true)
 </script></body></html>
