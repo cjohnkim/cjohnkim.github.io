@@ -59,7 +59,51 @@
 #projector .vtransport button{height:40px;min-width:40px}
 @media(max-width:1000px){#projector .vtransport button:not(#vplay){min-width:36px;padding:0 6px 4px}#projector .vtransport button{height:34px}}
 @media(max-width:680px){#projector .vcontrols{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;height:auto;gap:2px;padding-top:4px}#projector .vtransport{position:static;transform:none;grid-column:1/3;grid-row:1;justify-content:center}#projector .vcontrols .vgroup:last-child{justify-content:flex-end}}
-</style><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="Jin · Opening · 3:22. Press Play or step through with the arrow keys."><script defer src="/traffic.js?v=2" data-page="jin"></script></head><body><dialog id="projector" aria-label="Jin viewer">
+/* Keep the player clear of the home indicator, even in standalone mode. */
+#projector .vtransport button,#projector #vimage{touch-action:manipulation}
+@media (orientation:portrait) and (max-width:1000px){
+ #projector{ -webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #projector .vt{height:clamp(44px,6dvh,58px);gap:3px}
+ #projector .vt .vgroup{gap:2px;min-width:0}
+ #projector .vt button{min-height:42px;padding-inline:5px;white-space:nowrap}
+ #projector .vt #vback{min-height:34px}
+ #projector #vstate{display:none}
+ #projector #vtname:empty{display:none}
+ #projector .viewport{--drop:17dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,min(52.6vw,56%)) minmax(0,1fr);padding-top:var(--drop);gap:clamp(10px,2.5dvh,28px)}
+ #projector #vpage{padding:0 2.3vw}
+ #projector #vblock{font-size:clamp(21px,6.15vw,34px);padding:1px 0 5px}
+ #projector #vtitle{font-size:1.055em;line-height:1.08;letter-spacing:-.04em;margin:.35em 0 .62em}
+ #projector #vwords{font-size:1em;line-height:1.27;letter-spacing:-.021em;color:#e2e6ea}
+ #projector #vchapter,#projector #vnum{font-size:clamp(11px,2.9vw,14px)}
+ #projector .vbottom{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ #projector .vcontrols{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:clamp(4px,1dvh,10px) 0;height:auto;padding-top:clamp(6px,1.4dvh,14px)}
+ #projector .vcontrols .vgroup:last-child{justify-content:flex-end;gap:6px}
+ #projector .vcontrols .vtransport{position:static;transform:none;grid-row:1;grid-column:1/-1;display:grid;width:min(100%,560px);justify-self:center;grid-template-columns:1fr 1.34fr 2.38fr 1.34fr 1fr;gap:clamp(3px,1vw,8px)}
+ #projector .vtransport button,#projector .vtransport button:not(#vplay){height:clamp(52px,7.6dvh,76px);min-width:0;padding:0;line-height:1}
+ #projector .vtransport #vplay{font-size:clamp(16px,4.8vw,23px);min-width:0}
+ #projector .vtransport #vprev,#projector .vtransport #vnext{background:#171c22;color:white;font:400 clamp(40px,12vw,56px)/1 Arial,sans-serif;padding-bottom:.1em}
+ #projector .vtransport #vfirst,#projector .vtransport #vlast{font:400 clamp(26px,7.8vw,36px)/1 Arial,sans-serif;padding-bottom:.1em}
+ #projector .vtransport button:active:not(:disabled){filter:brightness(1.5)}
+ #projector #vlist{width:clamp(120px,39vw,240px)}
+ #projector select{min-height:40px;padding:3px 6px;font-size:14px}
+ #projector #vspeed{min-width:74px}
+}
+@media (orientation:portrait) and (max-width:359px){
+ #projector .vt #vtname{display:none}
+ #projector #vnum{letter-spacing:0;font-size:10px}
+ #projector .vtransport #vplay{font-size:15px}
+ #projector #vlist{width:34vw}
+}
+@media (orientation:landscape) and (max-height:500px) and (min-width:681px){
+ #projector .vtransport button,#projector .vtransport button:not(#vplay){height:46px;min-width:46px}
+ #projector .vtransport #vplay{min-width:91px;font-size:16px}
+ #projector .vcontrols{height:52px}
+}
+@media (orientation:portrait) and (max-width:1000px){
+ #projector #vlist{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+ #projector .vcontrols .vgroup:last-child{overflow:clip;padding:3px;margin:-3px}
+}
+</style><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="Jin · Opening · 4:16. Press Play or step through with the arrow keys."><script defer src="/traffic.js?v=2" data-page="jin"></script></head><body><dialog id="projector" aria-label="Jin viewer">
 <div class="vt">
 <div class="vgroup"><strong>JIN</strong><span id="vtname"></span><span id="vstate"></span></div>
 <div class="vgroup"><button id="vsave">Share</button><button id="vsize" title="Full screen (F)">Full screen</button><button id="vback">Close</button></div>
@@ -84,7 +128,7 @@ const get=id=>document.getElementById(id)
 const d=get('projector')
 if(!d)return null
 let film,at=0,playing=false,elapsed=0,start=0,raf=0,owns=false,animation,back,save,finished=false
-const pad=i=>String(i).padStart(2,'0'),stamp=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60)),speed=()=>Number(get('vspeed').value)
+const pad=i=>String(i).padStart(2,'0'),stamp=t=>Math.floor((t+.00001)/60)+':'+pad(Math.floor((t+.00001)%60)),speed=()=>Number(get('vspeed').value)
 const current=()=>film.frames[at],duration=()=>current().seconds
 const set=(id,v)=>get(id).textContent=v
 const native=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)
@@ -104,6 +148,33 @@ function fit(){
    else low=test
   }
   block.style.fontSize=low+'px'
+ }
+ if(matchMedia('(orientation:portrait) and (max-width:1000px)').matches){
+  // Spend the top margin before shrinking the picture or type. The hidden
+  // second line is measured too, so nothing jumps when it comes in.
+  view.style.removeProperty('--drop')
+  const space=parseFloat(getComputedStyle(view).paddingTop)
+  const room=()=>page.clientHeight-block.offsetHeight
+  if(room()<0){
+   view.style.setProperty('--drop','0px')
+   if(room()>=0){
+    let lo=0,hi=space
+    for(let i=0;i<7;i++){
+     const middle=(lo+hi)/2
+     view.style.setProperty('--drop',middle+'px')
+     if(room()>=0)lo=middle
+     else hi=middle
+    }
+    view.style.setProperty('--drop',Math.floor(lo)+'px')
+   }else{
+    const height=get('vimage').clientHeight
+    const want=Math.max(height*.7,height+room()-2)
+    view.style.gridTemplateRows=Math.floor(want)+'px minmax(0,1fr)'
+    shrink()
+   }
+  }
+  page.scrollTop=0
+  return
  }
  shrink()
  if(matchMedia('(max-aspect-ratio:11/10)').matches&&parseFloat(getComputedStyle(block).fontSize)<15){
@@ -211,8 +282,22 @@ function close(){
  f(current().id)
  film=null
 }
+// Derive projection timings once from the cut. Keep original durations in the
+// editable data and shared exports so a re-export never slows down twice.
+function readingCut(pack){
+ const hold=(s,base,lead)=>Math.ceil(10*Math.max(base*1.22,lead+s.trim().split(/\s+/).length*.37))/10
+ const frames=pack.frames.map(f=>{
+  const at=f.text.lastIndexOf('\n')
+  if(f.beat&&at>0){
+   const beat=hold(f.text.slice(0,at),f.beat,1.1)
+   return {...f,beat,seconds:Math.round((beat+hold(f.text.slice(at+1),f.seconds-f.beat,.65))*10)/10}
+  }
+  return {...f,seconds:Math.max(3,hold(f.text,f.seconds,1.15))}
+ })
+ return {...pack,frames}
+}
 function open(pack,n,go,exit,share,full){
- film=pack;back=exit;save=share
+ film=readingCut(pack);back=exit;save=share?()=>share(pack):null
  get('vback').hidden=!exit;get('vsave').hidden=!share
  set('vtname',pack.name==='Jin'?'':pack.name)
  get('vlist').replaceChildren(...pack.frames.map((f,j)=>new Option(String(j+1).padStart(2,'0')+' · '+f.title,j)))
