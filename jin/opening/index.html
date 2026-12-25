@@ -81,14 +81,18 @@
  #projector #vheading{font-size:min(23vw,14dvh,186px)}
  #projector #vheading span{display:block}
 }
+
+#projector #vflash{position:absolute;inset:0;overflow:hidden;background:#030406;pointer-events:none}
+#projector #vflash svg{display:block;width:100%;height:100%}
+#projector.flash #vpage{visibility:hidden}
 </style><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="Jin · Opening · 4:23. Press Play or step through with the arrow keys."><script defer src="/traffic.js?v=2" data-page="jin"></script></head><body><dialog id="projector" autofocus aria-label="Jin viewer">
 <div id="vcard" hidden><h1 id="vheading">Breath</h1></div>
 <div id="vmessage" role="status" hidden></div>
-<audio id="vpiano" preload="auto" playsinline src="/jin/opening/bookends-c2ffa8053144.m4a"></audio>
+<audio id="vpiano" preload="auto" playsinline src="/jin/opening/haunt-f2e87512c44b.m4a"></audio>
 <header class="vt"><strong>JIN</strong><span id="vnum"></span>
 <button id="vmenu" aria-label="Playback menu" aria-expanded="false" aria-controls="voptions"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M2 5h22M2 12h22M2 19h22" stroke="currentColor" stroke-width="2"/></svg></button></header>
 <div class="viewport">
-<div id="vimage" title="Tap left or right to step"><img id="vstill" alt="" draggable="false"></div>
+<div id="vimage" title="Tap left or right to step"><img id="vstill" alt="" draggable="false"><div hidden id="vflash" aria-hidden="true"><svg viewBox="318 134 260 144" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="tightFace"><rect x="318" y="134" width="260" height="144"/></clipPath></defs><image clip-path="url(#tightFace)" id="vface" x="0" y="0" width="824" height="458"/></svg></div></div>
 <div id="vpage"><div id="vblock"><div id="vchapter"></div><h1 id="vtitle"></h1><div id="vwords"></div><div id="vnotes"></div></div></div>
 </div>
 <div class="vbottom">
@@ -190,7 +194,7 @@ function shade(key){
  const level=n>=630?'':n===53||n===311||n>=550&&n<600?'':n===241||n===242||n===381||n===6||n===441||n===444||n===383||n===281||n===282||n===92||n===94||n===95||n===31||n===11||n===16||n===194?'brightness(.65) saturate(.62) contrast(1.11)':'brightness(.84) saturate(.78) contrast(1.08)'
  img.style.filter=current().id.startsWith('underF')?level:''
 }
-function clock(){reveal();
+function clock(){reveal();flash();
  const inserts=current().cuts
  if(inserts?.length){
   const i=Math.min(inserts.length,Math.floor((1+inserts.length)*elapsed/duration()))
@@ -211,7 +215,19 @@ let cue=[],endTime=0,scored=false,audioEnd=0,fromTrack=false,epoch=0,waitingFor=
 let lastBlack=-1,sourceOffset=0,zero=0,shotCount=0,tail=-1,frameAtEnd=0,silent=false
 const card=()=>!!current()?.card
 const position=()=>cue[at]+elapsed
+const reference={"underFlash901":[5.0,3.8],"underFlash921":[8.8,3],"underFlash792":[11.8,3.4],"underFlash801":[15.2,4.9],"underFlash902":[20.1,3.7],"underFlash802":[23.8,3.4],"underFlash941":[27.2,6],"underFlash791":[33.2,3.7],"underFlash942":[36.9,3.8],"underFlash862":[40.7,4.2],"underFlash922":[44.9,3],"underFlash803":[47.9,4.9],"underFlash804":[52.8,3.7],"underFlash811":[56.5,4.9],"underFlash812":[61.4,4.9],"underFlash813":[66.3,3.8],"underFlash814":[70.1,3],"underFlash923":[73.1,3],"underFlash824":[76.1,6.1],"underFlash831":[82.2,4.9],"underFlash832":[87.1,3.7],"underFlash833":[90.8,4.2],"underFlash834":[95.0,3.7],"underFlash924":[98.7,3.7],"underFlash841":[102.4,4.9],"underFlash931":[107.3,3.7],"underFlash903":[111.0,3.7],"underFlash843":[114.7,4.9],"underFlash844":[119.6,6.1],"underFlash933":[125.7,3.7],"underFlash852":[129.4,4.9],"underFlash853":[134.3,4.9],"underFlash854":[139.2,6.1],"underFlash934":[145.3,4.9],"underFlash863":[150.2,3.7],"underFlash871":[153.9,3.7],"underFlash872":[157.6,4.9],"underFlash943":[162.5,4.9],"underFlash874":[167.4,4.9],"underFlash881":[172.3,6.1],"underFlash944":[178.4,6.1],"underFlash951":[184.5,6.1],"underFlash741":[190.6,6.1],"underFlash781":[196.7,7.4],"underFlash742":[204.1,6.1],"underFlash743":[210.2,6.2],"underFlash744":[216.4,6.1],"underFlash884":[222.5,4.9],"underFlash751":[227.4,8.7],"underFlash752":[236.1,6.6],"underFlash782":[242.7,6.1],"underFlash954":[248.8,7.4],"underFlash754":[256.2,4.9],"underFirst10":[263.1,11.5],"underFirst11":[274.6,11.5],"underFirst12":[286.1,8.5],"underFirst13":[294.6,9.1],"underFirst14":[303.7,8.9],"underFirst15":[312.6,7.4],"underFirst16":[320.0,7.4],"underFirst17":[327.4,11.1],"underFirst18":[338.5,7.8],"underFirst19":[346.3,13.1],"underFirst20":[359.4,8.8],"underFirst21":[368.2,14.4],"underFirst22":[382.6,14.7],"underF016":[397.3,10.1],"underF017":[407.4,7.7],"underF018":[415.1,6.1],"underF019":[421.2,11],"underF020":[432.2,14.2],"underF021":[446.4,10],"underF022":[456.4,8.8],"underF023":[465.2,8.6],"underF024":[473.8,8.8],"underF025":[482.6,8.9],"underF026":[491.5,7.4],"underF027":[498.9,8.8],"underF028":[507.7,8.9],"underF029":[516.6,11],"underF030":[527.6,8.6],"underF031":[536.2,8.6],"underF032":[544.8,7.7],"underF033":[552.5,6.1],"underF034":[558.6,8.6],"underF035":[567.2,6.5],"underF036":[573.7,8.6],"underF037":[582.3,6.5],"underF038":[588.8,10],"underF039":[598.8,8.9],"underF040":[607.7,8.6],"underF041":[616.3,8.6],"underF042":[624.9,10],"underF043":[634.9,8.9],"underF044":[643.8,8.9],"underF045":[652.7,8.6],"underF046":[661.3,8.7],"underF047":[670.0,8.6],"underF048":[678.6,8.6],"underF049":[687.2,7.7],"underF050":[694.9,6.5],"underF051":[701.4,6.1],"underF052":[707.5,10.1],"underF053":[717.6,14.8],"underF054":[732.4,6.1],"underF055":[738.5,13.7],"underF056":[752.2,13.7],"underF057":[765.9,10.2],"underF058":[776.1,10.1],"underF059":[786.2,8.9],"underF060":[795.1,6.1],"underF061":[801.2,8.9],"underF062":[810.1,13.5],"underF063":[823.6,8.9],"underF064":[832.5,8.6],"underF065":[841.1,8.6],"underF066":[849.7,8.6],"underF067":[858.3,9.2],"underF068":[867.5,6.4],"underF069":[873.9,6.1],"underF070":[880.0,8.7],"underF071":[888.7,7.7],"underF072":[896.4,8.9],"underF073":[905.3,13.2],"underF074":[918.5,6.5],"underF075":[925.0,6.1],"underF076":[931.1,6.5],"underF077":[937.6,10.1],"underF078":[947.7,6.1],"underF079":[953.8,8.8],"underF080":[962.6,8.6],"underF081":[971.2,8.6],"underF082":[979.8,10.4],"underF083":[990.2,8.9],"underF084":[999.1,8.7],"underF085":[1007.8,8.6],"underF086":[1016.4,6.1],"underF087":[1022.5,14.9],"underF088":[1037.4,10.5],"underF089":[1047.9,6.1],"underF090":[1054.0,10.5],"underF091":[1064.5,8.6],"underF092":[1073.1,9.1],"underF093":[1082.2,10.2],"underF094":[1092.4,8.6],"underF095":[1101.0,12.2],"underF096":[1113.2,13.6],"underF097":[1126.8,6.1],"underF098":[1132.9,12.7],"underF099":[1145.6,8.6],"underF100":[1154.2,6.1],"underF101":[1160.3,6.4],"underF102":[1166.7,10.1],"underF103":[1176.8,6.1],"underF104":[1182.9,8.8],"underF105":[1191.7,8.6],"underF106":[1200.3,10.9],"underF107":[1211.2,11.5],"underF108":[1222.7,13.6],"underF109":[1236.3,8.7],"underF110":[1245.0,9.5],"underF111":[1254.5,6.1],"underF112":[1260.6,11.2],"underF113":[1271.8,6.5],"underF114":[1278.3,8.6],"underF115":[1286.9,6.1],"underF116":[1293.0,11],"underF117":[1304.0,6.1],"underF118":[1310.1,9.8],"underF119":[1319.9,6.5],"underF120":[1326.4,8.6]}
+let scoreMap=[],hasFace=false
+function flash(){
+ const yes=hasFace&&!card()&&current().id==='underFlash901'&&elapsed>=duration()-.400001
+ const box=get('vflash')
+ if(box.hidden===!yes)return
+ box.hidden=!yes
+ if(yes)d.classList.add('flash')
+ else d.classList.remove('flash')
+}
 function prepare(pack){
+ hasFace=!!pack.images.high814
+ if(hasFace)get('vface').setAttribute('href',pack.images.high814)
  const cut=readingCut(pack)
  shotCount=cut.frames.length
  const release=cut.frames.findIndex(f=>f.id==='underFlash754')
@@ -238,8 +254,10 @@ function prepare(pack){
  let ms=0
  cue=cut.frames.map(f=>{const start=ms;ms+=Math.round(f.seconds*1000);return start/1000})
  endTime=ms/1000
- // Only a title and an end chord. Allow an independently edited film to
- // drift in duration without playing the end chord over a different shot.
+ // Map each edited shot to its original sound interval. Unchanged shots
+ // stay on the same running track, with no seek between consecutive shots.
+ scoreMap=cut.frames.map((f,i)=>i===lastBlack?[RECORDING-TITLE,TITLE]:
+  i===tail?[261.1,2]:f.card?[0,TITLE]:reference[f.id]||null)
  audioEnd=scored?endTime:0
  sourceOffset=0
  get('vsound').hidden=!scored
@@ -288,6 +306,22 @@ function startAudio(pos){
   play?.catch(()=>{if(epoch===token&&playing&&fromTrack)warn()})
  }catch{warn()}
 }
+function syncShot(pos,now){
+ const src=scoreMap[at]
+ const previous=sourceOffset
+ const can=scored&&!silent&&src&&pos-cue[at]<src[1]-.00001
+ if(can){
+  sourceOffset=src[0]-cue[at]
+  audioEnd=cue[at]+src[1]
+  if(!fromTrack||Math.abs(previous-sourceOffset)>.001){
+   fromTrack=true
+   startAudio(pos+sourceOffset)
+  }
+ }else{
+  if(fromTrack){fromTrack=false;music.pause()}
+  start=now-pos*1000/speed()
+ }
+}
 function run(){
  if(playing)return
  if(finished){show(0);return run()}
@@ -299,11 +333,7 @@ function run(){
  get('vplay').setAttribute('aria-label','Pause')
  reveal()
  start=performance.now()-pos*1000/speed()
- fromTrack=scored&&pos<audioEnd&&!silent
- if(fromTrack){
-  sourceOffset=lastBlack>=0&&at===lastBlack?RECORDING-TITLE-cue[lastBlack]:0
-  startAudio(pos+sourceOffset)
- }
+ syncShot(pos,performance.now())
  if(!playing)return
  playAnimation()
  raf=requestAnimationFrame(tick)
@@ -312,19 +342,17 @@ function tick(now){
  if(!playing||!d.open)return
  let pos
  if(fromTrack){
-  if(at!==lastBlack&&endTime>RECORDING+.001&&music.currentTime>RECORDING-15&&!music.seeking&&waitingFor===null){
-   sourceOffset-=1100
-   music.currentTime-=1100
+  if(waitingFor!==null||music.seeking){
+   raf=requestAnimationFrame(tick)
+   return
   }
-  if(music.ended||music.currentTime-sourceOffset>=audioEnd-.0001){
+  pos=music.ended?Math.min(endTime,RECORDING-sourceOffset):music.currentTime-sourceOffset
+  if(pos>=audioEnd&&audioEnd<cue[at]+duration()-.0001){
    pos=audioEnd
    fromTrack=false
    music.pause()
    start=now-pos*1000/speed()
-  }else if(waitingFor!==null||music.seeking){
-   raf=requestAnimationFrame(tick)
-   return
-  }else pos=music.currentTime-sourceOffset
+  }
  }else pos=Math.max(cue[at],(now-start)*speed()/1000)
  if(pos>=endTime-.00001){
   const last=film.frames.length-1
@@ -339,11 +367,7 @@ function tick(now){
  while(next+1<cue.length&&pos>=cue[next+1]-.00001)next++
  if(next!==at){
   show(next,false,true)
-  if(fromTrack&&next===lastBlack&&Math.abs(cue[next]-(RECORDING-TITLE))>.001){
-   sourceOffset=RECORDING-TITLE-cue[next]
-   music.currentTime=RECORDING-TITLE
-   pos=cue[next]
-  }
+  syncShot(pos,now)
  }
  elapsed=Math.max(0,pos-cue[at])
  clock()
