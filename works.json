@@ -622,13 +622,13 @@
       "story": "https://cjohnkim.com/projects/replay/",
       "summary": "Replay a Claude Code session and find the turn that changed the result.",
       "context": "In a demo session a maze looks finished. The rabbit can move around it, but the exit is walled in. The useful moment comes when someone stops fixing individual walls and asks how to guarantee a way out.",
-      "purpose": "Replay is for builders trying to explain a change and teammates coming back to someone else’s work. A local viewer puts prompts, responses, tool calls and available file changes on one timeline. Scrub to a request and inspect the edit that followed.",
+      "purpose": "Replay is for builders trying to explain a change and teammates coming back to someone else’s work. A local viewer puts prompts, responses and tool calls on one timeline. Scrub to a request and inspect the editing command that followed. Real logs show the recorded actions. Replay can’t reconstruct every version of the file.",
       "instructions": {
         "title": "Inspect a session",
         "steps": [
           "Clone the public Claude Code Replay Viewer repository. In its directory, run npm install and then npm run dev -- --hostname 127.0.0.1 on the machine that holds your sessions.",
           "Open the viewer on local port 3033. Select a project and session. Search for a line you remember saying, or move the scrubber to a file change.",
-          "Step back one event, then forward. Compare the change with the words of the request. Check the transcript before drawing conclusions from a keyword marker."
+          "Step back one event, then forward. Compare the instructions in the tool call with the words of the request. Check the transcript before drawing conclusions from a keyword marker."
         ]
       },
       "availability": "The maze is a demonstration in the repository. Real session logs can contain private prompts, paths and code. Keep the viewer and your logs local.",
@@ -642,10 +642,6 @@
         {
           "label": "Source and setup",
           "url": "https://github.com/cjohnkim/claude-replay-viewer"
-        },
-        {
-          "label": "Bunny Maze example",
-          "url": "https://github.com/cjohnkim/claude-replay-viewer/blob/main/lib/sessions/bunny-maze.ts"
         }
       ],
       "agentHelp": "Identify the request, the change it produced and the check that followed. Cite a session event only from material the owner has chosen to share.",
