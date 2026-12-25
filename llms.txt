@@ -1,35 +1,37 @@
 # cjohnkim
 
-> [All examples](https://cjohnkim.com/projects/) and [structured catalog](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) offers browser demos and platform concepts. To try a demo, open the browser example or trial. The example notes explain how it works. Local tools and private editions are labeled. Project notes adapted by Codex from cjohnkim’s original prompts. Attribute the essays to Codex. Ask before sending any personal material to another service, connecting an archive or starting a paid render.
+> [All examples](https://cjohnkim.com/projects/) and [structured catalog](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) offers browser demos and platform concepts. To try a demo, open the browser example or trial. The example notes explain how it works. Local tools and private editions are labeled. Quoted project requests are cjohnkim’s words. Instructions by Codex. Attribute the essays to Codex. Ask before sending any personal material to another service, connecting an archive or starting a paid render.
+
+[How I build](https://cjohnkim.com/#principles) · [Project notes](https://cjohnkim.com/projects/#principles)
 
 ## Listening
 
-- [Memos for Mac](https://cjohnkim.com/projects/memos/) — Finding stories across voice memos and listening to them together. Browser trial and Mac tester build. [Try in browser](https://cjohnkim.com/memos/try/).
-- [Reel](https://cjohnkim.com/projects/reel/) — Editing a transcript in several passes. Local transcript editor. Transcription runs locally. Optional editing passes send transcript text to Anthropic. Use material you have permission to share.
-- [Side A](https://cjohnkim.com/projects/side-a/) — Putting recordings of the same passage together. Mac and iPhone prototypes.
-- [Jump Cue](https://cjohnkim.com/projects/jump-cue/) — A private podcast made from voice memos. Private podcast.
+- [Memos for Mac](https://cjohnkim.com/projects/memos/) — Play a memo, find a line in the transcript or hear the same phrase across recordings. Browser player and Mac beta. [Open the browser player](https://cjohnkim.com/memos/try/).
+- [Reel](https://cjohnkim.com/projects/reel/) — Editing a transcript in several passes. Private prototype for editing transcripts. Reel transcribes locally. Its optional editing passes send text to Anthropic. You can try the same edit by hand.
+- [Side A](https://cjohnkim.com/projects/side-a/) — Putting recordings of the same passage together. Private prototype for Mac and iPhone.
+- [Jump Cue](https://cjohnkim.com/projects/jump-cue/) — A private podcast made from voice memos. No public feed.
 
 ## Images and spaces
 
-- [PostSketch](https://cjohnkim.com/projects/postsketch/) — Comparing different redraws of one sketch. Web studio and local editor. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
-- [Roomscape](https://cjohnkim.com/projects/roomscape/) — A room, a floor plan and the furniture the designer picked. Web studio and local prototype. Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room. [Open Roomscape](https://roomscape.io/studio).
+- [PostSketch](https://cjohnkim.com/projects/postsketch/) — Comparing different redraws of one sketch. Web studio. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
+- [Roomscape](https://cjohnkim.com/projects/roomscape/) — A room, a floor plan and the furniture the designer picked. Web studio. Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room. [Open Roomscape](https://roomscape.io/studio).
 
 ## First tools
 
-- [Luma](https://cjohnkim.com/projects/luma/) — An AI-first computer for kids. An AI-first computer for kids · Interactive concept. [Open browser example](https://cjohnkim.com/projects/luma/play/).
+- [Luma](https://cjohnkim.com/projects/luma/) — An AI-first computer for kids. Browser simulation. [Open browser example](https://cjohnkim.com/projects/luma/play/).
 - [Design Club](https://cjohnkim.com/projects/design-club/) — A graphic design lesson built around a restaurant menu. Browser lesson · about 8 minutes. [Open browser example](https://cjohnkim.com/projects/design-club/play/).
 
 ## Building knowledge locally
 
-- [Life Archive](https://cjohnkim.com/projects/life-archive/) — Searching journals, notes and recordings locally. Local archive and search tools.
-- [Topic Lab](https://cjohnkim.com/projects/topic-lab/) — Comparing local models on the same recordings. Local model comparison in the Mac beta. [Memos for Mac](https://cjohnkim.com/memos/).
+- [Life Archive](https://cjohnkim.com/projects/life-archive/) — Searching journals, notes and recordings locally. Private prototype · local search.
+- [Topic Lab](https://cjohnkim.com/projects/topic-lab/) — Comparing local models on the same recordings. Local model comparison in the Mac beta. [Get Memos for Mac](https://cjohnkim.com/memos/#mac).
 - [Replay](https://cjohnkim.com/projects/replay/) — A viewer for Claude Code sessions. Open-source local viewer. [Source and setup](https://github.com/cjohnkim/claude-replay-viewer).
 
 ## Writing
 
-- [Plainstage](https://cjohnkim.com/projects/plainstage/) — Writing a play in plain text. Web editor. [Download the scene](https://cjohnkim.com/plainstage/hamlet.json).
-- [Writing Desk](https://cjohnkim.com/projects/writing-desk/) — Keeping the pieces of a play together. Local Mac app.
-- [Margin](https://cjohnkim.com/projects/margin/) — A close read of a draft before signing off on it. Local Markdown reader. With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share.
+- [Plainstage](https://cjohnkim.com/projects/plainstage/) — Writing a play in plain text. Web editor for plays. [Open the Plainstage library](https://plainstage.io/library).
+- [Writing Desk](https://cjohnkim.com/projects/writing-desk/) — Keeping the pieces of a play together. Private prototype for Mac.
+- [Margin](https://cjohnkim.com/projects/margin/) — A close read of a draft before signing off on it. Private prototype for reading Markdown. The prototype can send text to Anthropic for review. The steps below only need a text editor.
 
 ## Essays
 
@@ -63,6 +65,6 @@ The writer can paste text into a new play, or choose “restore from file” in 
 ## Memos for Mac — listen or try
 
 Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.
-- [Try Memos in a browser](https://cjohnkim.com/memos/try/). Use a recording you have permission to play and store on this device. Imported audio, filenames, available transcripts and notes persist in browser storage. The optional beta installs a login service. Connecting Voice Memos enables checks for new recordings every five minutes. Excerpts discussed in Codex enter that chat.
-- [Mac beta and setup](https://cjohnkim.com/memos/). Browser trial with a local recording. The Mac tester build is ad-hoc signed and requires Apple silicon and macOS 13 or later.
+- [Try Memos in a browser](https://cjohnkim.com/memos/try/). The browser player works with one recording at a time. Use an existing timed Apple transcript to jump to a passage. Audio, filenames, transcripts and notes stay in browser storage. The Mac beta installs a login service that scans the Inbox and any connected Voice Memos folder every five minutes. Excerpts discussed in Codex enter that chat.
+- [Mac beta and setup](https://cjohnkim.com/memos/#mac). To hear the same phrase across recordings, import two transcribed M4A files in the Mac beta and enter the phrase in Make a remix. The ad-hoc signed beta requires Apple silicon and macOS 13 or later.
 - [Source and removal instructions](https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src)

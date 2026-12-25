@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Margin","description":"A close read of a draft before signing off on it.","url":"https://cjohnkim.com/projects/margin/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Writing","inLanguage":"en","creditText":"Project notes adapted by Codex from cjohnkim’s original prompts."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Margin","description":"A close read of a draft before signing off on it.","url":"https://cjohnkim.com/projects/margin/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Writing","inLanguage":"en","creditText":"Quoted project requests are cjohnkim’s words. Instructions by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/margin"></script>
 </head>
 <body>
@@ -18,21 +18,19 @@
 <main>
 <article>
 <h1>Margin</h1>
-<p class="status">Local Markdown reader</p>
+<p class="status">Private prototype for reading Markdown</p>
 
-<p>I want to see the whole argument while I’m working on one sentence.</p>
-<p>Margin flags claims and attributions in a Markdown draft so I can check them in context.</p>
-<aside>With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share.</aside>
+<blockquote>“a distilled view that could take 100 pages and show you the 2 thoughts. you need the wider shape.”</blockquote>
+<p>Before signing off on somebody else’s draft, you need to know which claims you can stand behind. Margin marks passages to check and keeps the rest of the argument in view.</p>
 
+<div class="directions"><h2>Try it in a document you’re reviewing</h2><aside>The prototype can send text to Anthropic for review. The steps below only need a text editor.</aside><ol><li>Write down the main point in your own words.</li>
+<li>Highlight one sentence you’d hesitate to repeat. Leave a comment with the source you’d need to check it.</li>
+<li>Follow the source. Keep the sentence, narrow it or cut it. Read the whole paragraph again.</li></ol></div>
 
-<h2>Read one claim closely</h2>
-<ol><li>Open a Markdown draft in the local reader. Start with the full text so you know what the author is trying to say.</li>
-<li>Pick a flag. Ask what evidence would settle it. Follow the source, narrow the sentence or cut the claim.</li>
-<li>Read the revised paragraph in context. A flag is an invitation to check something. The author decides what survives.</li></ol>
 
 <p class="related">See also <a href="/projects/reel/" data-count="story">Reel</a> — Editing a transcript in several passes.</p>
 </article>
 </main>
-<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes adapted by Codex from cjohnkim’s original prompts. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
+<footer><a href="/projects/" data-count="projects">All projects</a><a href="/#principles" data-count="visit">How I build</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Quoted project requests are cjohnkim’s words. Instructions by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
 </body>
 </html>

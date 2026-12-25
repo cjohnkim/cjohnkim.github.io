@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Memos for Mac — cjohnkim</title>
-<meta name="description" content="Finding stories across voice memos and listening to them together.">
+<meta name="description" content="Play a memo, find a line in the transcript or hear the same phrase across recordings.">
 
 <link rel="canonical" href="https://cjohnkim.com/projects/memos/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Memos for Mac","description":"Finding stories across voice memos and listening to them together.","url":"https://cjohnkim.com/projects/memos/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Listening","inLanguage":"en","creditText":"Project notes adapted by Codex from cjohnkim’s original prompts."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Memos for Mac","description":"Play a memo, find a line in the transcript or hear the same phrase across recordings.","url":"https://cjohnkim.com/projects/memos/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Listening","inLanguage":"en","creditText":"Quoted project requests are cjohnkim’s words. Instructions by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/memos"></script>
 </head>
 <body>
@@ -18,20 +18,19 @@
 <main>
 <article>
 <h1>Memos for Mac</h1>
-<p class="status">Browser trial and Mac tester build</p>
+<p class="status">Browser player and Mac beta</p>
 
-<p>“like i want to be able to say - find me all the good stories. and then you go through all the transcripts and put a story together for me across recordings”</p>
-<p>I asked Codex for that. In the Mac beta I can search for a word or phrase across transcripts and play the matching parts together.</p>
-<aside>The browser trial works with a recording you choose. Use one you have permission to store. The Mac beta is ad-hoc signed and installs a local service that starts at login. It checks for new recordings every five minutes. Connecting the Voice Memos folder is optional.</aside>
-<nav class="actions" aria-label="Get started"><a href="/memos/try/" data-count="trial">Try in browser</a> <a href="/memos/" data-count="memos">Mac beta details</a></nav>
+<blockquote>“find me all the good stories. and then you go through all the transcripts and put a story together for me across recordings”</blockquote>
+<p>You remember talking about an idea a few times. Which recordings was it in? On a Mac, Memos can find the passages and play them together. You can hear how the idea changed.</p>
 
-<h2>Two things to try</h2>
-<ol><li>In the browser, open a recording. If it has a timed Apple transcript, click a timestamp to hear that part. Try leaving a note. The recording, its filename, the transcript and any notes stay in this browser until the site data is cleared.</li>
-<li>On the Mac, choose Setup → Open Inbox. Add two M4As with transcripts. Pick a word or phrase that comes up in both and enter it in “Make a remix.” The beta plays the matching bits together.</li></ol>
+<div class="ways" role="group" aria-label="What you can do with Memos"><section><h2>Listen to one recording</h2><p>Choose an audio file from your device. Play it and save a note. If the file includes a timed Apple transcript, click a timestamp to hear that part. The browser player reads existing transcripts. It can’t create one or combine recordings.</p><aside>Nothing to install. Your audio, filename, transcript and notes stay in this browser on this device until the site data is cleared.</aside><a href="/memos/try/" data-count="trial">Open the browser player</a></section>
+<section><h2>Find a phrase across recordings on a Mac</h2><p>Import two voice memos with transcripts. In Make a remix, enter a phrase they have in common. The Mac app plays the matching clips back to back. You can do this without an AI model.</p><aside>Requires an Apple silicon Mac (M1 or newer) with macOS 13 or later. The beta installs a helper that starts when you log in.</aside><a href="/memos/#mac" data-count="memos">Check requirements and download the Mac beta</a></section>
+<section><h2>Make a story from several memos</h2><p>With a local text model running in Ollama, ask for a story in Make a remix. The model looks for passages in the transcripts and tries to arrange them into a story using the original audio.</p><a href="/memos/#stories" data-count="memos">Set up story editing on the Mac</a></section></div>
+
 
 <p class="related">See also <a href="/projects/topic-lab/" data-count="story">Topic Lab</a> — Comparing local models on the same recordings.</p>
 </article>
 </main>
-<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes adapted by Codex from cjohnkim’s original prompts. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
+<footer><a href="/projects/" data-count="projects">All projects</a><a href="/#principles" data-count="visit">How I build</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Quoted project requests are cjohnkim’s words. Instructions by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
 </body>
 </html>

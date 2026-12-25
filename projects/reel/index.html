@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reel","description":"Editing a transcript in several passes.","url":"https://cjohnkim.com/projects/reel/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Listening","inLanguage":"en","creditText":"Project notes adapted by Codex from cjohnkim’s original prompts."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reel","description":"Editing a transcript in several passes.","url":"https://cjohnkim.com/projects/reel/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Listening","inLanguage":"en","creditText":"Quoted project requests are cjohnkim’s words. Instructions by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/reel"></script>
 </head>
 <body>
@@ -18,21 +18,19 @@
 <main>
 <article>
 <h1>Reel</h1>
-<p class="status">Local transcript editor</p>
+<p class="status">Private prototype for editing transcripts</p>
 
-<p>I wanted to try the same idea as PostSketch with audio.</p>
-<p>Reel keeps the audio and the raw transcript alongside each edit. Cleaned, Ordered and Distilled each get their own file.</p>
-<aside>Transcription runs locally. Optional editing passes send transcript text to Anthropic. Use material you have permission to share.</aside>
+<blockquote>“here's something raw. now here's the same material simplified, clarified, cleaned up lines. there is nuance from audio to text where pauses determine some of how filters work. intonation might impact as well.”</blockquote>
+<p>A readable transcript can lose the pause that made a line work. Reel keeps the recording, the transcript and each edit together so you can listen as you revise.</p>
 
+<div class="directions"><h2>Try it with a minute of speech</h2><aside>Reel transcribes locally. Its optional editing passes send text to Anthropic. You can try the same edit by hand.</aside><ol><li>Save the recording and an untouched copy of its transcript.</li>
+<li>In a second copy, break the text into thoughts where you hear the speaker pause. Move the thoughts into the order you’d like to read them.</li>
+<li>Shorten the passage. Play the original again and check whether a correction or a change of mind got lost.</li></ol></div>
 
-<h2>Make a short reading copy</h2>
-<ol><li>Open a recording and transcribe it locally with Whisper. Listen through the section you intend to use.</li>
-<li>Select the time range. Run Cleaned first and compare it with the raw words. Try Ordered or Distilled only if the piece needs it.</li>
-<li>Open the chosen version in Margin for a closer read. Go back to the audio for any direct quotation.</li></ol>
 
 <p class="related">See also <a href="/projects/margin/" data-count="story">Margin</a> — A close read of a draft before signing off on it.</p>
 </article>
 </main>
-<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes adapted by Codex from cjohnkim’s original prompts. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
+<footer><a href="/projects/" data-count="projects">All projects</a><a href="/#principles" data-count="visit">How I build</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Quoted project requests are cjohnkim’s words. Instructions by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
 </body>
 </html>

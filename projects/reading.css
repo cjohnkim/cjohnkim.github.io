@@ -15,6 +15,18 @@ h1{font-size:1.8em}
 h2{font-size:1.15em;margin:1.95rem 0 .6rem}
 .status,figcaption,aside{color:var(--soft);font-size:.9em}
 .status{margin-top:.22rem}
+blockquote{margin:1.2rem 0 .8rem;font-size:1.1em;line-height:1.35;text-wrap:pretty}
+.ways{margin-top:1.25rem}
+.ways section{border-top:1px solid var(--rule);padding:1rem 0}
+.ways h2{margin:0}
+.ways p,.ways aside{margin-top:.55em}
+.ways a{display:inline-block;margin-top:.5em}
+.ways section:last-child{padding-bottom:0}
+.directions{margin:1.45rem 0}
+.directions h2{margin:0 0 .6rem}
+.directions .actions{margin:.8em 0}
+.directions aside{margin:.8em 0}
+.related{border-top:1px solid var(--rule);padding-top:1em}
 p{margin-top:1rem;text-wrap:pretty}
 .actions{margin-top:1.15rem}
 .actions a{color:var(--accent)}

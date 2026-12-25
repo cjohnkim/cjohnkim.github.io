@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Life Archive","description":"Searching journals, notes and recordings locally.","url":"https://cjohnkim.com/projects/life-archive/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Project notes adapted by Codex from cjohnkim’s original prompts."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Life Archive","description":"Searching journals, notes and recordings locally.","url":"https://cjohnkim.com/projects/life-archive/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Quoted project requests are cjohnkim’s words. Instructions by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/life-archive"></script>
 </head>
 <body>
@@ -18,21 +18,19 @@
 <main>
 <article>
 <h1>Life Archive</h1>
-<p class="status">Local archive and search tools</p>
+<p class="status">Private prototype · local search</p>
 
-<p>I want to look across years of journals and recordings and see how the same ideas come up in each.</p>
-<p>Some of the recordings were readings of plays. The system treated lines from the plays as my own words.</p>
-<aside>The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. It has no access to anyone’s archive.</aside>
+<blockquote>“the long transcript you pointed at is in fact a play reading - not just me speaking”</blockquote>
+<p>Life Archive searches writing and recordings together. A transcript alone can make a line from a play look like the speaker’s own words. The search results point back to dated sources so you can check.</p>
 
+<div class="directions"><h2>Trace one idea through your own files</h2><ol><li>Pick a subject. Search a folder of notes and transcripts for the words you use for it.</li>
+<li>Copy each match into a document with its date and a link to the original. Keep the author or speaker with each line.</li>
+<li>Read the matches in order. Listen to the recording before attributing a line to anyone.</li></ol></div>
 
-<h2>Build a collection you can question</h2>
-<ol><li>Begin with a small folder you know well. Import it, inspect the inventory and compare a reading copy with its original. Record what’s missing.</li>
-<li>With Ollama and the local models installed, run life-archive embed. Then use life-archive ask with a question whose answer you can check. The deep option adds a separate evidence pass.</li>
-<li>Open the numbered passages. Check dates, listen to the recording where one exists and revise the answer to reflect what the collection actually covers.</li></ol>
 
 <p class="related">See also <a href="/projects/topic-lab/" data-count="story">Topic Lab</a> — Comparing local models on the same recordings.</p>
 </article>
 </main>
-<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes adapted by Codex from cjohnkim’s original prompts. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
+<footer><a href="/projects/" data-count="projects">All projects</a><a href="/#principles" data-count="visit">How I build</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Quoted project requests are cjohnkim’s words. Instructions by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
 </body>
 </html>

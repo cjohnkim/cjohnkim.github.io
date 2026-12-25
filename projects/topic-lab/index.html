@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Topic Lab","description":"Comparing local models on the same recordings.","url":"https://cjohnkim.com/projects/topic-lab/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Project notes adapted by Codex from cjohnkim’s original prompts."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Topic Lab","description":"Comparing local models on the same recordings.","url":"https://cjohnkim.com/projects/topic-lab/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Quoted project requests are cjohnkim’s words. Instructions by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/topic-lab"></script>
 </head>
 <body>
@@ -20,22 +20,20 @@
 <h1>Topic Lab</h1>
 <p class="status">Local model comparison in the Mac beta</p>
 
-<p>I want to keep my observations about a set of recordings even when I change models.</p>
-<p>Topic Lab saves the passages, prompt and model used for each run. I can change one of those things and compare the answers.</p>
-<aside>Model comparison requires the Mac tester build and a local Ollama model. The beta installs a service that starts at login. Choose only transcripts you have permission to process.</aside>
-<nav class="actions" aria-label="Get started"><a href="/memos/" data-count="memos">Memos for Mac</a> <a href="https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/reader/research.py" data-count="visit" rel="noreferrer">Read the comparison code</a></nav>
+<blockquote>“test models on the same data set (memos)”</blockquote>
+<p>When two models give different answers, did they read the same passages? Topic Lab saves the passages, prompt and model with each run so you can check.</p>
+
+<div class="directions"><h2>Compare two models on your Mac</h2><aside>Use the Memos Mac beta with Ollama and two local text models installed. The beta installs a helper that starts at login.</aside><nav class="actions" aria-label="Get started"><a href="/memos/#mac" data-count="memos">Get Memos for Mac</a> <a href="https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/reader/research.py" data-count="visit" rel="noreferrer">Read the comparison code</a></nav><ol><li>In the Mac beta, choose Topic lab and freeze a small set of transcribed recordings. Ask one question. Inspect the selected passages, up to twelve at a time.</li>
+<li>Run two installed Ollama models against the same evidence. Keep the prompt unchanged on the first pass.</li>
+<li>Open the citations. Check whether the passage supports the claim even when the label is valid. Save your observation, then change one part of the prompt and try again.</li></ol></div>
 <figure><figcaption>A two-line test</figcaption><p class="sample">[1] Polonius asks what Hamlet is reading.
 [2] Hamlet replies, “Words, words, words.”
 
 Question — What book is he reading?</p><details data-count="example"><summary>Compare two possible readings</summary><p>A literal reading says that Hamlet gives the contents in the broadest possible terms [2]. A dramatic reading hears him evading a question [1, 2]. Neither supplies a title. These are editorial examples you can use to check a model’s answer.</p></details></figure>
-<h2>Run a comparison</h2>
-<ol><li>In the Mac beta, choose Topic lab and freeze a small set of transcribed recordings. Ask one question. Inspect the selected passages, up to twelve at a time.</li>
-<li>Run two installed Ollama models against the same evidence. Keep the prompt unchanged on the first pass.</li>
-<li>Open the citations. Check whether the passage supports the claim even when the label is valid. Save your observation, then change one part of the prompt and try again.</li></ol>
 
 <p class="related">See also <a href="/projects/life-archive/" data-count="story">Life Archive</a> — Searching journals, notes and recordings locally.</p>
 </article>
 </main>
-<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes adapted by Codex from cjohnkim’s original prompts. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
+<footer><a href="/projects/" data-count="projects">All projects</a><a href="/#principles" data-count="visit">How I build</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Quoted project requests are cjohnkim’s words. Instructions by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
 </body>
 </html>

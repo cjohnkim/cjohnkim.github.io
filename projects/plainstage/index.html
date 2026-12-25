@@ -10,7 +10,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Plainstage","description":"Writing a play in plain text.","url":"https://cjohnkim.com/projects/plainstage/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Writing","inLanguage":"en","creditText":"Project notes adapted by Codex from cjohnkim’s original prompts."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Plainstage","description":"Writing a play in plain text.","url":"https://cjohnkim.com/projects/plainstage/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Writing","inLanguage":"en","creditText":"Quoted project requests are cjohnkim’s words. Instructions by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/plainstage"></script>
 </head>
 <body>
@@ -18,22 +18,20 @@
 <main>
 <article>
 <h1>Plainstage</h1>
-<p class="status">Web editor</p>
+<p class="status">Web editor for plays</p>
 
-<p>I want to be able to start typing a play as soon as I open the page.</p>
-<p>In Plainstage I can write the dialogue in plain text and switch speakers using the cast list.</p>
+<blockquote>“the play script should not move. it should be stable. you are suddenly just writing.”</blockquote>
+<p>Switching speakers can interrupt the rhythm of writing dialogue. In Plainstage you can type straight through in plain text or pick a name from the cast.</p>
 
-<nav class="actions" aria-label="Get started"><a href="/plainstage/hamlet.json" data-count="scene" download="Hamlet-II-ii.json">Download the scene</a> <a href="https://plainstage.io/library" data-count="plainstage" rel="noreferrer">Open the Library</a> <a href="/plainstage/scene.schema.json" data-count="visit">File format</a></nav>
+<div class="directions"><h2>Write a scene</h2><nav class="actions" aria-label="Get started"><a href="https://plainstage.io/library" data-count="plainstage" rel="noreferrer">Open the Plainstage library</a> <a href="/plainstage/hamlet.json" data-count="scene" download="Hamlet-II-ii.json">Download the Hamlet scene</a> <a href="/plainstage/scene.schema.json" data-count="visit">Scene file format</a></nav><ol><li>Open the library and choose “+ new”. Type a character’s name in capitals, a colon and the line. Start each speech on its own line.</li>
+<li>Put stage directions on a line without a speaker’s name.</li>
+<li>To try the two lines below, download the scene and choose “restore from file” in the library. Choose the file and confirm to add a copy.</li></ol></div>
 <figure><figcaption>Two lines from Hamlet, Act II, scene ii</figcaption><p class="sample">POLONIUS: What do you read, my lord?
 HAMLET: Words, words, words.</p><p class="status">William Shakespeare. The download contains these two speeches and both cast names.</p></figure>
-<h2>Start with the exchange</h2>
-<ol><li>Download the scene. In the Plainstage Library choose “restore from file,” select the JSON file and confirm. You’ll get a new copy.</li>
-<li>Put the cursor between the two speeches. On a line of its own, type “He turns a page.” Read it once with the pause, then once without.</li>
-<li>To start from scratch, choose “+ new” in the Library and type directly on the page.</li></ol>
 
 <p class="related">See also <a href="/projects/writing-desk/" data-count="story">Writing Desk</a> — Keeping the pieces of a play together.</p>
 </article>
 </main>
-<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes adapted by Codex from cjohnkim’s original prompts. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
+<footer><a href="/projects/" data-count="projects">All projects</a><a href="/#principles" data-count="visit">How I build</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Quoted project requests are cjohnkim’s words. Instructions by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
 </body>
 </html>
