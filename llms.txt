@@ -23,7 +23,7 @@
 
 ## Film and interactive stories
 
-- [Breath](https://cjohnkim.com/projects/breath/) — Watch a family story unfold in still images and sound. Film · 11 min 17 s. [Watch the opening · 1:53](https://cjohnkim.com/jin/opening/).
+- [Breath](https://cjohnkim.com/projects/breath/) — Watch a family story unfold in still images and sound. Film · 11 min 20 s. [Watch the opening · 1:56](https://cjohnkim.com/jin/opening/).
 - [The Other Bank](https://cjohnkim.com/projects/other-bank/) — Keep the bell at a ferry crossing. Decide when to send the boat. Playable · one or two people. [Open browser example](https://cjohnkim.com/projects/other-bank/play/).
 - [The Corner Piece](https://cjohnkim.com/projects/corner-piece/) — Find out who steered the ferry before you paint the memorial. Playable mystery · one person. [Open browser example](https://cjohnkim.com/projects/corner-piece/play/).
 
@@ -72,8 +72,8 @@ Search transcribed Voice Memos, play matches in sequence and follow a passage ba
 ## Breath — watch
 
 Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A film in still images, captions and sound about their daughter Jin.
-- [Opening, 1 min 53 s](https://cjohnkim.com/jin/opening/)
-- [Full film, 11 min 17 s](https://cjohnkim.com/jin/)
-- [Dinner scene at 0:10](https://cjohnkim.com/jin/opening/#date-night)
+- [Opening, 1 min 56 s](https://cjohnkim.com/jin/opening/)
+- [Full film, 11 min 20 s](https://cjohnkim.com/jin/)
+- [Dinner scene at 0:13](https://cjohnkim.com/jin/opening/#date-night)
 
 Open the player, then press Play or Space. Use the left and right arrow keys to step through stills. The full film includes the opening.

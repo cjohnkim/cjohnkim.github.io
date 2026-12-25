@@ -118,22 +118,22 @@
       "type": "Film",
       "opening": {
         "url": "https://cjohnkim.com/jin/opening/",
-        "duration": "PT1M53.1S",
+        "duration": "PT1M56.1S",
         "frames": 36
       },
       "film": {
         "url": "https://cjohnkim.com/jin/",
-        "duration": "PT11M17.3S",
+        "duration": "PT11M20.3S",
         "frames": 154
       },
       "excerpt": {
         "name": "After dinner",
         "url": "https://cjohnkim.com/jin/opening/#date-night",
-        "startSeconds": 10.2
+        "startSeconds": 13.2
       },
       "controls": "Open the player, then press Play or Space. Use the left and right arrow keys to step through stills. The full film includes the opening.",
       "group": "Film and interactive stories",
-      "status": "Film · 11 min 17 s",
+      "status": "Film · 11 min 20 s",
       "story": "https://cjohnkim.com/projects/breath/",
       "summary": "Watch a family story unfold in still images and sound.",
       "context": "A hospital corridor. The rattle of wheels. A cut to a woman carrying leftovers to the car. For a moment the sound of one place belongs to the other.",
@@ -142,17 +142,17 @@
         "title": "Watch it two ways",
         "steps": [
           "Start with the opening. Press Play and give it just under two minutes. The full film includes that sequence.",
-          "For a closer look, pause and use the left and right arrows, or tap either side of the picture. Listen again across the cut at ten seconds."
+          "For a closer look, pause and use the left and right arrows, or tap either side of the picture. Listen again across the cut at thirteen seconds."
         ]
       },
       "availability": "The opening includes a car crash and a difficult childbirth.",
       "actions": [
         {
-          "label": "Watch the opening · 1:53",
+          "label": "Watch the opening · 1:56",
           "url": "https://cjohnkim.com/jin/opening/"
         },
         {
-          "label": "Full film · 11:17",
+          "label": "Full film · 11:20",
           "url": "https://cjohnkim.com/jin/"
         }
       ],
