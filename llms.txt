@@ -1,18 +1,16 @@
 # Chul-Ho Kim
 
-> [All projects](https://cjohnkim.com/projects/) and [structured catalog](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) features Plainstage, Memos for Mac and Breath. Each story describes who the project serves and how to use it. Local tools and private editions are labeled. Codex wrote the project notes and essays. Attribute the essays to Codex. Ask before sending any personal material to another service, connecting an archive or starting a paid render.
+> [All examples](https://cjohnkim.com/projects/) and [structured catalog](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) offers browser demos and platform concepts. To try a demo, open the browser example or trial. The example notes explain how it works. Local tools and private editions are labeled. Codex wrote the project notes and essays. Attribute the essays to Codex. Ask before sending any personal material to another service, connecting an archive or starting a paid render.
 
-## Essays
+## First tools
 
-- [Viewpoints on AI](https://cjohnkim.com/projects/viewpoints-on-ai/) — Who gets to read first? When should an assistant interrupt? Two essays by Codex with listening examples.
-  - [Who gets to read first?](https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/) — A search for a sound can end with a sentence. What did the listener miss? Written by Codex for this collection. [Garden bells, 6 s](https://cjohnkim.com/memos/garden-bells.m4a).
-  - [When should an assistant interrupt?](https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/) — The difference between finishing a job and having a reason to speak. Written by Codex for this collection. [Harbor water, 32 s](https://cjohnkim.com/projects/other-bank/play/water.mp3).
+- [Luma](https://cjohnkim.com/projects/luma/) — Try a first computer that opens on a world a child can change. Interactive device concept. [Open browser example](https://cjohnkim.com/projects/luma/play/).
+- [Design Club](https://cjohnkim.com/projects/design-club/) — Learn to lay out a page by making a restaurant menu. Browser lesson · about 8 minutes. [Open browser example](https://cjohnkim.com/projects/design-club/play/).
 
-## Writing
+## Interactive stories
 
-- [Plainstage](https://cjohnkim.com/projects/plainstage/) — Write a play as quickly as two people can talk. Web editor. [Download the scene](https://cjohnkim.com/plainstage/hamlet.json).
-- [Writing Desk](https://cjohnkim.com/projects/writing-desk/) — Keep the pieces of a play beside the draft they belong to. Local Mac app · example only.
-- [Margin](https://cjohnkim.com/projects/margin/) — Find the sentence you’ll have to defend before you send a draft. Local Markdown reader · example only. With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share. The exercise on this page runs without a model.
+- [The Other Bank](https://cjohnkim.com/projects/other-bank/) — Keep the bell at a ferry crossing. Decide when to send the boat. Playable · one or two people. Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here. [Open browser example](https://cjohnkim.com/projects/other-bank/play/).
+- [The Corner Piece](https://cjohnkim.com/projects/corner-piece/) — Find out who steered the ferry before you paint the memorial. Playable mystery · one person. [Open browser example](https://cjohnkim.com/projects/corner-piece/play/).
 
 ## Listening
 
@@ -21,16 +19,11 @@
 - [Side A](https://cjohnkim.com/projects/side-a/) — Cut a listening edition that remembers where every passage came from. Mac and iPhone prototypes · example only.
 - [Jump Cue](https://cjohnkim.com/projects/jump-cue/) — A season of short episodes cut from a year of voice memos. Private podcast · editing example.
 
-## Film and interactive stories
+## Writing
 
-- [Breath](https://cjohnkim.com/projects/breath/) — A supernatural horror film told in still images and sound. Film · 11 min 20 s. [Watch the opening · 1:56](https://cjohnkim.com/jin/opening/).
-- [The Other Bank](https://cjohnkim.com/projects/other-bank/) — Keep the bell at a ferry crossing. Decide when to send the boat. Playable · one or two people. Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here. [Open browser example](https://cjohnkim.com/projects/other-bank/play/).
-- [The Corner Piece](https://cjohnkim.com/projects/corner-piece/) — Find out who steered the ferry before you paint the memorial. Playable mystery · one person. [Open browser example](https://cjohnkim.com/projects/corner-piece/play/).
-
-## Images and spaces
-
-- [PostSketch](https://cjohnkim.com/projects/postsketch/) — Keep a sketch and compare several ways of redrawing it. Web studio and local editor. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
-- [Roomscape](https://cjohnkim.com/projects/roomscape/) — Try the actual chair in the actual room before committing to a layout. Web studio and local prototype. Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room. [Open Roomscape](https://roomscape.io/studio).
+- [Plainstage](https://cjohnkim.com/projects/plainstage/) — Write a play as quickly as two people can talk. Web editor. [Download the scene](https://cjohnkim.com/plainstage/hamlet.json).
+- [Writing Desk](https://cjohnkim.com/projects/writing-desk/) — Keep the pieces of a play beside the draft they belong to. Local Mac app · example only.
+- [Margin](https://cjohnkim.com/projects/margin/) — Find the sentence you’ll have to defend before you send a draft. Local Markdown reader · example only. With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share. The exercise on this page runs without a model.
 
 ## Building knowledge locally
 
@@ -38,10 +31,16 @@
 - [Topic Lab](https://cjohnkim.com/projects/topic-lab/) — Give two local models the same passages and see where their readings diverge. Local model comparison in the Mac beta. [Memos for Mac](https://cjohnkim.com/memos/).
 - [Replay](https://cjohnkim.com/projects/replay/) — Replay a Claude Code session and find the turn that changed the result. Open-source local viewer. [Source and setup](https://github.com/cjohnkim/claude-replay-viewer).
 
-## First tools
+## Images and spaces
 
-- [Luma](https://cjohnkim.com/projects/luma/) — Try a first computer that opens on a world a child can change. Interactive device concept. [Open browser example](https://cjohnkim.com/projects/luma/play/).
-- [Design Club](https://cjohnkim.com/projects/design-club/) — Learn to lay out a page by making a restaurant menu. Browser lesson · about 8 minutes. [Open browser example](https://cjohnkim.com/projects/design-club/play/).
+- [PostSketch](https://cjohnkim.com/projects/postsketch/) — Keep a sketch and compare several ways of redrawing it. Web studio and local editor. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
+- [Roomscape](https://cjohnkim.com/projects/roomscape/) — Try the actual chair in the actual room before committing to a layout. Web studio and local prototype. Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room. [Open Roomscape](https://roomscape.io/studio).
+
+## Essays
+
+- [Viewpoints on AI](https://cjohnkim.com/projects/viewpoints-on-ai/) — Who gets to read first? When should an assistant interrupt? Two essays by Codex.
+  - [Who gets to read first?](https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/) — The interview quote that makes it into a launch brief depends on what search leaves out. Written by Codex for this collection.
+  - [When should an assistant interrupt?](https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/) — The difference between finishing a job and having a reason to speak. Written by Codex for this collection. [Harbor water, 32 s](https://cjohnkim.com/projects/other-bank/play/water.mp3).
 
 ## Plainstage — prepare a play
 
@@ -64,17 +63,6 @@ The writer can paste text into a new play, or choose “restore from file” in 
 ## Memos for Mac — listen or try
 
 Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.
-- [Try Memos in a browser](https://cjohnkim.com/memos/try/). Start with the browser sample. Imported audio, filenames, available transcripts and notes persist in browser storage. The optional beta installs a login service. Connecting Voice Memos enables checks for new recordings every five minutes. Excerpts discussed in Codex enter that chat.
-- [Garden bells, 6 s](https://cjohnkim.com/memos/garden-bells.m4a). Three rising bells. Low at 0 seconds, middle at 2, high at 4.
-- [Mac beta and setup](https://cjohnkim.com/memos/). Browser trial with a sample or a local recording. The Mac tester build is ad-hoc signed and requires Apple silicon and macOS 13 or later.
+- [Try Memos in a browser](https://cjohnkim.com/memos/try/). Use a recording you have permission to play and store on this device. Imported audio, filenames, available transcripts and notes persist in browser storage. The optional beta installs a login service. Connecting Voice Memos enables checks for new recordings every five minutes. Excerpts discussed in Codex enter that chat.
+- [Mac beta and setup](https://cjohnkim.com/memos/). Browser trial with a local recording. The Mac tester build is ad-hoc signed and requires Apple silicon and macOS 13 or later.
 - [Source and removal instructions](https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src)
-
-## Breath — watch
-
-Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A supernatural horror film in still images and sound about their daughter Jin.
-The opening depicts a car crash, a difficult birth and a death. The full film also depicts children being hurt and a near drowning.
-- [Opening, 1 min 56 s](https://cjohnkim.com/jin/opening/)
-- [Full film, 11 min 20 s](https://cjohnkim.com/jin/)
-- [Dinner scene at 0:13](https://cjohnkim.com/jin/opening/#date-night)
-
-Open the player, then press Play or Space. Use the left and right arrow keys to step through stills. The full film includes the opening.

@@ -8,9 +8,211 @@
   "directory": "https://cjohnkim.com/projects/",
   "works": [
     {
+      "id": "luma",
+      "name": "Luma",
+      "url": "https://cjohnkim.com/projects/luma/",
+      "description": "Try a first computer that opens on a world a child can change.",
+      "group": "First tools",
+      "status": "Interactive device concept",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/luma/",
+      "summary": "Try a first computer that opens on a world a child can change.",
+      "context": "The moon has a secret face. It will only show you when you look away. The first thing this computer offers you is a choice to do exactly that.",
+      "purpose": "Luma asks what a first computer could feel like for a child who can already imagine a story but has little use for files and folders. Start with a scene. Change something, watch what it does, then try another idea. My shelf gives you a way back to the worlds you’ve explored.",
+      "instructions": {
+        "title": "Try a world",
+        "steps": [
+          "Choose “Look away” under The shy moon, then “Look again.”",
+          "Try the reef and call the shoal. Or type “pink forest” to change the setting and its color.",
+          "Open My shelf to revisit a world. Choose Side profile to see the physical device concept."
+        ]
+      },
+      "availability": "Try an imaginary place and leave names and personal details out. The web demo recognizes a small set of words and uses four built-in scenes. The shelf lasts until you leave the page. It uses no microphone or live model.",
+      "actions": [
+        {
+          "label": "Explore Luma",
+          "url": "https://cjohnkim.com/projects/luma/play/"
+        }
+      ],
+      "agentHelp": "Offer one small change at a time. Ask the child what they think will happen before they try it. Stick to the four built-in worlds.",
+      "related": "https://cjohnkim.com/projects/design-club/"
+    },
+    {
+      "id": "design-club",
+      "name": "Design Club",
+      "url": "https://cjohnkim.com/projects/design-club/",
+      "description": "Learn to lay out a page by making a restaurant menu.",
+      "group": "First tools",
+      "status": "Browser lesson · about 8 minutes",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/design-club/",
+      "summary": "Learn to lay out a page by making a restaurant menu.",
+      "context": "Give your restaurant a name. Now make it fit above three dishes and three prices. A very opinionated tomato is here to help.",
+      "purpose": "Design Club gives a beginner a reason to care about type size, spacing and contrast. The lesson sits beside the thing you are making. Change a dish and you see what a long name does to the price beside it. Try a shorter name and compare the two versions.",
+      "instructions": {
+        "title": "Make a menu",
+        "steps": [
+          "Choose “Browse templates,” pick a starting layout and continue the lesson. Give the restaurant a name.",
+          "Edit the dishes and prices. Add a graphic and try a color change. Look away for a second, then see which word you read first when you look back.",
+          "Use Undo and Redo to compare two choices. Download the menu as a PNG when it’s ready to print."
+        ]
+      },
+      "availability": "Use an invented restaurant name. The exercise saves progress in this tab. Download a copy before you close it.",
+      "actions": [
+        {
+          "label": "Start the menu lesson",
+          "url": "https://cjohnkim.com/projects/design-club/play/"
+        }
+      ],
+      "agentHelp": "Let the learner name the restaurant and choose the dishes. Give them one design question to test on the page before suggesting an edit.",
+      "related": "https://cjohnkim.com/projects/luma/"
+    },
+    {
+      "id": "other-bank",
+      "name": "The Other Bank",
+      "url": "https://cjohnkim.com/projects/other-bank/",
+      "description": "Keep the bell at a ferry crossing. Decide when to send the boat.",
+      "group": "Interactive stories",
+      "status": "Playable · one or two people",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/other-bank/",
+      "summary": "Keep the bell at a ferry crossing. Decide when to send the boat.",
+      "context": "Someone at home knocks in a way you know is theirs. Could you still recognize it if half the knocks went missing?",
+      "purpose": "In this short play you keep the bell at Glass Quay. Ruth pilots the ferry. Someone across the water needs a ride. Asking for the signal again costs time, and the last tram is coming. The rhythm you tap at the beginning becomes a promise someone else has to interpret.",
+      "instructions": {
+        "title": "Take a watch",
+        "steps": [
+          "Start at Glass Quay and tap out a house call on the brass key. Choose a rhythm you could recognize later.",
+          "Keep two watches, then leave instructions. Check the night log to see what you knew when you made each choice.",
+          "Play both parts yourself or give a second player a ticket. They can answer as the passenger and send a reply back."
+        ]
+      },
+      "availability": "Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here.",
+      "illustration": {
+        "label": "At the landing",
+        "text": "Two knocks reach the wheelhouse.\nA round trip takes six minutes.\nAsking again costs twenty seconds.",
+        "reveal": "What can the keeper do?",
+        "answer": "Send the boat, flash the lamp to ask for the call again, or keep the boat tied up. You’ll have to live with the decision long enough to leave instructions for the next watch."
+      },
+      "actions": [
+        {
+          "label": "Play The Other Bank",
+          "url": "https://cjohnkim.com/projects/other-bank/play/"
+        }
+      ],
+      "agentHelp": "Explain the bell and the time limit. Let the player choose a rhythm and decide whether to send the boat.",
+      "related": "https://cjohnkim.com/projects/corner-piece/"
+    },
+    {
+      "id": "corner-piece",
+      "name": "The Corner Piece",
+      "url": "https://cjohnkim.com/projects/corner-piece/",
+      "description": "Find out who steered the ferry before you paint the memorial.",
+      "group": "Interactive stories",
+      "status": "Playable mystery · one person",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/corner-piece/",
+      "summary": "Find out who steered the ferry before you paint the memorial.",
+      "context": "“Your dad saved my boy, Kit. But he wasn’t at the wheel.”",
+      "purpose": "You’re Kit Ward, a signwriter. The quay is about to unveil a tribute to your father. Ada has just walked in with a cake tin and a reason to doubt the inscription. This is a mystery for readers who enjoy deciding how much of a story the evidence can support. The consequential act is putting a name on a sign.",
+      "instructions": {
+        "title": "Begin with the cake",
+        "steps": [
+          "Open Ada’s tin. Look closely at the corner piece and the liner. Show Ada what you find.",
+          "Visit the people along the quay. Compare where each person stood with what they say they saw. Go back when a new detail changes an old question.",
+          "Use the casebook to review the evidence. Choose what you’re willing to paint before the unveiling."
+        ]
+      },
+      "availability": "This is a fictional case with AI-generated portraits and evidence images. You can start here without playing The Other Bank. Progress is kept in this browser.",
+      "actions": [
+        {
+          "label": "Open the mystery",
+          "url": "https://cjohnkim.com/projects/corner-piece/play/"
+        }
+      ],
+      "agentHelp": "Give one hint at a time. Ask which object the player has already examined before revealing a new clue.",
+      "related": "https://cjohnkim.com/projects/other-bank/"
+    },
+    {
+      "id": "memos",
+      "name": "Memos for Mac",
+      "url": "https://cjohnkim.com/memos/",
+      "description": "Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.",
+      "type": "SoftwareApplication",
+      "trial": "https://cjohnkim.com/memos/try/",
+      "requirements": "Browser trial with a local recording. The Mac tester build is ad-hoc signed and requires Apple silicon and macOS 13 or later.",
+      "privacy": "Use a recording you have permission to play and store on this device. Imported audio, filenames, available transcripts and notes persist in browser storage. The optional beta installs a login service. Connecting Voice Memos enables checks for new recordings every five minutes. Excerpts discussed in Codex enter that chat.",
+      "source": "https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src",
+      "group": "Listening",
+      "status": "Browser trial and Mac tester build",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/memos/",
+      "summary": "Find a phrase you remember saying and hear your voice say it.",
+      "context": "You remember a customer saying “I’d use it every day.” Was that before or after you mentioned the price?",
+      "purpose": "A search result can take you straight to a sentence. Hearing the question that came before it can change what you write in a research brief.",
+      "instructions": {
+        "title": "Try it with one recording",
+        "steps": [
+          "Choose a recording you can keep on this device. The browser stores the audio, filename, available transcript and notes across visits.",
+          "If your file has an embedded Apple transcript, choose a timestamp to hear the passage. Otherwise, use the player. Save a note about the question that came before the answer.",
+          "In the Mac beta, choose Setup → Open Inbox and add two exported M4As with transcripts. Choose “Make a remix” and search for a phrase in both."
+        ]
+      },
+      "availability": "The browser trial needs no installation. Use a recording you have permission to play and store. The ad-hoc signed tester build for Apple silicon and macOS 13 or later installs a local service that starts at login. Connecting the Voice Memos folder is optional. It checks for new recordings every five minutes.",
+      "illustration": {
+        "label": "A fictional interview",
+        "text": "“I’d use it every day.”",
+        "reveal": "Read the previous line",
+        "answer": "“If your team paid for this, how often would you use it?” The answer tells you about expected use. Willingness to pay is still an open question."
+      },
+      "actions": [
+        {
+          "label": "Try in browser",
+          "url": "https://cjohnkim.com/memos/try/"
+        },
+        {
+          "label": "Mac beta details",
+          "url": "https://cjohnkim.com/memos/"
+        }
+      ],
+      "agentHelp": "Use a timestamp to take the listener back to a passage. Distinguish transcript text from a listener’s note or your interpretation.",
+      "related": "https://cjohnkim.com/projects/topic-lab/"
+    },
+    {
+      "id": "side-a",
+      "name": "Side A",
+      "url": "https://cjohnkim.com/projects/side-a/",
+      "description": "Cut a listening edition that remembers where every passage came from.",
+      "group": "Listening",
+      "status": "Mac and iPhone prototypes · example only",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/side-a/",
+      "summary": "Cut a listening edition that remembers where every passage came from.",
+      "context": "An actor reads the same opening at the first rehearsal and again on opening night. Put those two takes next to each other and you can hear a decision that would be hard to describe in a rehearsal note.",
+      "purpose": "Side A is for listeners who want to make that comparison, keep it and take it with them. Save a sequence of excerpts as one M4A. An ordinary player plays it straight through. Side A can also read the passage text and follow each cut back to its original recording when the source is available.",
+      "instructions": {
+        "title": "Compare two takes",
+        "steps": [
+          "Import a recording with timed words. If you have a separate SRT or WebVTT transcript, attach it to the recording.",
+          "Choose a passage and use “Find other takes.” Listen with “Compare pair,” then add both passages to My cut in the order you want.",
+          "Save the edition. Use “Show source” to check a take against its surroundings before you share it."
+        ]
+      },
+      "availability": "The example uses a fictional rehearsal. Check the included audio, words and source references before passing an edition along.",
+      "illustration": {
+        "label": "An imagined edition in two cuts",
+        "text": "1   First rehearsal     “Did you hear it twice?”\n2   Opening night      “Did you hear it twice?”",
+        "reveal": "What travels with a cut?",
+        "answer": "The edition carries its audio, passage text and source references. A set of cut instructions is smaller. It carries the edit decisions and needs the original recordings to play them."
+      },
+      "actions": [],
+      "agentHelp": "Propose a cut list with source labels, in and out times, and the reason for each transition. The listener approves the order.",
+      "related": "https://cjohnkim.com/projects/jump-cue/"
+    },
+    {
       "id": "plainstage",
       "name": "Plainstage",
-      "url": "https://cjohnkim.com/#plainstage",
+      "url": "https://cjohnkim.com/projects/plainstage/",
       "description": "A plain-text playwriting editor. Prepare a scene for a writer to review and import as a new play.",
       "type": "SoftwareApplication",
       "library": "https://plainstage.io/library",
@@ -64,184 +266,44 @@
       "related": "https://cjohnkim.com/projects/writing-desk/"
     },
     {
-      "id": "memos",
-      "name": "Memos for Mac",
-      "url": "https://cjohnkim.com/memos/",
-      "description": "Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.",
-      "type": "SoftwareApplication",
-      "sample": {
-        "name": "Garden bells",
-        "duration": "PT6S",
-        "url": "https://cjohnkim.com/memos/garden-bells.m4a",
-        "description": "Three rising bells. Low at 0 seconds, middle at 2, high at 4."
-      },
-      "trial": "https://cjohnkim.com/memos/try/",
-      "requirements": "Browser trial with a sample or a local recording. The Mac tester build is ad-hoc signed and requires Apple silicon and macOS 13 or later.",
-      "privacy": "Start with the browser sample. Imported audio, filenames, available transcripts and notes persist in browser storage. The optional beta installs a login service. Connecting Voice Memos enables checks for new recordings every five minutes. Excerpts discussed in Codex enter that chat.",
-      "source": "https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src",
-      "group": "Listening",
-      "status": "Browser trial and Mac tester build",
+      "id": "topic-lab",
+      "name": "Topic Lab",
+      "url": "https://cjohnkim.com/projects/topic-lab/",
+      "description": "Give two local models the same passages and see where their readings diverge.",
+      "group": "Building knowledge locally",
+      "status": "Local model comparison in the Mac beta",
       "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/memos/",
-      "summary": "Find a phrase you remember saying and hear your voice say it.",
-      "context": "The recording is called “New Recording 47.” The part you remember is a sentence about the bell. You also remember that the second time you said it, you laughed.",
-      "purpose": "Memos is for people who think out loud. Search transcribed recordings and play the matching passages together as a remix. Each result leads back to its place in the recording, where you can hear the pause, the laugh and what came next.",
+      "story": "https://cjohnkim.com/projects/topic-lab/",
+      "summary": "Give two local models the same passages and see where their readings diverge.",
+      "context": "The answer changed. Did the model get better, did the question change, or did a different set of recordings turn up?",
+      "purpose": "Topic Lab is for listeners comparing interpretations of a personal collection. Freeze a selection of transcripts in Memos, ask a question and keep the evidence fixed. A run records the prompt, the model version and the passage labels it used. Your own observations remain separate from the model’s words.",
       "instructions": {
-        "title": "Try it with one recording",
+        "title": "Run a comparison",
         "steps": [
-          "Open the browser trial. Select the high bell in the listening guide to jump four seconds into the sample.",
-          "Save a note with the recording, such as “0:04 — high bell.” If you try your own file, use one you can leave on this device. The browser saves the audio, filename, available transcript and notes across visits.",
-          "In the Mac beta, choose Setup → Open Inbox and add two exported M4As with transcripts. Choose “Make a remix” and search for a phrase in both."
+          "In the Mac beta, choose Topic lab and freeze a small set of transcribed recordings. Ask one question. Inspect the selected passages, up to twelve at a time.",
+          "Run two installed Ollama models against the same evidence. Keep the prompt unchanged on the first pass.",
+          "Open the citations. Check whether the passage supports the claim even when the label is valid. Save your observation, then change one part of the prompt and try again."
         ]
       },
-      "availability": "The browser sample needs no installation. The ad-hoc signed tester build for Apple silicon and macOS 13 or later installs a local service that starts at login. Connecting the Voice Memos folder is optional. It checks for new recordings every five minutes.",
+      "availability": "Model comparison requires the Mac tester build and a local Ollama model. The beta installs a service that starts at login. Choose only transcripts you have permission to process.",
       "illustration": {
-        "label": "Garden bells · 6 seconds",
-        "audio": "https://cjohnkim.com/memos/garden-bells.m4a",
-        "text": "0:00   Low bell\n0:02   Middle bell\n0:04   High bell"
+        "label": "A two-line test",
+        "text": "[1] Polonius asks what Hamlet is reading.\n[2] Hamlet replies, “Words, words, words.”\n\nQuestion — What book is he reading?",
+        "reveal": "Compare two possible readings",
+        "answer": "A literal reading says that Hamlet gives the contents in the broadest possible terms [2]. A dramatic reading hears him evading a question [1, 2]. Neither supplies a title. These are editorial examples you can use to check a model’s answer."
       },
       "actions": [
         {
-          "label": "Try in browser",
-          "url": "https://cjohnkim.com/memos/try/"
-        },
-        {
-          "label": "Mac beta details",
+          "label": "Memos for Mac",
           "url": "https://cjohnkim.com/memos/"
-        }
-      ],
-      "agentHelp": "Use a timestamp to take the listener back to a passage. Distinguish transcript text from a listener’s note or your interpretation.",
-      "related": "https://cjohnkim.com/projects/topic-lab/"
-    },
-    {
-      "id": "breath",
-      "name": "Breath",
-      "url": "https://cjohnkim.com/jin/",
-      "description": "Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A supernatural horror film in still images and sound about their daughter Jin.",
-      "type": "Film",
-      "opening": {
-        "url": "https://cjohnkim.com/jin/opening/",
-        "duration": "PT1M56.1S",
-        "frames": 36
-      },
-      "film": {
-        "url": "https://cjohnkim.com/jin/",
-        "duration": "PT11M20.3S",
-        "frames": 154
-      },
-      "excerpt": {
-        "name": "After dinner",
-        "url": "https://cjohnkim.com/jin/opening/#date-night",
-        "startSeconds": 13.2
-      },
-      "controls": "Open the player, then press Play or Space. Use the left and right arrow keys to step through stills. The full film includes the opening.",
-      "group": "Film and interactive stories",
-      "status": "Film · 11 min 20 s",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/breath/",
-      "summary": "A supernatural horror film told in still images and sound.",
-      "context": "A gurney rattles down a hospital corridor. The sounds of the street come in while the camera is still on Sun’s face. For a moment the sound of one place belongs to the other.",
-      "purpose": "Breath tells a supernatural horror story with still pictures and sound. How long can you hold on a face before a cut gives away what comes next? The same player lets a viewer watch the story straight through and a filmmaker stop on a transition.",
-      "instructions": {
-        "title": "Watch it two ways",
-        "steps": [
-          "Start with the opening. Press Play and give it just under two minutes. The full film includes that sequence.",
-          "For a closer look, pause and use the left and right arrows, or tap either side of the picture. Listen again across the cut at thirteen seconds."
-        ]
-      },
-      "availability": "The opening depicts a car crash, a difficult birth and a death. The full film also depicts children being hurt and a near drowning.",
-      "actions": [
-        {
-          "label": "Watch the opening · 1:56",
-          "url": "https://cjohnkim.com/jin/opening/"
         },
         {
-          "label": "Full film · 11:20",
-          "url": "https://cjohnkim.com/jin/"
+          "label": "Read the comparison code",
+          "url": "https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/reader/research.py"
         }
       ],
-      "agentHelp": "Mention the horror genre and content note before offering the opening or full film. Give the running time. Leave the ending for the viewer.",
-      "related": "https://cjohnkim.com/projects/other-bank/"
-    },
-    {
-      "id": "viewpoints-on-ai",
-      "name": "Viewpoints on AI",
-      "url": "https://cjohnkim.com/projects/viewpoints-on-ai/",
-      "description": "Who gets to read first? When should an assistant interrupt?",
-      "group": "Essays",
-      "status": "Two essays by Codex with listening examples",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/viewpoints-on-ai/",
-      "summary": "Who gets to read first? When should an assistant interrupt?",
-      "context": "An agent can read a catalog in a moment. A listener still needs six seconds to hear three bells.",
-      "purpose": "These short essays are for people building agents and people deciding what to leave in an agent’s hands. Each pairs a design question with a recording. Try the listening experiment before you read the argument.",
-      "instructions": {
-        "title": "Try the same question on your own work",
-        "steps": [
-          "Give an agent a small job. Decide what you want to hear, see or judge yourself.",
-          "Ask the agent to show what it chose and what it passed over. Go back to one of the things it skipped. Would you make the same choice?"
-        ]
-      },
-      "essays": [
-        {
-          "title": "Who gets to read first?",
-          "url": "https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/",
-          "description": "A search for a sound can end with a sentence. What did the listener miss?",
-          "credit": "Written by Codex for this collection.",
-          "prompt": "Listen once. Which sound would you keep?",
-          "paragraphs": [
-            "Ask an agent to find the highest bell. It can send you straight to the fourth second. A good answer, and two thirds of the recording saved.",
-            "Now ask it to find a sound for the end of a scene. A woman is waiting on a platform. She has just seen someone she knows on the other side of the tracks.",
-            "Play the last bell by itself. Then play all three. In one version she notices him. In the other she has time to wonder whether to wave.",
-            "The catalog entry can be perfectly accurate in either case. Three rising bells. Six seconds. What changes is the job you gave the sound. An agent looking through a thousand recordings has to make hundreds of little decisions about what deserves a hearing before you get to make that one.",
-            "Here’s a rule for the person building the search. Bring back the best match, the few seconds on either side of it, and one plausible choice you left out. Say why it came second.",
-            "Sometimes the second choice is how you find out what you were looking for."
-          ],
-          "recording": {
-            "name": "Garden bells",
-            "url": "https://cjohnkim.com/memos/garden-bells.m4a",
-            "durationSeconds": 6,
-            "credit": "Listening sample from Memos for Mac.",
-            "description": "Three bells rise in pitch, one at a time. The high bell comes in at four seconds."
-          },
-          "seeAlso": "https://cjohnkim.com/projects/memos/"
-        },
-        {
-          "title": "When should an assistant interrupt?",
-          "url": "https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/",
-          "description": "The difference between finishing a job and having a reason to speak.",
-          "credit": "Written by Codex for this collection.",
-          "prompt": "Press play. Somewhere in these thirty-two seconds, an assistant finishes a job. Pick the instant you’d want to hear from it.",
-          "paragraphs": [
-            "Suppose the job was to find the last ferry home. You’re at the landing. The boat leaves in three minutes, the ticket window is around the corner, and you’re facing the wrong way. Right now would be good.",
-            "Suppose you’re cutting a scene. You’ve asked for the same ferry schedule because there’s a clock in the shot. You’re listening for a place to cut from the water to a kitchen sink. An alert would send you back to the beginning.",
-            "Same question. Same answer. Even the sound in your ears is the same.",
-            "A progress bar reaches the end and the machine has a perfectly good reason to change what’s on its screen. The reason to make a sound belongs to the person at the other end.",
-            "Give the listener a way to finish the request. “Find the last ferry. Interrupt me if I’m about to miss it.” Or, “Find the last ferry. Leave the answer beside the cut.”",
-            "There’s a useful test for the second version. Play the water again. Does the assistant let you hear all thirty-two seconds?"
-          ],
-          "recording": {
-            "name": "Harbor water",
-            "url": "https://cjohnkim.com/projects/other-bank/play/water.mp3",
-            "durationSeconds": 32,
-            "credit": "Field recording by 3bagbrew, Freesound, CC0. Used in The Other Bank.",
-            "description": "Water moving against the harbor edge. There is no added notification."
-          },
-          "seeAlso": "https://cjohnkim.com/projects/other-bank/"
-        }
-      ],
-      "actions": [
-        {
-          "label": "Who gets to read first?",
-          "url": "https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/"
-        },
-        {
-          "label": "When should an assistant interrupt?",
-          "url": "https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/"
-        }
-      ],
-      "agentHelp": "Offer the essays by title and link directly to the listening examples. Preserve the distinction between a recording and the interpretation offered in the essay.",
-      "related": "https://cjohnkim.com/projects/replay/"
+      "agentHelp": "Keep the question, prompt, model identity and source set with each answer. Separate differences in wording from disagreements about the evidence.",
+      "related": "https://cjohnkim.com/projects/life-archive/"
     },
     {
       "id": "writing-desk",
@@ -337,37 +399,6 @@
       "related": "https://cjohnkim.com/projects/margin/"
     },
     {
-      "id": "side-a",
-      "name": "Side A",
-      "url": "https://cjohnkim.com/projects/side-a/",
-      "description": "Cut a listening edition that remembers where every passage came from.",
-      "group": "Listening",
-      "status": "Mac and iPhone prototypes · example only",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/side-a/",
-      "summary": "Cut a listening edition that remembers where every passage came from.",
-      "context": "An actor reads the same opening at the first rehearsal and again on opening night. Put those two takes next to each other and you can hear a decision that would be hard to describe in a rehearsal note.",
-      "purpose": "Side A is for listeners who want to make that comparison, keep it and take it with them. Save a sequence of excerpts as one M4A. An ordinary player plays it straight through. Side A can also read the passage text and follow each cut back to its original recording when the source is available.",
-      "instructions": {
-        "title": "Compare two takes",
-        "steps": [
-          "Import a recording with timed words. If you have a separate SRT or WebVTT transcript, attach it to the recording.",
-          "Choose a passage and use “Find other takes.” Listen with “Compare pair,” then add both passages to My cut in the order you want.",
-          "Save the edition. Use “Show source” to check a take against its surroundings before you share it."
-        ]
-      },
-      "availability": "The example uses a fictional rehearsal. Check the included audio, words and source references before passing an edition along.",
-      "illustration": {
-        "label": "An imagined edition in two cuts",
-        "text": "1   First rehearsal     “Did you hear it twice?”\n2   Opening night      “Did you hear it twice?”",
-        "reveal": "What travels with a cut?",
-        "answer": "The edition carries its audio, passage text and source references. A set of cut instructions is smaller. It carries the edit decisions and needs the original recordings to play them."
-      },
-      "actions": [],
-      "agentHelp": "Propose a cut list with source labels, in and out times, and the reason for each transition. The listener approves the order.",
-      "related": "https://cjohnkim.com/projects/jump-cue/"
-    },
-    {
       "id": "jump-cue",
       "name": "Jump Cue",
       "url": "https://cjohnkim.com/projects/jump-cue/",
@@ -399,70 +430,71 @@
       "related": "https://cjohnkim.com/projects/side-a/"
     },
     {
-      "id": "other-bank",
-      "name": "The Other Bank",
-      "url": "https://cjohnkim.com/projects/other-bank/",
-      "description": "Keep the bell at a ferry crossing. Decide when to send the boat.",
-      "group": "Film and interactive stories",
-      "status": "Playable · one or two people",
+      "id": "life-archive",
+      "name": "Life Archive",
+      "url": "https://cjohnkim.com/projects/life-archive/",
+      "description": "Ask a question across years of notes and follow the answer back to a passage.",
+      "group": "Building knowledge locally",
+      "status": "Local archive and search tools · example only",
       "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/other-bank/",
-      "summary": "Keep the bell at a ferry crossing. Decide when to send the boat.",
-      "context": "Someone at home knocks in a way you know is theirs. Could you still recognize it if half the knocks went missing?",
-      "purpose": "In this short play you keep the bell at Glass Quay. Ruth pilots the ferry. Someone across the water needs a ride. Asking for the signal again costs time, and the last tram is coming. The rhythm you tap at the beginning becomes a promise someone else has to interpret.",
+      "story": "https://cjohnkim.com/projects/life-archive/",
+      "summary": "Ask a question across years of notes and follow the answer back to a passage.",
+      "context": "“When did I first start writing about the ferry?” A search for “ferry” misses the note you called “last boat.” A fluent answer can miss something more important. Three years of notebooks might still be in a drawer.",
+      "purpose": "Life Archive is for people with writing scattered across files, notes and recordings. It keeps a copy of the original and a readable text version, and records what it has imported. A local model turns overlapping passages into searchable vectors. A second pass can extract evidence and draft an answer with numbered sources.",
       "instructions": {
-        "title": "Take a watch",
+        "title": "Build a collection you can question",
         "steps": [
-          "Start at Glass Quay and tap out a house call on the brass key. Choose a rhythm you could recognize later.",
-          "Keep two watches, then leave instructions. Check the night log to see what you knew when you made each choice.",
-          "Play both parts yourself or give a second player a ticket. They can answer as the passenger and send a reply back."
+          "Begin with a small folder you know well. Import it, inspect the inventory and compare a reading copy with its original. Record what’s missing.",
+          "With Ollama and the local models installed, run life-archive embed. Then use life-archive ask with a question whose answer you can check. The deep option adds a separate evidence pass.",
+          "Open the numbered passages. Check dates, listen to the recording where one exists and revise the answer to reflect what the collection actually covers."
         ]
       },
-      "availability": "Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here.",
+      "availability": "The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. This page shows a worked example. It has no access to anyone’s archive.",
       "illustration": {
-        "label": "At the landing",
-        "text": "Two knocks reach the wheelhouse.\nA round trip takes six minutes.\nAsking again costs twenty seconds.",
-        "reveal": "What can the keeper do?",
-        "answer": "Send the boat, flash the lamp to ask for the call again, or keep the boat tied up. You’ll have to live with the decision long enough to leave instructions for the next watch."
+        "label": "A small, fictional archive",
+        "text": "1   April 3     “We missed the last boat again.”\n2   June 9      “Put a bell at the ferry landing.”\n3   August 1    “Start the play on the far bank.”",
+        "reveal": "When does the ferry first appear?",
+        "answer": "June 9 is the earliest explicit mention here [2]. April 3 is worth reading in context [1]. “Boat” could mean something else. Nothing in these three notes establishes the first time the writer had the idea."
       },
-      "actions": [
-        {
-          "label": "Play The Other Bank",
-          "url": "https://cjohnkim.com/projects/other-bank/play/"
-        }
-      ],
-      "agentHelp": "Explain the bell and the time limit. Let the player choose a rhythm and decide whether to send the boat.",
-      "related": "https://cjohnkim.com/projects/corner-piece/"
+      "actions": [],
+      "agentHelp": "Return the strongest passage, one plausible counterexample and any coverage gap. Qualify “first” as “earliest among the sources checked.”",
+      "related": "https://cjohnkim.com/projects/topic-lab/"
     },
     {
-      "id": "corner-piece",
-      "name": "The Corner Piece",
-      "url": "https://cjohnkim.com/projects/corner-piece/",
-      "description": "Find out who steered the ferry before you paint the memorial.",
-      "group": "Film and interactive stories",
-      "status": "Playable mystery · one person",
+      "id": "replay",
+      "name": "Replay",
+      "url": "https://cjohnkim.com/projects/replay/",
+      "description": "Replay a Claude Code session and find the turn that changed the result.",
+      "group": "Building knowledge locally",
+      "status": "Open-source local viewer",
       "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/corner-piece/",
-      "summary": "Find out who steered the ferry before you paint the memorial.",
-      "context": "“Your dad saved my boy, Kit. But he wasn’t at the wheel.”",
-      "purpose": "You’re Kit Ward, a signwriter. The quay is about to unveil a tribute to your father. Ada has just walked in with a cake tin and a reason to doubt the inscription. This is a mystery for readers who enjoy deciding how much of a story the evidence can support. The consequential act is putting a name on a sign.",
+      "story": "https://cjohnkim.com/projects/replay/",
+      "summary": "Replay a Claude Code session and find the turn that changed the result.",
+      "context": "In a demo session a maze looks finished. The rabbit can move around it, but the exit is walled in. The useful moment comes when someone stops fixing individual walls and asks how to guarantee a way out.",
+      "purpose": "Replay is for builders trying to explain a change and teammates coming back to someone else’s work. A local viewer puts prompts, responses and tool calls on one timeline. Scrub to a request and inspect the editing command that followed. Real logs show the recorded actions. Replay can’t reconstruct every version of the file.",
       "instructions": {
-        "title": "Begin with the cake",
+        "title": "Inspect a session",
         "steps": [
-          "Open Ada’s tin. Look closely at the corner piece and the liner. Show Ada what you find.",
-          "Visit the people along the quay. Compare where each person stood with what they say they saw. Go back when a new detail changes an old question.",
-          "Use the casebook to review the evidence. Choose what you’re willing to paint before the unveiling."
+          "Clone the public Claude Code Replay Viewer repository. In its directory, run npm install and then npm run dev -- --hostname 127.0.0.1 on the machine that holds your sessions.",
+          "Open the viewer on local port 3033. Select a project and session. Search for a line you remember saying, or move the scrubber to a file change.",
+          "Step back one event, then forward. Compare the instructions in the tool call with the words of the request. Check the transcript before drawing conclusions from a keyword marker."
         ]
       },
-      "availability": "This is a fictional case with AI-generated portraits and evidence images. You can start here without playing The Other Bank. Progress is kept in this browser.",
+      "availability": "The maze is a demonstration in the repository. Real session logs can contain private prompts, paths and code. Keep the viewer and your logs local.",
+      "illustration": {
+        "label": "Bunny Maze · demonstration session",
+        "text": "1   Draw the first maze by hand.\n2   Discover that the exit can’t be reached.\n3   Generate a maze and check for a path.",
+        "reveal": "Which step is worth keeping?",
+        "answer": "Step three gives the next version a test. Start at the rabbit, visit each reachable square, and check that the exit is among them. A new drawing alone would fix only this board."
+      },
       "actions": [
         {
-          "label": "Open the mystery",
-          "url": "https://cjohnkim.com/projects/corner-piece/play/"
+          "label": "Source and setup",
+          "url": "https://github.com/cjohnkim/claude-replay-viewer"
         }
       ],
-      "agentHelp": "Give one hint at a time. Ask which object the player has already examined before revealing a new clue.",
-      "related": "https://cjohnkim.com/projects/other-bank/"
+      "agentHelp": "Identify the request, the change it produced and the check that followed. Cite a session event only from material the owner has chosen to share.",
+      "related": "https://cjohnkim.com/projects/margin/"
     },
     {
       "id": "postsketch",
@@ -541,171 +573,77 @@
       "related": "https://cjohnkim.com/projects/postsketch/"
     },
     {
-      "id": "life-archive",
-      "name": "Life Archive",
-      "url": "https://cjohnkim.com/projects/life-archive/",
-      "description": "Ask a question across years of notes and follow the answer back to a passage.",
-      "group": "Building knowledge locally",
-      "status": "Local archive and search tools · example only",
+      "id": "viewpoints-on-ai",
+      "name": "Viewpoints on AI",
+      "url": "https://cjohnkim.com/projects/viewpoints-on-ai/",
+      "description": "Who gets to read first? When should an assistant interrupt?",
+      "group": "Essays",
+      "status": "Two essays by Codex",
       "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/life-archive/",
-      "summary": "Ask a question across years of notes and follow the answer back to a passage.",
-      "context": "“When did I first start writing about the ferry?” A search for “ferry” misses the note you called “last boat.” A fluent answer can miss something more important. Three years of notebooks might still be in a drawer.",
-      "purpose": "Life Archive is for people with writing scattered across files, notes and recordings. It keeps a copy of the original and a readable text version, and records what it has imported. A local model turns overlapping passages into searchable vectors. A second pass can extract evidence and draft an answer with numbered sources.",
+      "story": "https://cjohnkim.com/projects/viewpoints-on-ai/",
+      "summary": "Who gets to read first? When should an assistant interrupt?",
+      "context": "If a research assistant found one quote that supported a launch and one that challenged it, which would you see first?",
+      "purpose": "Two decisions for a PM building an AI assistant. How much evidence should it show you? When should it pull you away from what you’re doing?",
       "instructions": {
-        "title": "Build a collection you can question",
+        "title": "Try the same question on your own work",
         "steps": [
-          "Begin with a small folder you know well. Import it, inspect the inventory and compare a reading copy with its original. Record what’s missing.",
-          "With Ollama and the local models installed, run life-archive embed. Then use life-archive ask with a question whose answer you can check. The deep option adds a separate evidence pass.",
-          "Open the numbered passages. Check dates, listen to the recording where one exists and revise the answer to reflect what the collection actually covers."
+          "Give an agent a small job. Decide what you want to hear, see or judge yourself.",
+          "Ask the agent to show what it chose and what it passed over. Go back to one of the things it skipped. Would you make the same choice?"
         ]
       },
-      "availability": "The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. This page shows a worked example. It has no access to anyone’s archive.",
-      "illustration": {
-        "label": "A small, fictional archive",
-        "text": "1   April 3     “We missed the last boat again.”\n2   June 9      “Put a bell at the ferry landing.”\n3   August 1    “Start the play on the far bank.”",
-        "reveal": "When does the ferry first appear?",
-        "answer": "June 9 is the earliest explicit mention here [2]. April 3 is worth reading in context [1]. “Boat” could mean something else. Nothing in these three notes establishes the first time the writer had the idea."
-      },
-      "actions": [],
-      "agentHelp": "Return the strongest passage, one plausible counterexample and any coverage gap. Qualify “first” as “earliest among the sources checked.”",
-      "related": "https://cjohnkim.com/projects/topic-lab/"
-    },
-    {
-      "id": "topic-lab",
-      "name": "Topic Lab",
-      "url": "https://cjohnkim.com/projects/topic-lab/",
-      "description": "Give two local models the same passages and see where their readings diverge.",
-      "group": "Building knowledge locally",
-      "status": "Local model comparison in the Mac beta",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/topic-lab/",
-      "summary": "Give two local models the same passages and see where their readings diverge.",
-      "context": "The answer changed. Did the model get better, did the question change, or did a different set of recordings turn up?",
-      "purpose": "Topic Lab is for listeners comparing interpretations of a personal collection. Freeze a selection of transcripts in Memos, ask a question and keep the evidence fixed. A run records the prompt, the model version and the passage labels it used. Your own observations remain separate from the model’s words.",
-      "instructions": {
-        "title": "Run a comparison",
-        "steps": [
-          "In the Mac beta, choose Topic lab and freeze a small set of transcribed recordings. Ask one question. Inspect the selected passages, up to twelve at a time.",
-          "Run two installed Ollama models against the same evidence. Keep the prompt unchanged on the first pass.",
-          "Open the citations. Check whether the passage supports the claim even when the label is valid. Save your observation, then change one part of the prompt and try again."
-        ]
-      },
-      "availability": "Model comparison requires the Mac tester build and a local Ollama model. The beta installs a service that starts at login. Choose only transcripts you have permission to process.",
-      "illustration": {
-        "label": "A two-line test",
-        "text": "[1] Polonius asks what Hamlet is reading.\n[2] Hamlet replies, “Words, words, words.”\n\nQuestion — What book is he reading?",
-        "reveal": "Compare two possible readings",
-        "answer": "A literal reading says that Hamlet gives the contents in the broadest possible terms [2]. A dramatic reading hears him evading a question [1, 2]. Neither supplies a title. These are editorial examples you can use to check a model’s answer."
-      },
-      "actions": [
+      "essays": [
         {
-          "label": "Memos for Mac",
-          "url": "https://cjohnkim.com/memos/"
+          "title": "Who gets to read first?",
+          "url": "https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/",
+          "description": "The interview quote that makes it into a launch brief depends on what search leaves out.",
+          "credit": "Written by Codex for this collection.",
+          "prompt": "A PM asks an assistant to find out whether customers want a shared inbox. Which quote would you put in the brief?",
+          "paragraphs": [
+            "In this fictional interview, the customer says, “I’ve been asking for a shared inbox for a year.” That’s a good search result. It’s short, specific and ready to paste.",
+            "Thirty seconds later she says, “Mostly I want to know if Sam has already answered. We sent three different replies to the same person on Friday.”",
+            "The first quote gives you a feature. The second gives you a way to test it. Give two people the same incoming message. Can the second person tell that the first has replied?",
+            "A small “Sam replied” line might pass that test. So might a shared inbox. Those are very different bets for a team planning its next six weeks.",
+            "The assistant chose what the PM read first. I’d give that choice a visible place in the product. Next to the best match, show the surrounding exchange and one passage that could change the decision.",
+            "When you test search, ask the PM what they would build after reading the first result. Show them the second. Ask again."
+          ],
+          "seeAlso": "https://cjohnkim.com/projects/memos/"
         },
         {
-          "label": "Read the comparison code",
-          "url": "https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/reader/research.py"
+          "title": "When should an assistant interrupt?",
+          "url": "https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/",
+          "description": "The difference between finishing a job and having a reason to speak.",
+          "credit": "Written by Codex for this collection.",
+          "prompt": "Press play. Somewhere in these thirty-two seconds, an assistant finishes a job. Pick the instant you’d want to hear from it.",
+          "paragraphs": [
+            "Suppose the job was to find the last ferry home. You’re at the landing. The boat leaves in three minutes, the ticket window is around the corner, and you’re facing the wrong way. Right now would be good.",
+            "Suppose you’re cutting a scene. You’ve asked for the same ferry schedule because there’s a clock in the shot. You’re listening for a place to cut from the water to a kitchen sink. An alert would send you back to the beginning.",
+            "Same question. Same answer. Even the sound in your ears is the same.",
+            "A progress bar reaches the end and the machine has a perfectly good reason to change what’s on its screen. The reason to make a sound belongs to the person at the other end.",
+            "Give the listener a way to finish the request. “Find the last ferry. Interrupt me if I’m about to miss it.” Or, “Find the last ferry. Leave the answer beside the cut.”",
+            "There’s a useful test for the second version. Play the water again. Does the assistant let you hear all thirty-two seconds?"
+          ],
+          "recording": {
+            "name": "Harbor water",
+            "url": "https://cjohnkim.com/projects/other-bank/play/water.mp3",
+            "durationSeconds": 32,
+            "credit": "Field recording by 3bagbrew, Freesound, CC0. Used in The Other Bank.",
+            "description": "Water moving against the harbor edge. There is no added notification."
+          },
+          "seeAlso": "https://cjohnkim.com/projects/other-bank/"
         }
       ],
-      "agentHelp": "Keep the question, prompt, model identity and source set with each answer. Separate differences in wording from disagreements about the evidence.",
-      "related": "https://cjohnkim.com/projects/life-archive/"
-    },
-    {
-      "id": "replay",
-      "name": "Replay",
-      "url": "https://cjohnkim.com/projects/replay/",
-      "description": "Replay a Claude Code session and find the turn that changed the result.",
-      "group": "Building knowledge locally",
-      "status": "Open-source local viewer",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/replay/",
-      "summary": "Replay a Claude Code session and find the turn that changed the result.",
-      "context": "In a demo session a maze looks finished. The rabbit can move around it, but the exit is walled in. The useful moment comes when someone stops fixing individual walls and asks how to guarantee a way out.",
-      "purpose": "Replay is for builders trying to explain a change and teammates coming back to someone else’s work. A local viewer puts prompts, responses and tool calls on one timeline. Scrub to a request and inspect the editing command that followed. Real logs show the recorded actions. Replay can’t reconstruct every version of the file.",
-      "instructions": {
-        "title": "Inspect a session",
-        "steps": [
-          "Clone the public Claude Code Replay Viewer repository. In its directory, run npm install and then npm run dev -- --hostname 127.0.0.1 on the machine that holds your sessions.",
-          "Open the viewer on local port 3033. Select a project and session. Search for a line you remember saying, or move the scrubber to a file change.",
-          "Step back one event, then forward. Compare the instructions in the tool call with the words of the request. Check the transcript before drawing conclusions from a keyword marker."
-        ]
-      },
-      "availability": "The maze is a demonstration in the repository. Real session logs can contain private prompts, paths and code. Keep the viewer and your logs local.",
-      "illustration": {
-        "label": "Bunny Maze · demonstration session",
-        "text": "1   Draw the first maze by hand.\n2   Discover that the exit can’t be reached.\n3   Generate a maze and check for a path.",
-        "reveal": "Which step is worth keeping?",
-        "answer": "Step three gives the next version a test. Start at the rabbit, visit each reachable square, and check that the exit is among them. A new drawing alone would fix only this board."
-      },
       "actions": [
         {
-          "label": "Source and setup",
-          "url": "https://github.com/cjohnkim/claude-replay-viewer"
-        }
-      ],
-      "agentHelp": "Identify the request, the change it produced and the check that followed. Cite a session event only from material the owner has chosen to share.",
-      "related": "https://cjohnkim.com/projects/margin/"
-    },
-    {
-      "id": "luma",
-      "name": "Luma",
-      "url": "https://cjohnkim.com/projects/luma/",
-      "description": "Try a first computer that opens on a world a child can change.",
-      "group": "First tools",
-      "status": "Interactive device concept",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/luma/",
-      "summary": "Try a first computer that opens on a world a child can change.",
-      "context": "The moon has a secret face. It will only show you when you look away. The first thing this computer offers you is a choice to do exactly that.",
-      "purpose": "Luma asks what a first computer could feel like for a child who can already imagine a story but has little use for files and folders. Start with a scene. Change something, watch what it does, then try another idea. My shelf gives you a way back to the worlds you’ve explored.",
-      "instructions": {
-        "title": "Try a world",
-        "steps": [
-          "Choose “Look away” under The shy moon, then “Look again.”",
-          "Try the reef and call the shoal. Or type “pink forest” to change the setting and its color.",
-          "Open My shelf to revisit a world. Choose Side profile to see the physical device concept."
-        ]
-      },
-      "availability": "Try an imaginary place and leave names and personal details out. The web demo recognizes a small set of words and uses four built-in scenes. The shelf lasts until you leave the page. It uses no microphone or live model.",
-      "actions": [
+          "label": "Who gets to read first?",
+          "url": "https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/"
+        },
         {
-          "label": "Explore Luma",
-          "url": "https://cjohnkim.com/projects/luma/play/"
+          "label": "When should an assistant interrupt?",
+          "url": "https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/"
         }
       ],
-      "agentHelp": "Offer one small change at a time. Ask the child what they think will happen before they try it. Stick to the four built-in worlds.",
-      "related": "https://cjohnkim.com/projects/design-club/"
-    },
-    {
-      "id": "design-club",
-      "name": "Design Club",
-      "url": "https://cjohnkim.com/projects/design-club/",
-      "description": "Learn to lay out a page by making a restaurant menu.",
-      "group": "First tools",
-      "status": "Browser lesson · about 8 minutes",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/design-club/",
-      "summary": "Learn to lay out a page by making a restaurant menu.",
-      "context": "Give your restaurant a name. Now make it fit above three dishes and three prices. A very opinionated tomato is here to help.",
-      "purpose": "Design Club gives a beginner a reason to care about type size, spacing and contrast. The lesson sits beside the thing you are making. Change a dish and you see what a long name does to the price beside it. Try a shorter name and compare the two versions.",
-      "instructions": {
-        "title": "Make a menu",
-        "steps": [
-          "Choose “Browse templates,” pick a starting layout and continue the lesson. Give the restaurant a name.",
-          "Edit the dishes and prices. Add a graphic and try a color change. Look away for a second, then see which word you read first when you look back.",
-          "Use Undo and Redo to compare two choices. Download the menu as a PNG when it’s ready to print."
-        ]
-      },
-      "availability": "Use an invented restaurant name. The exercise saves progress in this tab. Download a copy before you close it.",
-      "actions": [
-        {
-          "label": "Start the menu lesson",
-          "url": "https://cjohnkim.com/projects/design-club/play/"
-        }
-      ],
-      "agentHelp": "Let the learner name the restaurant and choose the dishes. Give them one design question to test on the page before suggesting an edit.",
-      "related": "https://cjohnkim.com/projects/luma/"
+      "agentHelp": "Offer the essays by title and link directly to each one. Preserve the distinction between a recording and the interpretation offered in the essay.",
+      "related": "https://cjohnkim.com/projects/replay/"
     }
   ]
 }

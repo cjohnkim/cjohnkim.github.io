@@ -3,119 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Words, words, words. — Chul-Ho Kim</title>
-<meta name="description" content="Chul-Ho Kim. Take two lines of Hamlet into Plainstage, listen to Garden bells in Memos, or watch Breath.">
+<title>Demos &amp; platform concepts — Chul-Ho Kim</title>
+<meta name="description" content="Try a child’s first computer, design a taco menu or run the night ferry. Three demos and the product decisions I’d like to debate with other PMs.">
 <link rel="canonical" href="https://cjohnkim.com/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
-<link rel="alternate" type="application/json" href="/works.json" title="Works and actions">
-<meta property="og:title" content="Words, words, words. — Chul-Ho Kim">
-<meta property="og:description" content="Plainstage, Memos for Mac and Breath.">
+<link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
+<meta property="og:title" content="Demos &amp; platform concepts — Chul-Ho Kim">
+<meta property="og:description" content="Try a child’s first computer, design a taco menu or run the night ferry. What would you change?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cjohnkim.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://cjohnkim.com/","name":"Words, words, words.","inLanguage":"en","creator":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Plainstage","url":"https://cjohnkim.com/#plainstage","description":"A plain-text playwriting editor. Prepare a scene for a writer to review and import as a new play.","operatingSystem":"Web browser","applicationCategory":"ProductivityApplication","subjectOf":{"@type":"DigitalDocument","name":"William Shakespeare, Hamlet, Act II, scene ii","url":"https://cjohnkim.com/plainstage/hamlet.json"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Memos for Mac","url":"https://cjohnkim.com/memos/","description":"Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.","operatingSystem":"macOS 13+","applicationCategory":"MultimediaApplication"}},{"@type":"ListItem","position":3,"item":{"@type":"Movie","name":"Breath","url":"https://cjohnkim.com/jin/","description":"Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A supernatural horror film in still images and sound about their daughter Jin.","duration":"PT11M20.3S","hasPart":{"@type":"Clip","name":"Breath — Opening","url":"https://cjohnkim.com/jin/opening/","duration":"PT1M56.1S"}}}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://cjohnkim.com/","name":"Demos & platform concepts","inLanguage":"en","creator":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"mainEntity":{"@type":"ItemList","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"name":"Try a kid’s first computer","description":"Type “pink forest” and wake the fireflies.","url":"https://cjohnkim.com/projects/luma/play/"},{"@type":"ListItem","position":2,"name":"Design a taco menu","description":"Pick Taco Cantina. How much for chips and salsa?","url":"https://cjohnkim.com/projects/design-club/play/"},{"@type":"ListItem","position":3,"name":"Run the night ferry","description":"Two knocks. Would you send the boat?","url":"https://cjohnkim.com/projects/other-bank/play/"},{"@type":"ListItem","position":4,"name":"Four worlds. Would you start with a text box?","url":"https://cjohnkim.com/projects/luma/"},{"@type":"ListItem","position":5,"name":"Can one editor teach two skills?","url":"https://cjohnkim.com/projects/design-club/"},{"@type":"ListItem","position":6,"name":"Can a ticket take the place of an account?","url":"https://cjohnkim.com/projects/other-bank/"}]}}</script>
 <style>
-:root{color-scheme:light dark;--paper:#fbfaf7;--ink:#282621;--soft:#645f55;--rule:#dcd8cf;--accent:#814128}
-@media(prefers-color-scheme:dark){:root{--paper:#191917;--ink:#edeae1;--soft:#b7b3a9;--rule:#403f3a;--accent:#e6b297}}
+:root{color-scheme:light dark;--paper:#fcfbf7;--ink:#28251f;--soft:#686258;--line:#ddd9cf;--rust:#99462a;--red:#c45631;--green:#396650;--blue:#345b72}
+@media(prefers-color-scheme:dark){:root{--paper:#1c1c1a;--ink:#f4efe6;--soft:#beb8ac;--line:#45443e;--rust:#f2a381;--red:#e68e67;--green:#93bea0;--blue:#90b9cd}}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:40rem;padding:clamp(3rem,11vh,7rem) 1.6rem 3rem;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
-p,h1,h2,blockquote{margin:0;font:inherit}
-a,button{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 42%, transparent);text-decoration-thickness:1px;text-underline-offset:.22em}
-a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-blockquote{font-size:clamp(1.06rem,3vw,1.26rem);line-height:1.65;margin-bottom:3.15rem}
-blockquote i{color:var(--soft)}
-section{margin-bottom:1.95rem}
-h2{display:inline;margin-right:.45em;font-weight:bold;font-size:1em}
-section p{display:inline;color:var(--soft)}
-.links,footer,nav{display:flex;align-items:baseline;flex-wrap:wrap}
-.links{gap:.2em 1.3rem;margin-top:.14em;font-size:.95em}
-time{color:var(--soft);font-size:.9em;font-variant-numeric:tabular-nums}
-button{background:none;font:inherit;border:none;padding:0;cursor:pointer}
-button svg{height:.66em;width:.56em;fill:currentColor;margin-right:.38em}
-button[aria-pressed=false] .pause,button[aria-pressed=true] .play{display:none}
-audio{height:32px;width:min(13rem,100%);align-self:center}
-footer{margin-top:3.75rem;padding-top:1.05rem;border-top:1px solid var(--rule);justify-content:space-between;gap:.7rem 1rem;font-size:.9em}
-nav{gap:.8rem;color:var(--soft)}
-footer small{width:100%;font-size:.81em;color:var(--soft)}
-@media(max-width:550px){
- body{padding:3.5rem 6vw 2.5rem;font-size:16px}
- blockquote{margin-bottom:2.55rem}
- section{margin-bottom:1.55rem}
- .links{gap:0 1rem;line-height:2}
- footer{margin-top:2.8rem}
- nav a{padding-block:.25rem}
-}
-@media(max-width:365px){
- body{padding-left:5vw;padding-right:5vw}
- blockquote{font-size:1rem}
+body{margin:0 auto;max-width:44rem;padding:clamp(2.2rem,6vh,4rem) 1.6rem 2rem;background:var(--paper);color:var(--ink);font:17px/1.48 Georgia,"Times New Roman",serif}
+header,footer,nav,summary,.demo{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{align-items:baseline}
+.invite{margin-top:.84rem;color:var(--soft);text-wrap:pretty}
+h1,h2,p{font-weight:400;margin:0}
+h1{font-size:clamp(2.1rem,6vw,2.8rem);line-height:1.15;letter-spacing:-.045em}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:.22em}
+a:hover,summary:hover,.demo:hover strong{color:var(--rust);text-decoration-color:currentColor}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
+header a{color:var(--rust);white-space:nowrap;font-size:.95em}
+h2 span{text-transform:none}
+h2{font:600 .73rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;color:var(--rust);text-transform:uppercase;margin:2.05rem 0 .65rem}
+.demo,details,footer{border-top:1px solid var(--line)}
+.demo{text-decoration:none;padding:.86rem 0;gap:1.3rem}
+.demo svg{flex:0 0 4.6rem;width:4.6rem;height:3.5rem}
+.demo span{flex:1;color:var(--soft);font-size:.96em}
+.demo strong{display:block;color:var(--ink);font-weight:400;line-height:1.28;font-size:1.38em;letter-spacing:-.023em;margin-bottom:.14em}
+.demo::after{content:'→';font-size:1.5rem;line-height:1;color:var(--rust)}
+.demo:hover:after{transform:translateX(3px)}
+summary{text-wrap:balance;list-style:none;cursor:pointer;padding:.83rem 0;font-size:1.12em;letter-spacing:-.012em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--rust);font:1.35rem/1 Arial,sans-serif}
+details[open] summary::after{content:'−'}
+details p{max-width:34em;padding:0 1rem 1.2rem 0;color:var(--soft);text-wrap:pretty}
+details a{color:var(--rust);text-decoration-color:currentColor}
+footer{flex-wrap:wrap;gap:.55rem;margin-top:1.9rem;padding-top:1.05rem;color:var(--soft);font: .8rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+nav{gap:.9rem}
+footer small{font-size:.92em}
+@media(max-width:530px){
+ body{font-size:16px;padding:2.35rem 6vw 1.8rem}
+ header{gap:.35rem}
+ header a{font-size:.9em}
+ h1{font-size:clamp(1.7rem,7.7vw,2.2rem)}
+ h2{margin-top:2.15rem}
+ .demo{gap:.82rem;padding:.93rem 0}
+ .demo svg{flex-basis:3.3rem;width:3.3rem}
+ .demo strong{font-size:1.24em}
+ .demo span{line-height:1.38}
+ .demo::after{font-size:1.18rem}
+ summary{line-height:1.35;font-size:1.08em;padding:.95rem 0}
+ footer{margin-top:2rem}
+ nav a{padding:.3rem 0}
 }
 </style>
 <script defer src="/traffic.js?v=4" data-page="home"></script>
 </head>
 <body>
+<header>
+  <h1>Chul-Ho Kim</h1>
+  <a href="/projects/" data-count="projects">All examples</a>
+</header>
 <main>
-  <blockquote aria-label="William Shakespeare, Hamlet, Act II, scene ii">
-    <p><i>Polonius:</i> What do you read, my lord?</p>
-    <p><i>Hamlet:</i> Words, words, words.</p>
-  </blockquote>
-
-  <section id="plainstage">
-    <h2>Plainstage</h2>
-    <p>A place to write plays in plain text.</p>
-    <div class="links">
-      <a data-count="plainstage" href="https://plainstage.io/library" rel="noreferrer">Open the library</a>
-      <a data-count="scene" href="/plainstage/hamlet.json" download="Hamlet-II-ii.json" title="In the Plainstage Library, choose “restore from file” to import a new copy.">Download these two lines</a>
-    </div>
+  <p class="invite">Try one. Next time we talk, tell me the first thing you’d change.</p>
+  <section>
+    <h2>Browser demos</h2>
+    <a class="demo" href="/projects/luma/play/">
+      <svg aria-hidden="true" viewBox="0 0 80 56" fill="var(--green)">
+        <circle cx="51" cy="16" r="11" fill="var(--red)"/>
+        <path id="pine" d="m0 0-6 13 3-1-6 11 4-1-7 12 11-1v6h2v-6l11 1-7-12 4 1-6-11 3 1Z" transform="translate(29 6)"/>
+        <use href="#pine" transform="translate(-6 19) scale(.66)"/>
+        <use href="#pine" transform="translate(23 23) scale(.57)"/>
+        <use href="#pine" transform="translate(34 9) scale(.81)"/>
+        <use href="#pine" transform="translate(54 25) scale(.44)"/>
+        <path d="M4 45q29-2 72 0l-26 1-4 2H13l7-2Z"/>
+      </svg>
+      <span><strong>Try a kid’s first computer</strong>Type “pink forest” and wake the fireflies.</span>
+    </a>
+    <a class="demo" href="/projects/design-club/play/">
+      <svg aria-hidden="true" viewBox="0 0 80 56" fill="none" stroke-width="2">
+        <g transform="rotate(-9 40 28)">
+          <path d="M20 6h39v45H20z" fill="var(--red)" stroke="var(--red)" stroke-linejoin="round"/>
+          <path d="M24 10h31v37H24z" stroke="var(--paper)" stroke-width="1.3"/>
+          <path d="M29 25a10.5 10.5 0 0 1 21 0H29Z" fill="var(--paper)"/>
+          <path d="M33 22l1-2m3-2 1 2m4 2 1-2" stroke="var(--red)" stroke-width="1.4"/>
+          <path d="M29 30h21m-21 5h13m4 0h4m-21 5h13m4 0h4" stroke="var(--paper)" stroke-width="1.6"/>
+        </g>
+      </svg>
+      <span><strong>Design a taco menu</strong>Pick Taco Cantina. How much for chips and salsa?</span>
+    </a>
+    <a class="demo" href="/projects/other-bank/play/">
+      <svg aria-hidden="true" viewBox="0 0 80 56" fill="var(--blue)">
+        <path d="M9 32h45l16-4-7 10H18Zm10-10h33v9H19zm-2-3h38v2H17zm11-8h8v8h-8zm14 1h1.6v8H42z"/>
+        <path fill="var(--red)" d="M28 8h8v4h-8zm14-3 13 3-13 4z"/>
+        <path fill="var(--paper)" d="M22 24h5v4h-5zm7 0h5v4h-5zm7 0h5v4h-5zm7 0h5v4h-5z"/>
+        <g stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" fill="none">
+          <path d="M4 40q5 4 10 0 5 4 10 0 5 4 10 0 5 4 10 0 5 4 10 0 5 4 10 0 5 4 10 0M19 46q5 4 10 0 5 4 10 0 5 4 10 0 5 4 10 0"/>
+        </g>
+      </svg>
+      <span><strong>Run the night ferry</strong>Two knocks. Would you send the boat?</span>
+    </a>
   </section>
-
-  <section id="memos">
-    <h2>Memos for Mac</h2>
-    <p>Find a phrase in your recordings and hear it again.</p>
-    <div class="links">
-      <audio controls preload="none" aria-label="Garden bells, three rising bells" src="/memos/garden-bells.m4a"></audio>
-      <button type="button" hidden aria-label="Play Garden bells" aria-pressed="false"><svg viewBox="0 0 10 12" aria-hidden="true"><path class="play" d="M1 0L10 6L1 12Z"/><path class="pause" d="M1 0h3v12H1zM6 0h3v12H6z"/></svg>Garden bells <time datetime="PT6S">0:06</time></button>
-      <a data-count="trial" href="/memos/try/">Try in browser</a>
-      <a data-count="memos" href="/memos/">Mac beta details</a>
-    </div>
+  <section>
+    <h2>Platform questions for PM<span>s</span></h2>
+    <details>
+      <summary>Four worlds. Would you start with a text box?</summary>
+      <p>“Pink forest” works. “Volcano” doesn’t. Four buttons would make the limits clear, but a kid might never think to turn the forest pink. Which would you put on the first screen? <a href="/projects/luma/">How the computer works</a></p>
+    </details>
+    <details>
+      <summary>Can one editor teach two skills?</summary>
+      <p>You’ve made a menu. Tomorrow you want to make a concert poster. Which controls belong in the editor, and which should change with the lesson? <a href="/projects/design-club/">Inside the menu lesson</a></p>
+    </details>
+    <details>
+      <summary>Can a ticket take the place of an account?</summary>
+      <p>Text a friend a picture of the ferry ticket. Its code carries your rhythm, instructions and any note you wrote. Your friend can play the other side without signing up. What should happen if they forward it? <a href="/projects/other-bank/">How to play together</a></p>
+    </details>
   </section>
-
-  <section id="breath">
-    <h2>Breath</h2>
-    <p>Supernatural horror in stills and sound.</p>
-    <div class="links">
-      <a data-count="opening" href="/jin/opening/">Opening <time datetime="PT1M56.1S">1:56</time></a>
-      <a data-count="film" href="/jin/">Full film <time datetime="PT11M20.3S">11:20</time></a>
-    </div>
-  </section>
-  <p class="links"><a href="/projects/" data-count="projects">All projects</a></p>
 </main>
 <footer>
-  <h1>Chul-Ho Kim</h1>
   <nav aria-label="For agents"><span>For agents</span><a data-count="guide" href="/llms.txt">Text</a><a data-count="catalog" href="/works.json">JSON</a></nav>
   <small>We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small>
 </footer>
-<script>
-{
-  const audio = document.querySelector('audio');
-  const button = document.querySelector('button');
-  const clock = button.querySelector('time');
-  function update() {
-    button.setAttribute('aria-pressed', String(!audio.paused));
-    button.setAttribute('aria-label', (audio.paused ? 'Play' : 'Pause') + ' Garden bells');
-    clock.textContent = '0:0' + (audio.ended ? 6 : Math.ceil(Math.max(0, 6 - audio.currentTime)));
-  }
-  function fallback() {
-    button.hidden = true;
-    audio.hidden = false;
-  }
-  if (audio.canPlayType('audio/mp4')) {
-    audio.hidden = true;
-    button.hidden = false;
-    for (const event of ['play','pause','ended','timeupdate']) audio.addEventListener(event, update);
-    audio.addEventListener('error',fallback);
-    button.addEventListener('click', () => audio.paused ? audio.play().catch(fallback) : audio.pause());
-  }
-}
-</script>
 </body>
 </html>

@@ -1,9 +1,5 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const sample = {id:'garden-bells',title:'Garden bells',segments:[
-  {start:0,text:'A low bell opens the phrase.'},{start:2,text:'The second bell sounds higher.'},
-  {start:4,text:'The highest bell closes the phrase.'}
-]};
 let db, current, objectURL, serial=0;
 const say = text => {$('status').textContent=text;};
 function request(req) {
@@ -48,10 +44,13 @@ async function appleGuide(file){
   }
   return [];
 }
-async function refreshList(){
+async function refreshList(preferred){
   const rows=await request(db.transaction('recordings').objectStore('recordings').getAll());
-  $('library').replaceChildren(...[sample,...rows.sort((a,b)=>b.created-a.created)].map(r=>new Option(r.title,r.id)));
-  $('library').disabled=false;
+  rows.sort((a,b)=>b.created-a.created);
+  $('library').replaceChildren(...rows.map(r=>new Option(r.title,r.id)));
+  $('library').hidden=!rows.length;
+  if(rows.length)await show(rows.some(r=>r.id===preferred)?preferred:rows[0].id);
+  else try{localStorage.removeItem('memos-trial-focus');}catch{}
 }
 async function showNotes(id){
   const notes=await request(db.transaction('notes').objectStore('notes').index('memo').getAll(id));
@@ -60,16 +59,16 @@ async function showNotes(id){
 }
 async function show(id){
   const version=++serial;
-  const item=id===sample.id?sample:await request(db.transaction('recordings').objectStore('recordings').get(id));
-  if(!item)return show(sample.id);
-  const audio=id===sample.id?null:await request(db.transaction('audio').objectStore('audio').get(id));
+  const item=await request(db.transaction('recordings').objectStore('recordings').get(id));
+  const audio=await request(db.transaction('audio').objectStore('audio').get(id));
   if(version!==serial)return;
+  if(!item||!audio){say('This recording is unavailable. Choose another file.');return;}
   current=item;
+  $('recording').hidden=false;
   $('library').value=id;$('title').textContent=item.title;$('note').value='';
   $('audio').pause();if(objectURL)URL.revokeObjectURL(objectURL);
-  objectURL=audio?URL.createObjectURL(audio.blob):null;
-  $('audio').src=objectURL||'../garden-bells.m4a';
-  $('passagesTitle').textContent=id===sample.id?'Listening guide':'Transcript';
+  objectURL=URL.createObjectURL(audio.blob);
+  $('audio').src=objectURL;
   $('passages').replaceChildren();
   if(!item.segments.length)$('passages').textContent='This file has no readable embedded transcript. You can still play it and save notes.';
   for(const s of item.segments){
@@ -92,7 +91,7 @@ $('file').onchange=async()=>{
     const tx=db.transaction(['recordings','audio'],'readwrite');
     tx.objectStore('recordings').put({id,title:file.name,created:Date.now(),segments});
     tx.objectStore('audio').put({id,blob:file});await commit(tx);
-    await refreshList();await show(id);say('Saved in this browser.');
+    await refreshList(id);say('Saved in this browser.');
   }catch{say('Could not save this file. Check available browser storage and try again.');}
   finally{$('file').value='';$('file').disabled=false;}
 };
@@ -103,7 +102,7 @@ $('form').onsubmit=async e=>{
     if(current.id===id){$('note').value='';await showNotes(id);say('Note saved on this device.');}
   }catch{say('The note could not be saved.');}
 };
-(async()=>{db=await database();await refreshList();let id=sample.id;
-  try{id=localStorage.getItem('memos-trial-focus')||id;}catch{}
-  await show(id);
+(async()=>{db=await database();let id;
+  try{id=localStorage.getItem('memos-trial-focus');}catch{}
+  await refreshList(id);
 })().catch(()=>say('Local storage is unavailable. Open this page in a regular browser window.'));
