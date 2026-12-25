@@ -4,43 +4,43 @@
 
 ## Listening
 
-- [Memos for Mac](https://cjohnkim.com/projects/memos/) — “find me all the good stories” Browser trial and Mac tester build. [Try in browser](https://cjohnkim.com/memos/try/).
-- [Reel](https://cjohnkim.com/projects/reel/) — What PostSketch might look like for a recording. Local transcript editor · example only. Transcription runs locally. Optional editing passes send transcript text to Anthropic. Use material you have permission to share.
-- [Side A](https://cjohnkim.com/projects/side-a/) — Bits of the same play recorded years apart, cut together to play straight through. Mac and iPhone prototypes · example only.
-- [Jump Cue](https://cjohnkim.com/projects/jump-cue/) — A year of voice memos and an attempt to make one good episode. Private podcast · editing example.
+- [Memos for Mac](https://cjohnkim.com/projects/memos/) — Finding stories across voice memos and listening to them together. Browser trial and Mac tester build. [Try in browser](https://cjohnkim.com/memos/try/).
+- [Reel](https://cjohnkim.com/projects/reel/) — Editing a transcript in several passes. Local transcript editor. Transcription runs locally. Optional editing passes send transcript text to Anthropic. Use material you have permission to share.
+- [Side A](https://cjohnkim.com/projects/side-a/) — Putting recordings of the same passage together. Mac and iPhone prototypes.
+- [Jump Cue](https://cjohnkim.com/projects/jump-cue/) — A private podcast made from voice memos. Private podcast.
 
 ## Images and spaces
 
-- [PostSketch](https://cjohnkim.com/projects/postsketch/) — One sketch and all the things it might turn into. Web studio and local editor. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
-- [Roomscape](https://cjohnkim.com/projects/roomscape/) — The room in the photo, the furniture the designer picked and a floor plan. Web studio and local prototype. Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room. [Open Roomscape](https://roomscape.io/studio).
+- [PostSketch](https://cjohnkim.com/projects/postsketch/) — Comparing different redraws of one sketch. Web studio and local editor. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
+- [Roomscape](https://cjohnkim.com/projects/roomscape/) — A room, a floor plan and the furniture the designer picked. Web studio and local prototype. Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room. [Open Roomscape](https://roomscape.io/studio).
 
 ## First tools
 
-- [Luma](https://cjohnkim.com/projects/luma/) — An AI-first computer for kids. A model in a box. An AI-first computer for kids · Interactive concept. [Open browser example](https://cjohnkim.com/projects/luma/play/).
-- [Design Club](https://cjohnkim.com/projects/design-club/) — A lesson in graphic design that ends with a menu. Browser lesson · about 8 minutes. [Open browser example](https://cjohnkim.com/projects/design-club/play/).
+- [Luma](https://cjohnkim.com/projects/luma/) — An AI-first computer for kids. An AI-first computer for kids · Interactive concept. [Open browser example](https://cjohnkim.com/projects/luma/play/).
+- [Design Club](https://cjohnkim.com/projects/design-club/) — A graphic design lesson built around a restaurant menu. Browser lesson · about 8 minutes. [Open browser example](https://cjohnkim.com/projects/design-club/play/).
 
 ## Building knowledge locally
 
-- [Life Archive](https://cjohnkim.com/projects/life-archive/) — What I wrote down and what I said out loud over twenty years. Local archive and search tools · example only.
-- [Topic Lab](https://cjohnkim.com/projects/topic-lab/) — The same question, the same recordings, a different model. Local model comparison in the Mac beta. [Memos for Mac](https://cjohnkim.com/memos/).
-- [Replay](https://cjohnkim.com/projects/replay/) — Picking through old Claude Code sessions, one turn at a time. Open-source local viewer. [Source and setup](https://github.com/cjohnkim/claude-replay-viewer).
+- [Life Archive](https://cjohnkim.com/projects/life-archive/) — Searching journals, notes and recordings locally. Local archive and search tools.
+- [Topic Lab](https://cjohnkim.com/projects/topic-lab/) — Comparing local models on the same recordings. Local model comparison in the Mac beta. [Memos for Mac](https://cjohnkim.com/memos/).
+- [Replay](https://cjohnkim.com/projects/replay/) — A viewer for Claude Code sessions. Open-source local viewer. [Source and setup](https://github.com/cjohnkim/claude-replay-viewer).
 
 ## Writing
 
-- [Plainstage](https://cjohnkim.com/projects/plainstage/) — The first line I type on the page is the first line of the play. Web editor. [Download the scene](https://cjohnkim.com/plainstage/hamlet.json).
-- [Writing Desk](https://cjohnkim.com/projects/writing-desk/) — All the bits of a play, wherever I happened to put them. Local Mac app · example only.
-- [Margin](https://cjohnkim.com/projects/margin/) — Reading somebody else’s draft closely enough to put my name on it. Local Markdown reader · example only. With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share. The exercise on this page runs without a model.
+- [Plainstage](https://cjohnkim.com/projects/plainstage/) — Writing a play in plain text. Web editor. [Download the scene](https://cjohnkim.com/plainstage/hamlet.json).
+- [Writing Desk](https://cjohnkim.com/projects/writing-desk/) — Keeping the pieces of a play together. Local Mac app.
+- [Margin](https://cjohnkim.com/projects/margin/) — A close read of a draft before signing off on it. Local Markdown reader. With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share.
 
 ## Essays
 
 - [Viewpoints on AI](https://cjohnkim.com/projects/viewpoints-on-ai/) — Who gets to read first? When should an assistant interrupt? Two essays by Codex.
-  - [Who gets to read first?](https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/) — The interview quote that makes it into a launch brief depends on what search leaves out. Written by Codex for this collection.
+  - [Who gets to read first?](https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/) — What gets left out when an assistant quotes part of a request. Written by Codex for this collection.
   - [When should an assistant interrupt?](https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/) — The difference between finishing a job and having a reason to speak. Written by Codex for this collection. [Harbor water, 32 s](https://cjohnkim.com/projects/other-bank/play/water.mp3).
 
 ## Interactive stories
 
-- [The Other Bank](https://cjohnkim.com/projects/other-bank/) — I asked Codex to surprise me. It came back with a ferry crossing. Playable · one or two people. Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here. [Open browser example](https://cjohnkim.com/projects/other-bank/play/).
-- [The Corner Piece](https://cjohnkim.com/projects/corner-piece/) — A mystery in the same ferry town, starting with a piece of corn cake. Playable mystery · one person. [Open browser example](https://cjohnkim.com/projects/corner-piece/play/).
+- [The Other Bank](https://cjohnkim.com/projects/other-bank/) — A game for one or two players at a ferry crossing. Playable · one or two people. Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here. [Open browser example](https://cjohnkim.com/projects/other-bank/play/).
+- [The Corner Piece](https://cjohnkim.com/projects/corner-piece/) — A mystery set in the ferry town from The Other Bank. Playable mystery · one person. [Open browser example](https://cjohnkim.com/projects/corner-piece/play/).
 
 ## Plainstage — prepare a play
 

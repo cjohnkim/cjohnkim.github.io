@@ -21,21 +21,17 @@
       "status": "Browser trial and Mac tester build",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/memos/",
-      "summary": "“find me all the good stories”",
-      "context": "I started with what I thought were forty voice memos. Some were a few minutes long. Some went on for hours. I asked for transcripts. Then I wanted to take a bit from here and a bit from there and listen to it all the way through, as if it were one recording.",
-      "purpose": "I was already using Voice Memos on my phone. I wanted to keep doing exactly that. The part I needed help with was going back through all of it and finding something worth a listen.",
+      "summary": "Finding stories across voice memos and listening to them together.",
+      "context": "“like i want to be able to say - find me all the good stories. and then you go through all the transcripts and put a story together for me across recordings”",
+      "purpose": "I asked Codex for that. In the Mac beta I can search for a word or phrase across transcripts and play the matching parts together.",
       "instructions": {
         "title": "Two things to try",
         "steps": [
           "In the browser, open a recording. If it has a timed Apple transcript, click a timestamp to hear that part. Try leaving a note. The recording, its filename, the transcript and any notes stay in this browser until the site data is cleared.",
-          "On the Mac, choose Setup → Open Inbox. Add two M4As with transcripts. Pick a word or phrase that comes up in both and enter it in “Make a remix.” The beta plays the matching bits together. The more open-ended requests above were things I tried with Codex."
+          "On the Mac, choose Setup → Open Inbox. Add two M4As with transcripts. Pick a word or phrase that comes up in both and enter it in “Make a remix.” The beta plays the matching bits together."
         ]
       },
       "availability": "The browser trial works with a recording you choose. Use one you have permission to store. The Mac beta is ad-hoc signed and installs a local service that starts at login. It checks for new recordings every five minutes. Connecting the Voice Memos folder is optional.",
-      "illustration": {
-        "label": "Something I asked Codex to try while we were making Memos",
-        "text": "“ok try this... put together a remix that is beautiful to listen to. no more than one minute. a cut of a few different bits. bring together something joyous”"
-      },
       "actions": [
         {
           "label": "Try in browser",
@@ -53,14 +49,14 @@
       "id": "postsketch",
       "name": "PostSketch",
       "url": "https://cjohnkim.com/projects/postsketch/",
-      "description": "One sketch and all the things it might turn into.",
+      "description": "Comparing different redraws of one sketch.",
       "group": "Images and spaces",
       "status": "Web studio and local editor",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/postsketch/",
-      "summary": "One sketch and all the things it might turn into.",
-      "context": "I started with the idea of a book. Could I take a whole set of drawings and have the computer redraw them in the same hand?",
-      "purpose": "Then I watched my kid use it. The computer was still working on a drawing and my kid was already on to what to change next. I’d been thinking about how to get from one page to the next. What I wanted then was to stay on the one drawing, keep making changes and be able to flip back to the original.",
+      "summary": "Comparing different redraws of one sketch.",
+      "context": "I want to keep working on one drawing and be able to compare all the versions.",
+      "purpose": "PostSketch keeps the original and each redraw together.",
       "instructions": {
         "title": "Change one thing at a time",
         "steps": [
@@ -70,12 +66,6 @@
         ]
       },
       "availability": "A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering.",
-      "illustration": {
-        "label": "A redraw brief",
-        "text": "A station platform in rain.\nKeep the gap between the two figures.\nLose the ads and all but one light.",
-        "reveal": "Try a second direction",
-        "answer": "Keep the camera and the distance between the figures fixed. Reduce the scene to ten ink strokes. Compare the space between the figures in both versions before choosing one."
-      },
       "actions": [
         {
           "label": "Open PostSketch",
@@ -89,14 +79,14 @@
       "id": "roomscape",
       "name": "Roomscape",
       "url": "https://cjohnkim.com/projects/roomscape/",
-      "description": "The room in the photo, the furniture the designer picked and a floor plan.",
+      "description": "A room, a floor plan and the furniture the designer picked.",
       "group": "Images and spaces",
       "status": "Web studio and local prototype",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/roomscape/",
-      "summary": "The room in the photo, the furniture the designer picked and a floor plan.",
-      "context": "One problem that came up was the furniture. If a designer gives me a picture of one chair and I put two in the room because the second one looks good by the window, I’ve made a design decision.",
-      "purpose": "I wanted to see how far we could get with a floor plan, a photo of an empty room and a photo of each piece. Now turn the chair around. How much of the rest of the room can we leave alone?",
+      "summary": "A room, a floor plan and the furniture the designer picked.",
+      "context": "I want to give it a floor plan, a photo of an empty room and a photo of each piece of furniture.",
+      "purpose": "I want the rendering to use only the pieces the designer picked, in the quantities they specified.",
       "instructions": {
         "title": "Test a room",
         "steps": [
@@ -106,12 +96,6 @@
         ]
       },
       "availability": "Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room.",
-      "illustration": {
-        "label": "A first comparison",
-        "text": "Keep the camera, windows and sofa fixed.\nA    Reading chair beside the window.\nB    Same chair facing the sofa.",
-        "reveal": "What would you check in person?",
-        "answer": "Mark the chair’s footprint with tape. Open the door fully and walk the route from the hall to the window. Check actual dimensions before ordering furniture."
-      },
       "actions": [
         {
           "label": "Open Roomscape",
@@ -129,14 +113,14 @@
       "id": "luma",
       "name": "Luma",
       "url": "https://cjohnkim.com/projects/luma/",
-      "description": "An AI-first computer for kids. A model in a box.",
+      "description": "An AI-first computer for kids.",
       "group": "First tools",
       "status": "An AI-first computer for kids · Interactive concept",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/luma/",
-      "summary": "An AI-first computer for kids. A model in a box.",
-      "context": "I was thinking about a first laptop for my kids. Say we put a model on it and left it off the internet altogether. How much could they learn, build, make up? How cheap could we make the thing?",
-      "purpose": "I had in mind something very thin. A bridge to a laptop. I asked Codex for a simulation and let it decide what a kid would see when they turned it on. It came back with a moon that will only show its face if you look away.",
+      "summary": "An AI-first computer for kids.",
+      "context": "I want to build a computer for kids with a model running on the device. Could it work without an internet connection?",
+      "purpose": "I asked Codex for a simulation. In this one, typing “pink forest” brings up the woods and a tap wakes the fireflies.",
       "instructions": {
         "title": "Try a world",
         "steps": [
@@ -159,14 +143,14 @@
       "id": "topic-lab",
       "name": "Topic Lab",
       "url": "https://cjohnkim.com/projects/topic-lab/",
-      "description": "The same question, the same recordings, a different model.",
+      "description": "Comparing local models on the same recordings.",
       "group": "Building knowledge locally",
       "status": "Local model comparison in the Mac beta",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/topic-lab/",
-      "summary": "The same question, the same recordings, a different model.",
-      "context": "The thing I wanted to keep was my own observations. Say I go through a bunch of recordings on a subject, ask a model a few questions and take some notes. Six months from now I want to try a different model.",
-      "purpose": "So I need to know exactly which passages we were looking at and what I asked. Then I can swap in the new model and run it again. Or keep the model and try asking a better question.",
+      "summary": "Comparing local models on the same recordings.",
+      "context": "I want to keep my observations about a set of recordings even when I change models.",
+      "purpose": "Topic Lab saves the passages, prompt and model used for each run. I can change one of those things and compare the answers.",
       "instructions": {
         "title": "Run a comparison",
         "steps": [
@@ -199,14 +183,14 @@
       "id": "replay",
       "name": "Replay",
       "url": "https://cjohnkim.com/projects/replay/",
-      "description": "Picking through old Claude Code sessions, one turn at a time.",
+      "description": "A viewer for Claude Code sessions.",
       "group": "Building knowledge locally",
       "status": "Open-source local viewer",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/replay/",
-      "summary": "Picking through old Claude Code sessions, one turn at a time.",
-      "context": "It’s one thing to search for something I remember saying. I wanted to pick a project, go back through the sessions and see what I asked Claude to do, what it actually did and what I said next.",
-      "purpose": "One of my actual requests was to be able to search for cursing. That seemed like a pretty good way to find the point where things started going wrong.",
+      "summary": "A viewer for Claude Code sessions.",
+      "context": "“for the replay viewer, i want a way to pick through sessions - not just search”",
+      "purpose": "Replay puts the prompts, responses and tool calls in order. I can go back to a request and step through what Claude did.",
       "instructions": {
         "title": "Inspect a session",
         "steps": [
@@ -254,9 +238,9 @@
       "status": "Web editor",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/plainstage/",
-      "summary": "The first line I type on the page is the first line of the play.",
-      "context": "I spent a fair amount of time trying to get the page to stay still. I’d click on the cast to pick a character and the whole script would shift a little to the left.",
-      "purpose": "What I had in mind was opening the site and typing. The rest of the page would disappear and I’d be writing a play. Once I’d started, the words ought to stay put, even if I needed to look up somebody’s name.",
+      "summary": "Writing a play in plain text.",
+      "context": "I want to be able to start typing a play as soon as I open the page.",
+      "purpose": "In Plainstage I can write the dialogue in plain text and switch speakers using the cast list.",
       "instructions": {
         "title": "Start with the exchange",
         "steps": [
@@ -291,14 +275,14 @@
       "id": "design-club",
       "name": "Design Club",
       "url": "https://cjohnkim.com/projects/design-club/",
-      "description": "A lesson in graphic design that ends with a menu.",
+      "description": "A graphic design lesson built around a restaurant menu.",
       "group": "First tools",
       "status": "Browser lesson · about 8 minutes",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/design-club/",
-      "summary": "A lesson in graphic design that ends with a menu.",
-      "context": "My kid was working on a restaurant design and needed to get up to speed on Adobe Express. I asked Codex to build a tutorial around the restaurant.",
-      "purpose": "It came back with a menu and a tomato with opinions. The price of a dish fits just fine next to its name until somebody gives it a really long name. Now there’s a reason to learn something about type.",
+      "summary": "A graphic design lesson built around a restaurant menu.",
+      "context": "My kid was working on a restaurant design. I asked Codex for an Adobe Express tutorial geared to that project.",
+      "purpose": "This is a separate browser exercise. It covers type, spacing and color. The menu can be saved as an image.",
       "instructions": {
         "title": "Make a menu",
         "steps": [
@@ -321,14 +305,14 @@
       "id": "margin",
       "name": "Margin",
       "url": "https://cjohnkim.com/projects/margin/",
-      "description": "Reading somebody else’s draft closely enough to put my name on it.",
+      "description": "A close read of a draft before signing off on it.",
       "group": "Writing",
-      "status": "Local Markdown reader · example only",
+      "status": "Local Markdown reader",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/margin/",
-      "summary": "Reading somebody else’s draft closely enough to put my name on it.",
-      "context": "I was thinking about what happens when somebody hands me a document and I have to turn around and share it as if I’d written it. Could be somebody I work with. Could be a bot. How do I get myself to actually read the thing?",
-      "purpose": "One thing we tried was breaking it up so I could focus on a little bit at a time. Horrible experience. I couldn’t tell what anything meant. I need to see the shape of the whole thing even when I’m arguing with one sentence.",
+      "summary": "A close read of a draft before signing off on it.",
+      "context": "I want to see the whole argument while I’m working on one sentence.",
+      "purpose": "Margin flags claims and attributions in a Markdown draft so I can check them in context.",
       "instructions": {
         "title": "Read one claim closely",
         "steps": [
@@ -337,13 +321,7 @@
           "Read the revised paragraph in context. A flag is an invitation to check something. The author decides what survives."
         ]
       },
-      "availability": "With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share. The exercise on this page runs without a model.",
-      "illustration": {
-        "label": "Try an edit",
-        "text": "Three people read both drafts. Two preferred the shorter scene. One didn’t say.\n\nDraft claim: Every reader preferred the shorter scene.",
-        "reveal": "See a defensible revision",
-        "answer": "“Two of the three readers preferred the shorter scene.” The third reader’s silence tells us nothing about their preference."
-      },
+      "availability": "With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share.",
       "actions": [],
       "agentHelp": "Quote the sentence, explain what needs checking, and propose the smallest revision the evidence supports. Preserve the author’s original.",
       "related": "https://cjohnkim.com/projects/reel/"
@@ -352,14 +330,14 @@
       "id": "life-archive",
       "name": "Life Archive",
       "url": "https://cjohnkim.com/projects/life-archive/",
-      "description": "What I wrote down and what I said out loud over twenty years.",
+      "description": "Searching journals, notes and recordings locally.",
       "group": "Building knowledge locally",
-      "status": "Local archive and search tools · example only",
+      "status": "Local archive and search tools",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/life-archive/",
-      "summary": "What I wrote down and what I said out loud over twenty years.",
-      "context": "I started with a question about twenty years of journals and audio. What could I do with all of that on the Mac I was already using for everything else?",
-      "purpose": "One of the things I wanted to know was how what I wrote differed from what I said out loud. We ran into a problem pretty quickly. Some of the longer recordings were readings of plays. The model was taking what a character said and attributing it to me.",
+      "summary": "Searching journals, notes and recordings locally.",
+      "context": "I want to look across years of journals and recordings and see how the same ideas come up in each.",
+      "purpose": "Some of the recordings were readings of plays. The system treated lines from the plays as my own words.",
       "instructions": {
         "title": "Build a collection you can question",
         "steps": [
@@ -368,13 +346,7 @@
           "Open the numbered passages. Check dates, listen to the recording where one exists and revise the answer to reflect what the collection actually covers."
         ]
       },
-      "availability": "The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. This page shows a worked example. It has no access to anyone’s archive.",
-      "illustration": {
-        "label": "A small, fictional archive",
-        "text": "1   April 3     “We missed the last boat again.”\n2   June 9      “Put a bell at the ferry landing.”\n3   August 1    “Start the play on the far bank.”",
-        "reveal": "When does the ferry first appear?",
-        "answer": "June 9 is the earliest explicit mention here [2]. April 3 is worth reading in context [1]. “Boat” could mean something else. Nothing in these three notes establishes the first time the writer had the idea."
-      },
+      "availability": "The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. It has no access to anyone’s archive.",
       "actions": [],
       "agentHelp": "Return the strongest passage, one plausible counterexample and any coverage gap. Qualify “first” as “earliest among the sources checked.”",
       "related": "https://cjohnkim.com/projects/topic-lab/"
@@ -383,14 +355,14 @@
       "id": "reel",
       "name": "Reel",
       "url": "https://cjohnkim.com/projects/reel/",
-      "description": "What PostSketch might look like for a recording.",
+      "description": "Editing a transcript in several passes.",
       "group": "Listening",
-      "status": "Local transcript editor · example only",
+      "status": "Local transcript editor",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/reel/",
-      "summary": "What PostSketch might look like for a recording.",
-      "context": "Here’s a recording. Here’s the transcript. Now put a line break where one thought ends and the next one starts. How would I know where to do that if I couldn’t hear the pause?",
-      "purpose": "I wanted to see a few versions of the same material. Clean up the language a little. Put the thoughts in order. Take out all the repetition. Reel keeps each pass so I can go back to the messier one and listen again.",
+      "summary": "Editing a transcript in several passes.",
+      "context": "I wanted to try the same idea as PostSketch with audio.",
+      "purpose": "Reel keeps the audio and the raw transcript alongside each edit. Cleaned, Ordered and Distilled each get their own file.",
       "instructions": {
         "title": "Make a short reading copy",
         "steps": [
@@ -400,12 +372,6 @@
         ]
       },
       "availability": "Transcription runs locally. Optional editing passes send transcript text to Anthropic. Use material you have permission to share.",
-      "illustration": {
-        "label": "An invented take",
-        "text": "we left at six I mean we said six we left at seven we waited for the tide we waited for the tide",
-        "reveal": "Compare the treatments",
-        "answer": "Cleaned — “We left at six. I mean, we said six. We left at seven. We waited for the tide. We waited for the tide.”\n\nOrdered — Under “Departure” put the first three sentences. Under “The wait” keep both repetitions.\n\nDistilled — Keep the correction about six. Cut the second “We waited for the tide.”\n\nIf the repetition sounds like impatience, listen again before cutting it."
-      },
       "actions": [],
       "agentHelp": "Label each version with its time range and treatment. Never present condensed wording as a direct quote.",
       "related": "https://cjohnkim.com/projects/margin/"
@@ -414,14 +380,14 @@
       "id": "side-a",
       "name": "Side A",
       "url": "https://cjohnkim.com/projects/side-a/",
-      "description": "Bits of the same play recorded years apart, cut together to play straight through.",
+      "description": "Putting recordings of the same passage together.",
       "group": "Listening",
-      "status": "Mac and iPhone prototypes · example only",
+      "status": "Mac and iPhone prototypes",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/side-a/",
-      "summary": "Bits of the same play recorded years apart, cut together to play straight through.",
-      "context": "I gave Codex a few hours to go off and make something it thought I’d like. It came back with Side A. One of the first things I asked it to do was find everything I’d recorded of Hamlet.",
-      "purpose": "There are ten years between the first and last readings of the same soliloquy. I can play the whole cut as one audio file. Inside Side A I can go back to any of those readings and hear what came before and after.",
+      "summary": "Putting recordings of the same passage together.",
+      "context": "“build a compilation of everything hamlet from all of my recordings”",
+      "purpose": "Side A lets me compare takes and put excerpts in listening order. The cut plays as one audio file. Each passage still points back to the original recording.",
       "instructions": {
         "title": "Compare two takes",
         "steps": [
@@ -429,13 +395,6 @@
           "Choose a passage and use “Find other takes.” Listen with “Compare pair,” then add both passages to My cut in the order you want.",
           "Save the edition. Use “Show source” to check a take against its surroundings before you share it."
         ]
-      },
-      "availability": "The example uses a fictional rehearsal. Check the included audio, words and source references before passing an edition along.",
-      "illustration": {
-        "label": "An imagined edition in two cuts",
-        "text": "1   First rehearsal     “Did you hear it twice?”\n2   Opening night      “Did you hear it twice?”",
-        "reveal": "What travels with a cut?",
-        "answer": "The edition carries its audio, passage text and source references. A set of cut instructions is smaller. It carries the edit decisions and needs the original recordings to play them."
       },
       "actions": [],
       "agentHelp": "Propose a cut list with source labels, in and out times, and the reason for each transition. The listener approves the order.",
@@ -445,14 +404,14 @@
       "id": "writing-desk",
       "name": "Writing Desk",
       "url": "https://cjohnkim.com/projects/writing-desk/",
-      "description": "All the bits of a play, wherever I happened to put them.",
+      "description": "Keeping the pieces of a play together.",
       "group": "Writing",
-      "status": "Local Mac app · example only",
+      "status": "Local Mac app",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/writing-desk/",
-      "summary": "All the bits of a play, wherever I happened to put them.",
-      "context": "I work on a lot of things at once but I attend to each one separately. In the meantime there’s a pretty continuous stream of thoughts and ideas and scratch marks and drawings. Things I said into my phone. Things I typed here.",
-      "purpose": "When I sit down to work on a particular play I want to pull all those bits together. If the script is in Plainstage I want to keep writing it there. I just want the rest of the stuff within reach.",
+      "summary": "Keeping the pieces of a play together.",
+      "context": "I want to be able to collect notes, drawings, recordings and pieces of writing as I go.",
+      "purpose": "Writing Desk links those pieces to a play. If the script is in Plainstage, I can keep working on it there.",
       "instructions": {
         "title": "Pick up a play again",
         "steps": [
@@ -460,13 +419,6 @@
           "Select a passage in a document or pause a recording in Memos. File that selection in the play. Check the speaker and the source before you close it.",
           "Next time, open the working document and play the excerpt beside it. Add a passage to a Desk draft when you want to try an arrangement."
         ]
-      },
-      "availability": "This is a local workspace. The sample filing is fictional. The manuscripts and recordings stay with their owners.",
-      "illustration": {
-        "label": "A sample filing",
-        "text": "Project   Last ferry\nSource    Rehearsal, 0:41–0:46\nSpeaker   Mara\nWords     “Did you hear it twice?”",
-        "reveal": "Where does a note go?",
-        "answer": "“Try this before the bell” belongs in a separate note. The actor’s words, the recording and the five seconds you can play back stay together."
       },
       "actions": [],
       "agentHelp": "Return the project, source, location, speaker and exact words as separate fields. Keep your suggestions outside the quoted passage.",
@@ -482,8 +434,8 @@
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/viewpoints-on-ai/",
       "summary": "Who gets to read first? When should an assistant interrupt?",
-      "context": "I was trying to figure out the hard part of building an agent I could just talk to. I thought maybe you needed two listeners. One following the conversation and another listening for some indication that I was actually talking to it.",
-      "purpose": "Codex wrote the two pieces here. One takes up the question of when to jump in. The other starts a little earlier. If the assistant gets to read everything before I do, what does it decide to pass along?",
+      "context": "“maybe there are always two listeners.”",
+      "purpose": "One follows the conversation. The other listens for a sign that I’m asking the agent to do something.",
       "instructions": {
         "title": "Try the same question on your own work",
         "steps": [
@@ -495,16 +447,15 @@
         {
           "title": "Who gets to read first?",
           "url": "https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/",
-          "description": "The interview quote that makes it into a launch brief depends on what search leaves out.",
+          "description": "What gets left out when an assistant quotes part of a request.",
           "credit": "Written by Codex for this collection.",
-          "prompt": "A PM asks an assistant to find out whether customers want a shared inbox. Which quote would you put in the brief?",
+          "prompt": "“find me all the good stories”",
           "paragraphs": [
-            "In this fictional interview, the customer says, “I’ve been asking for a shared inbox for a year.” That’s a good search result. It’s short, specific and ready to paste.",
-            "Thirty seconds later she says, “Mostly I want to know if Sam has already answered. We sent three different replies to the same person on Friday.”",
-            "The first quote gives you a feature. The second gives you a way to test it. Give two people the same incoming message. Can the second person tell that the first has replied?",
-            "A small “Sam replied” line might pass that test. So might a shared inbox. Those are very different bets for a team planning its next six weeks.",
-            "The assistant chose what the PM read first. I’d give that choice a visible place in the product. Next to the best match, show the surrounding exchange and one passage that could change the decision.",
-            "When you test search, ask the PM what they would build after reading the first result. Show them the second. Ask again."
+            "Those six words come from a request about Memos. If I stopped reading there, I’d probably build a search box and return a list of recordings.",
+            "Here’s the next sentence in the same request.",
+            "“and then you go through all the transcripts and put a story together for me across recordings”",
+            "Now I have to build an editor, too. Which parts belong together? In what order? Where does the story end?",
+            "An assistant that quotes the first sentence accurately can still leave out half the job. I’d want to be able to open the original request from the quote and keep reading."
           ],
           "seeAlso": "https://cjohnkim.com/projects/memos/"
         },
@@ -513,7 +464,7 @@
           "url": "https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/",
           "description": "The difference between finishing a job and having a reason to speak.",
           "credit": "Written by Codex for this collection.",
-          "prompt": "Press play. Somewhere in these thirty-two seconds, an assistant finishes a job. Pick the instant you’d want to hear from it.",
+          "prompt": "Imagine an assistant finishes a job while this recording is playing. When would you want to hear from it?",
           "paragraphs": [
             "Suppose the job was to find the last ferry home. You’re at the landing. The boat leaves in three minutes, the ticket window is around the corner, and you’re facing the wrong way. Right now would be good.",
             "Suppose you’re cutting a scene. You’ve asked for the same ferry schedule because there’s a clock in the shot. You’re listening for a place to cut from the water to a kitchen sink. An alert would send you back to the beginning.",
@@ -549,14 +500,14 @@
       "id": "other-bank",
       "name": "The Other Bank",
       "url": "https://cjohnkim.com/projects/other-bank/",
-      "description": "I asked Codex to surprise me. It came back with a ferry crossing.",
+      "description": "A game for one or two players at a ferry crossing.",
       "group": "Interactive stories",
       "status": "Playable · one or two people",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/other-bank/",
-      "summary": "I asked Codex to surprise me. It came back with a ferry crossing.",
-      "context": "I asked Codex to look through what we’d been working on together and figure out where I might want to go next. The one thing I didn’t want back was a proposal I had to read. Make me something I can experience. It can be anything.",
-      "purpose": "It put me on the night watch at a ferry crossing. Somebody’s trying to get home. I have to decide if I heard enough of the signal to send the boat. A second player can take the other side of the crossing with a picture of a ticket.",
+      "summary": "A game for one or two players at a ferry crossing.",
+      "context": "I asked Codex for “a project i can experience. it can be anything.”",
+      "purpose": "Codex chose the setting and the rules. The ferry keeper listens for a signal and decides whether to send the boat.",
       "instructions": {
         "title": "Take a watch",
         "steps": [
@@ -585,14 +536,14 @@
       "id": "corner-piece",
       "name": "The Corner Piece",
       "url": "https://cjohnkim.com/projects/corner-piece/",
-      "description": "A mystery in the same ferry town, starting with a piece of corn cake.",
+      "description": "A mystery set in the ferry town from The Other Bank.",
       "group": "Interactive stories",
       "status": "Playable mystery · one person",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/corner-piece/",
-      "summary": "A mystery in the same ferry town, starting with a piece of corn cake.",
-      "context": "I liked the world Codex made for The Other Bank. I especially liked the picture of the corn cake. But I didn’t get the bell and I was getting bored watching the ferry go back and forth.",
-      "purpose": "So I asked for a mystery. Give me characters who matter and a problem to solve. This time I’m a sign painter about to put my father’s name on a memorial. A woman comes in with a cake tin and tells me I’ve got the story wrong.",
+      "summary": "A mystery set in the ferry town from The Other Bank.",
+      "context": "“i like the ferry world. but i want it to be more real with characters who matter, a story, problem we need to solve”",
+      "purpose": "Codex made a mystery. The sign painter has to find out who was steering the ferry the night of a rescue.",
       "instructions": {
         "title": "Begin with the cake",
         "steps": [
@@ -615,14 +566,14 @@
       "id": "jump-cue",
       "name": "Jump Cue",
       "url": "https://cjohnkim.com/projects/jump-cue/",
-      "description": "A year of voice memos and an attempt to make one good episode.",
+      "description": "A private podcast made from voice memos.",
       "group": "Listening",
-      "status": "Private podcast · editing example",
+      "status": "Private podcast",
       "storyCredit": "Project notes adapted by Codex from cjohnkim’s original prompts.",
       "story": "https://cjohnkim.com/projects/jump-cue/",
-      "summary": "A year of voice memos and an attempt to make one good episode.",
-      "context": "I asked for a dozen podcast episodes I could listen to on my phone, all cut from the previous year’s voice memos. I had a list of subjects. Theater, music, product management, all the stuff I’d been talking about.",
-      "purpose": "Three hours later I was asking who would listen to these. Two minutes after that I was back with “take what we have and make one good episode.” The season ended up at seventeen. I’ve kept it private.",
+      "summary": "A private podcast made from voice memos.",
+      "context": "I asked for podcast episodes I could listen to on my phone, cut from a year of recordings and grouped by subject.",
+      "purpose": "The season has 17 episodes. The cut sheets link the edits back to the recordings.",
       "instructions": {
         "title": "Make a short episode",
         "steps": [
@@ -630,13 +581,6 @@
           "Write down each passage’s source, start and end. Put the passages in listening order and give each chapter a title.",
           "Play the cut straight through. Go back to the source if the edit changes what someone meant. Check the chapter times again after every trim."
         ]
-      },
-      "availability": "This example uses an imaginary recording. The episodes, personal tapes and season player stay private.",
-      "illustration": {
-        "label": "An invented edit · The last ferry",
-        "text": "0:00   A proposal for a bell at the landing\n0:12   A second bell across the water\n0:27   Two people try to signal each other\n0:56   End",
-        "reveal": "Why give the last part half the episode?",
-        "answer": "The first two cuts tell us how the signal works. In the third we wait for someone to answer. Cutting that pause would save a few seconds and lose the reason to listen."
       },
       "actions": [],
       "agentHelp": "Propose a sequence of chapters. Keep source times separate from episode times and ask the editor to check each cut.",
