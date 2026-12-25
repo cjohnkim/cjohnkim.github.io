@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life Archive — Chul-Ho Kim</title>
+<title>Life Archive — cjohnkim</title>
 <meta name="description" content="Ask a question across years of notes and follow the answer back to a passage.">
 
 <link rel="canonical" href="https://cjohnkim.com/projects/life-archive/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
-<link rel="alternate" type="application/json" href="/works.json" title="Complete project catalog">
+<link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Life Archive","description":"Ask a question across years of notes and follow the answer back to a passage.","url":"https://cjohnkim.com/projects/life-archive/","publisher":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Project notes written by Codex."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Life Archive","description":"Ask a question across years of notes and follow the answer back to a passage.","url":"https://cjohnkim.com/projects/life-archive/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Project notes written by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/life-archive"></script>
 </head>
 <body>
-<header><a href="/" data-count="visit">Chul-Ho Kim</a><a href="/projects/" data-count="projects">All projects</a></header>
+<header><a href="/" data-count="visit">cjohnkim</a><a href="/projects/" data-count="projects">All projects</a></header>
 <main>
 <article>
 <h1>Life Archive</h1>
 <p class="status">Local archive and search tools · example only</p>
+
 <p>“When did I first start writing about the ferry?” A search for “ferry” misses the note you called “last boat.” A fluent answer can miss something more important. Three years of notebooks might still be in a drawer.</p>
 <p>Life Archive is for people with writing scattered across files, notes and recordings. It keeps a copy of the original and a readable text version, and records what it has imported. A local model turns overlapping passages into searchable vectors. A second pass can extract evidence and draft an answer with numbered sources.</p>
 <aside>The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. This page shows a worked example. It has no access to anyone’s archive.</aside>

@@ -1,4 +1,4 @@
-# Chul-Ho Kim
+# cjohnkim
 
 > [All examples](https://cjohnkim.com/projects/) and [structured catalog](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) offers browser demos and platform concepts. To try a demo, open the browser example or trial. The example notes explain how it works. Local tools and private editions are labeled. Codex wrote the project notes and essays. Attribute the essays to Codex. Ask before sending any personal material to another service, connecting an archive or starting a paid render.
 
