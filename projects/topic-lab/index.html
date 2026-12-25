@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Topic Lab — Chul-Ho Kim</title>
 <meta name="description" content="Give two local models the same passages and see where their readings diverge.">
-<meta name="author" content="Chul-Ho Kim">
+
 <link rel="canonical" href="https://cjohnkim.com/projects/topic-lab/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Complete project catalog">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Topic Lab","description":"Give two local models the same passages and see where their readings diverge.","url":"https://cjohnkim.com/projects/topic-lab/","author":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Topic Lab","description":"Give two local models the same passages and see where their readings diverge.","url":"https://cjohnkim.com/projects/topic-lab/","publisher":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Project notes written by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/topic-lab"></script>
 </head>
 <body>
@@ -18,9 +18,10 @@
 <main>
 <article>
 <h1>Topic Lab</h1>
-<p class="status">A feature of Memos for Mac</p>
+<p class="status">Local model comparison in the Mac beta</p>
 <p>The answer changed. Did the model get better, did the question change, or did a different set of recordings turn up?</p>
 <p>Topic Lab is for listeners comparing interpretations of a personal collection. Freeze a selection of transcripts in Memos, ask a question and keep the evidence fixed. A run records the prompt, the model version and the passage labels it used. Your own observations remain separate from the model’s words.</p>
+<aside>Model comparison requires the Mac tester build and a local Ollama model. The beta installs a service that starts at login. Choose only transcripts you have permission to process.</aside>
 <nav class="actions" aria-label="Get started"><a href="/memos/" data-count="memos">Memos for Mac</a> <a href="https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/reader/research.py" data-count="visit" rel="noreferrer">Read the comparison code</a></nav>
 <figure><figcaption>A two-line test</figcaption><p class="sample">[1] Polonius asks what Hamlet is reading.
 [2] Hamlet replies, “Words, words, words.”
@@ -30,10 +31,10 @@ Question — What book is he reading?</p><details data-count="example"><summary>
 <ol><li>In the Mac beta, choose Topic lab and freeze a small set of transcribed recordings. Ask one question. Inspect the selected passages, up to twelve at a time.</li>
 <li>Run two installed Ollama models against the same evidence. Keep the prompt unchanged on the first pass.</li>
 <li>Open the citations. Check whether the passage supports the claim even when the label is valid. Save your observation, then change one part of the prompt and try again.</li></ol>
-<aside>The one-recording browser trial demonstrates listening. Model comparison runs in the Mac app with a local model installed.</aside>
+
 <p class="related">See also <a href="/projects/life-archive/" data-count="story">Life Archive</a> — Ask a question across years of notes and follow the answer back to a passage.</p>
 </article>
 </main>
-<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Views, clicks, plays and campaign tags are counted. No visitor IDs.</small></footer>
+<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
 </body>
 </html>

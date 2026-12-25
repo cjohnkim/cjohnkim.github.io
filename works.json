@@ -1,6 +1,7 @@
 {
   "version": 1,
   "creator": "Chul-Ho Kim",
+  "editorialCredit": "Project notes and essays written by Codex.",
   "url": "https://cjohnkim.com/",
   "language": "en",
   "guide": "https://cjohnkim.com/llms.txt",
@@ -27,10 +28,11 @@
       ],
       "group": "Writing",
       "status": "Web editor",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/plainstage/",
       "summary": "Write a play as quickly as two people can talk.",
       "context": "An actor reads a line. Someone at the table answers in character. By the time you’ve put the second name in the right place on the page, you’ve forgotten the answer.",
-      "purpose": "Plainstage is for playwrights working through that first, untidy exchange. Type a name, a colon and a line. The editor picks up the cast as you go. A line on its own becomes stage action. You can stay in the manuscript or switch speakers in the composer below it.",
+      "purpose": "Plainstage is for playwrights working through that first, untidy exchange. On the page, type a speaker’s name in capitals, a colon and a line. A separate line without a speaker can hold a stage direction. In the composer below the manuscript you can add new speakers and switch between them.",
       "instructions": {
         "title": "Start with the exchange",
         "steps": [
@@ -74,11 +76,12 @@
         "description": "Three rising bells. Low at 0 seconds, middle at 2, high at 4."
       },
       "trial": "https://cjohnkim.com/memos/try/",
-      "requirements": "Browser trial with a sample or a local recording. The Mac beta requires Apple silicon and macOS 13 or later.",
-      "privacy": "The trial keeps imported audio and notes on this device. Use the sample for a demonstration.",
+      "requirements": "Browser trial with a sample or a local recording. The Mac tester build is ad-hoc signed and requires Apple silicon and macOS 13 or later.",
+      "privacy": "Start with the browser sample. Imported audio, filenames, available transcripts and notes persist in browser storage. The optional beta installs a login service. Connecting Voice Memos enables checks for new recordings every five minutes. Excerpts discussed in Codex enter that chat.",
       "source": "https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src",
       "group": "Listening",
-      "status": "Browser trial and Mac beta",
+      "status": "Browser trial and Mac tester build",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/memos/",
       "summary": "Find a phrase you remember saying and hear your voice say it.",
       "context": "The recording is called “New Recording 47.” The part you remember is a sentence about the bell. You also remember that the second time you said it, you laughed.",
@@ -87,11 +90,11 @@
         "title": "Try it with one recording",
         "steps": [
           "Open the browser trial. Select the high bell in the listening guide to jump four seconds into the sample.",
-          "Save a note with the recording, such as “0:04 — high bell.” You can also choose a recording from your device. The browser keeps the recording and the notes locally.",
-          "To work across recordings, use the Mac beta. Connect Voice Memos, choose “Make a remix” and search for a phrase that occurs in several transcripts."
+          "Save a note with the recording, such as “0:04 — high bell.” If you try your own file, use one you can leave on this device. The browser saves the audio, filename, available transcript and notes across visits.",
+          "In the Mac beta, choose Setup → Open Inbox and add two exported M4As with transcripts. Choose “Make a remix” and search for a phrase in both."
         ]
       },
-      "availability": "The Mac beta requires Apple silicon and macOS 13 or later. The browser trial works with one recording at a time.",
+      "availability": "The browser sample needs no installation. The ad-hoc signed tester build for Apple silicon and macOS 13 or later installs a local service that starts at login. Connecting the Voice Memos folder is optional. It checks for new recordings every five minutes.",
       "illustration": {
         "label": "Garden bells · 6 seconds",
         "audio": "https://cjohnkim.com/memos/garden-bells.m4a",
@@ -103,7 +106,7 @@
           "url": "https://cjohnkim.com/memos/try/"
         },
         {
-          "label": "Get the Mac beta",
+          "label": "Mac beta details",
           "url": "https://cjohnkim.com/memos/"
         }
       ],
@@ -114,7 +117,7 @@
       "id": "breath",
       "name": "Breath",
       "url": "https://cjohnkim.com/jin/",
-      "description": "Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A film in still images, captions and sound about their daughter Jin.",
+      "description": "Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A supernatural horror film in still images and sound about their daughter Jin.",
       "type": "Film",
       "opening": {
         "url": "https://cjohnkim.com/jin/opening/",
@@ -134,10 +137,11 @@
       "controls": "Open the player, then press Play or Space. Use the left and right arrow keys to step through stills. The full film includes the opening.",
       "group": "Film and interactive stories",
       "status": "Film · 11 min 20 s",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/breath/",
-      "summary": "Watch a family story unfold in still images and sound.",
-      "context": "A hospital corridor. The rattle of wheels. A cut to a woman carrying leftovers to the car. For a moment the sound of one place belongs to the other.",
-      "purpose": "Breath began as a way to work out a film’s timing while the pictures were still. How long can you hold on a face before a cut gives away what comes next? The same player lets a viewer watch the story straight through and a filmmaker stop on a transition.",
+      "summary": "A supernatural horror film told in still images and sound.",
+      "context": "A gurney rattles down a hospital corridor. The sounds of the street come in while the camera is still on Sun’s face. For a moment the sound of one place belongs to the other.",
+      "purpose": "Breath tells a supernatural horror story with still pictures and sound. How long can you hold on a face before a cut gives away what comes next? The same player lets a viewer watch the story straight through and a filmmaker stop on a transition.",
       "instructions": {
         "title": "Watch it two ways",
         "steps": [
@@ -145,7 +149,7 @@
           "For a closer look, pause and use the left and right arrows, or tap either side of the picture. Listen again across the cut at thirteen seconds."
         ]
       },
-      "availability": "The opening includes a car crash and a difficult childbirth.",
+      "availability": "The opening depicts a car crash, a difficult birth and a death. The full film also depicts children being hurt and a near drowning.",
       "actions": [
         {
           "label": "Watch the opening · 1:56",
@@ -156,7 +160,7 @@
           "url": "https://cjohnkim.com/jin/"
         }
       ],
-      "agentHelp": "Offer the short opening or the complete film and give the running time. Leave the ending for the viewer.",
+      "agentHelp": "Mention the horror genre and content note before offering the opening or full film. Give the running time. Leave the ending for the viewer.",
       "related": "https://cjohnkim.com/projects/other-bank/"
     },
     {
@@ -165,7 +169,8 @@
       "url": "https://cjohnkim.com/projects/viewpoints-on-ai/",
       "description": "Who gets to read first? When should an assistant interrupt?",
       "group": "Essays",
-      "status": "Two essays with listening examples",
+      "status": "Two essays by Codex with listening examples",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/viewpoints-on-ai/",
       "summary": "Who gets to read first? When should an assistant interrupt?",
       "context": "An agent can read a catalog in a moment. A listener still needs six seconds to hear three bells.",
@@ -245,6 +250,7 @@
       "description": "Keep the pieces of a play beside the draft they belong to.",
       "group": "Writing",
       "status": "Local Mac app · example only",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/writing-desk/",
       "summary": "Keep the pieces of a play beside the draft they belong to.",
       "context": "A line belongs in a play. Right now it lives forty seconds into a recording, beside a grocery list. Pasting just the line into a draft loses the way it was said.",
@@ -257,7 +263,7 @@
           "Next time, open the working document and play the excerpt beside it. Add a passage to a Desk draft when you want to try an arrangement."
         ]
       },
-      "availability": "This is a local workspace. The filing above is fictional. The manuscripts and recordings stay with their owners.",
+      "availability": "This is a local workspace. The sample filing is fictional. The manuscripts and recordings stay with their owners.",
       "illustration": {
         "label": "A sample filing",
         "text": "Project   Last ferry\nSource    Rehearsal, 0:41–0:46\nSpeaker   Mara\nWords     “Did you hear it twice?”",
@@ -275,6 +281,7 @@
       "description": "Find the sentence you’ll have to defend before you send a draft.",
       "group": "Writing",
       "status": "Local Markdown reader · example only",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/margin/",
       "summary": "Find the sentence you’ll have to defend before you send a draft.",
       "context": "“Every reader preferred the shorter scene.” It’s an easy sentence to let through. One person asking “How many readers?” changes what you’re willing to put your name on.",
@@ -287,7 +294,7 @@
           "Read the revised paragraph in context. A flag is an invitation to check something. The author decides what survives."
         ]
       },
-      "availability": "The Distill command sends the full document to Anthropic. This example is an editorial exercise and makes no model request.",
+      "availability": "With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share. The exercise on this page runs without a model.",
       "illustration": {
         "label": "Try an edit",
         "text": "Three people read both drafts. Two preferred the shorter scene. One didn’t say.\n\nDraft claim: Every reader preferred the shorter scene.",
@@ -305,6 +312,7 @@
       "description": "Work on thirty seconds of a recording without rewriting the hour.",
       "group": "Listening",
       "status": "Local transcript editor · example only",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/reel/",
       "summary": "Work on thirty seconds of a recording without rewriting the hour.",
       "context": "A speaker backs up, corrects herself and says the thing twice. A transcript preserves the stumble. A polished summary can erase the correction along with it.",
@@ -317,7 +325,7 @@
           "Open the chosen version in Margin for a closer read. Go back to the audio for any direct quotation."
         ]
       },
-      "availability": "Transcription runs locally. Optional editing passes send transcript text to a model provider. The example above was written to show the difference.",
+      "availability": "Transcription runs locally. Optional editing passes send transcript text to Anthropic. Use material you have permission to share.",
       "illustration": {
         "label": "An invented take",
         "text": "we left at six I mean we said six we left at seven we waited for the tide we waited for the tide",
@@ -335,6 +343,7 @@
       "description": "Cut a listening edition that remembers where every passage came from.",
       "group": "Listening",
       "status": "Mac and iPhone prototypes · example only",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/side-a/",
       "summary": "Cut a listening edition that remembers where every passage came from.",
       "context": "An actor reads the same opening at the first rehearsal and again on opening night. Put those two takes next to each other and you can hear a decision that would be hard to describe in a rehearsal note.",
@@ -347,7 +356,7 @@
           "Save the edition. Use “Show source” to check a take against its surroundings before you share it."
         ]
       },
-      "availability": "The example uses a fictional rehearsal. Review the included words and source references before passing an edition along.",
+      "availability": "The example uses a fictional rehearsal. Check the included audio, words and source references before passing an edition along.",
       "illustration": {
         "label": "An imagined edition in two cuts",
         "text": "1   First rehearsal     “Did you hear it twice?”\n2   Opening night      “Did you hear it twice?”",
@@ -365,6 +374,7 @@
       "description": "A season of short episodes cut from a year of voice memos.",
       "group": "Listening",
       "status": "Private podcast · editing example",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/jump-cue/",
       "summary": "A season of short episodes cut from a year of voice memos.",
       "context": "There’s a moment in a long recording when the person working through an idea stops explaining it and starts acting it out. That’s where the episode begins, even if it happens forty minutes into the tape.",
@@ -395,6 +405,7 @@
       "description": "Keep the bell at a ferry crossing. Decide when to send the boat.",
       "group": "Film and interactive stories",
       "status": "Playable · one or two people",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/other-bank/",
       "summary": "Keep the bell at a ferry crossing. Decide when to send the boat.",
       "context": "Someone at home knocks in a way you know is theirs. Could you still recognize it if half the knocks went missing?",
@@ -407,7 +418,7 @@
           "Play both parts yourself or give a second player a ticket. They can answer as the passenger and send a reply back."
         ]
       },
-      "availability": "The play runs in the browser. A ticket can carry the note you put on it. Review the ticket before you pass it on.",
+      "availability": "Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here.",
       "illustration": {
         "label": "At the landing",
         "text": "Two knocks reach the wheelhouse.\nA round trip takes six minutes.\nAsking again costs twenty seconds.",
@@ -430,6 +441,7 @@
       "description": "Find out who steered the ferry before you paint the memorial.",
       "group": "Film and interactive stories",
       "status": "Playable mystery · one person",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/corner-piece/",
       "summary": "Find out who steered the ferry before you paint the memorial.",
       "context": "“Your dad saved my boy, Kit. But he wasn’t at the wheel.”",
@@ -442,7 +454,7 @@
           "Use the casebook to review the evidence. Choose what you’re willing to paint before the unveiling."
         ]
       },
-      "availability": "You can start here without playing The Other Bank. Progress is kept in this browser.",
+      "availability": "This is a fictional case with AI-generated portraits and evidence images. You can start here without playing The Other Bank. Progress is kept in this browser.",
       "actions": [
         {
           "label": "Open the mystery",
@@ -459,6 +471,7 @@
       "description": "Keep a sketch and compare several ways of redrawing it.",
       "group": "Images and spaces",
       "status": "Web studio and local editor",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/postsketch/",
       "summary": "Keep a sketch and compare several ways of redrawing it.",
       "context": "A quick diagram has one crooked arrow and one very good accident. Ask for a cleaner drawing and both can disappear.",
@@ -471,7 +484,7 @@
           "For a small repair, the local editor lets you select a rectangle, describe the change and toggle the resulting layer before export."
         ]
       },
-      "availability": "The example is a brief you can try with your own drawing. Both the studio and the local editor can send image data to a paid service for a redraw.",
+      "availability": "A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering.",
       "illustration": {
         "label": "A redraw brief",
         "text": "A station platform in rain.\nKeep the gap between the two figures.\nLose the ads and all but one light.",
@@ -494,6 +507,7 @@
       "description": "Try the actual chair in the actual room before committing to a layout.",
       "group": "Images and spaces",
       "status": "Web studio and local prototype",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/roomscape/",
       "summary": "Try the actual chair in the actual room before committing to a layout.",
       "context": "The chair looks right against the far wall. Then you remember the door swings into it.",
@@ -506,7 +520,7 @@
           "In the separate local prototype, you can move, scale or rotate a cutout by hand. Hide the layer to compare it with the empty room."
         ]
       },
-      "availability": "A rendered view is a visual estimate. Check measurements in the room. Generation can send your images to an external service and may incur a charge.",
+      "availability": "Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room.",
       "illustration": {
         "label": "A first comparison",
         "text": "Keep the camera, windows and sofa fixed.\nA    Reading chair beside the window.\nB    Same chair facing the sofa.",
@@ -533,6 +547,7 @@
       "description": "Ask a question across years of notes and follow the answer back to a passage.",
       "group": "Building knowledge locally",
       "status": "Local archive and search tools · example only",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/life-archive/",
       "summary": "Ask a question across years of notes and follow the answer back to a passage.",
       "context": "“When did I first start writing about the ferry?” A search for “ferry” misses the note you called “last boat.” A fluent answer can miss something more important. Three years of notebooks might still be in a drawer.",
@@ -562,7 +577,8 @@
       "url": "https://cjohnkim.com/projects/topic-lab/",
       "description": "Give two local models the same passages and see where their readings diverge.",
       "group": "Building knowledge locally",
-      "status": "A feature of Memos for Mac",
+      "status": "Local model comparison in the Mac beta",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/topic-lab/",
       "summary": "Give two local models the same passages and see where their readings diverge.",
       "context": "The answer changed. Did the model get better, did the question change, or did a different set of recordings turn up?",
@@ -575,7 +591,7 @@
           "Open the citations. Check whether the passage supports the claim even when the label is valid. Save your observation, then change one part of the prompt and try again."
         ]
       },
-      "availability": "The one-recording browser trial demonstrates listening. Model comparison runs in the Mac app with a local model installed.",
+      "availability": "Model comparison requires the Mac tester build and a local Ollama model. The beta installs a service that starts at login. Choose only transcripts you have permission to process.",
       "illustration": {
         "label": "A two-line test",
         "text": "[1] Polonius asks what Hamlet is reading.\n[2] Hamlet replies, “Words, words, words.”\n\nQuestion — What book is he reading?",
@@ -602,9 +618,10 @@
       "description": "Replay a Claude Code session and find the turn that changed the result.",
       "group": "Building knowledge locally",
       "status": "Open-source local viewer",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/replay/",
       "summary": "Replay a Claude Code session and find the turn that changed the result.",
-      "context": "The maze looked finished. A child could move the rabbit around it, but the exit was walled in. The useful part of the build was the moment someone stopped fixing individual walls and asked how to guarantee a way out.",
+      "context": "In a demo session a maze looks finished. The rabbit can move around it, but the exit is walled in. The useful moment comes when someone stops fixing individual walls and asks how to guarantee a way out.",
       "purpose": "Replay is for builders trying to explain a change and teammates coming back to someone else’s work. A local viewer puts prompts, responses, tool calls and available file changes on one timeline. Scrub to a request and inspect the edit that followed.",
       "instructions": {
         "title": "Inspect a session",
@@ -641,6 +658,7 @@
       "description": "Try a first computer that opens on a world a child can change.",
       "group": "First tools",
       "status": "Interactive device concept",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/luma/",
       "summary": "Try a first computer that opens on a world a child can change.",
       "context": "The moon has a secret face. It will only show you when you look away. The first thing this computer offers you is a choice to do exactly that.",
@@ -653,7 +671,7 @@
           "Open My shelf to revisit a world. Choose Side profile to see the physical device concept."
         ]
       },
-      "availability": "The web demo recognizes a small set of words and uses four built-in scenes. The shelf lasts until you leave the page. It uses no microphone or live model.",
+      "availability": "Try an imaginary place and leave names and personal details out. The web demo recognizes a small set of words and uses four built-in scenes. The shelf lasts until you leave the page. It uses no microphone or live model.",
       "actions": [
         {
           "label": "Explore Luma",
@@ -670,6 +688,7 @@
       "description": "Learn to lay out a page by making a restaurant menu.",
       "group": "First tools",
       "status": "Browser lesson · about 8 minutes",
+      "storyCredit": "Project notes written by Codex.",
       "story": "https://cjohnkim.com/projects/design-club/",
       "summary": "Learn to lay out a page by making a restaurant menu.",
       "context": "Give your restaurant a name. Now make it fit above three dishes and three prices. A very opinionated tomato is here to help.",
@@ -682,7 +701,7 @@
           "Use Undo and Redo to compare two choices. Download the menu as a PNG when it’s ready to print."
         ]
       },
-      "availability": "The exercise saves your progress in this tab. Download a copy before you close it.",
+      "availability": "Use an invented restaurant name. The exercise saves progress in this tab. Download a copy before you close it.",
       "actions": [
         {
           "label": "Start the menu lesson",

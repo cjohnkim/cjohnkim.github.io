@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life Archive — Chul-Ho Kim</title>
 <meta name="description" content="Ask a question across years of notes and follow the answer back to a passage.">
-<meta name="author" content="Chul-Ho Kim">
+
 <link rel="canonical" href="https://cjohnkim.com/projects/life-archive/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Complete project catalog">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Life Archive","description":"Ask a question across years of notes and follow the answer back to a passage.","url":"https://cjohnkim.com/projects/life-archive/","author":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Life Archive","description":"Ask a question across years of notes and follow the answer back to a passage.","url":"https://cjohnkim.com/projects/life-archive/","publisher":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Project notes written by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/life-archive"></script>
 </head>
 <body>
@@ -21,6 +21,7 @@
 <p class="status">Local archive and search tools · example only</p>
 <p>“When did I first start writing about the ferry?” A search for “ferry” misses the note you called “last boat.” A fluent answer can miss something more important. Three years of notebooks might still be in a drawer.</p>
 <p>Life Archive is for people with writing scattered across files, notes and recordings. It keeps a copy of the original and a readable text version, and records what it has imported. A local model turns overlapping passages into searchable vectors. A second pass can extract evidence and draft an answer with numbered sources.</p>
+<aside>The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. This page shows a worked example. It has no access to anyone’s archive.</aside>
 
 <figure><figcaption>A small, fictional archive</figcaption><p class="sample">1   April 3     “We missed the last boat again.”
 2   June 9      “Put a bell at the ferry landing.”
@@ -29,10 +30,10 @@
 <ol><li>Begin with a small folder you know well. Import it, inspect the inventory and compare a reading copy with its original. Record what’s missing.</li>
 <li>With Ollama and the local models installed, run life-archive embed. Then use life-archive ask with a question whose answer you can check. The deep option adds a separate evidence pass.</li>
 <li>Open the numbered passages. Check dates, listen to the recording where one exists and revise the answer to reflect what the collection actually covers.</li></ol>
-<aside>The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. This page shows a worked example. It has no access to anyone’s archive.</aside>
+
 <p class="related">See also <a href="/projects/topic-lab/" data-count="story">Topic Lab</a> — Give two local models the same passages and see where their readings diverge.</p>
 </article>
 </main>
-<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Views, clicks, plays and campaign tags are counted. No visitor IDs.</small></footer>
+<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
 </body>
 </html>

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Replay — Chul-Ho Kim</title>
 <meta name="description" content="Replay a Claude Code session and find the turn that changed the result.">
-<meta name="author" content="Chul-Ho Kim">
+
 <link rel="canonical" href="https://cjohnkim.com/projects/replay/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Complete project catalog">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Replay","description":"Replay a Claude Code session and find the turn that changed the result.","url":"https://cjohnkim.com/projects/replay/","author":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Replay","description":"Replay a Claude Code session and find the turn that changed the result.","url":"https://cjohnkim.com/projects/replay/","publisher":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Project notes written by Codex."}</script>
 <script defer src="/traffic.js?v=4" data-page="projects/replay"></script>
 </head>
 <body>
@@ -19,8 +19,9 @@
 <article>
 <h1>Replay</h1>
 <p class="status">Open-source local viewer</p>
-<p>The maze looked finished. A child could move the rabbit around it, but the exit was walled in. The useful part of the build was the moment someone stopped fixing individual walls and asked how to guarantee a way out.</p>
+<p>In a demo session a maze looks finished. The rabbit can move around it, but the exit is walled in. The useful moment comes when someone stops fixing individual walls and asks how to guarantee a way out.</p>
 <p>Replay is for builders trying to explain a change and teammates coming back to someone else’s work. A local viewer puts prompts, responses, tool calls and available file changes on one timeline. Scrub to a request and inspect the edit that followed.</p>
+<aside>The maze is a demonstration in the repository. Real session logs can contain private prompts, paths and code. Keep the viewer and your logs local.</aside>
 <nav class="actions" aria-label="Get started"><a href="https://github.com/cjohnkim/claude-replay-viewer" data-count="visit" rel="noreferrer">Source and setup</a> <a href="https://github.com/cjohnkim/claude-replay-viewer/blob/main/lib/sessions/bunny-maze.ts" data-count="example" rel="noreferrer">Bunny Maze example</a></nav>
 <figure><figcaption>Bunny Maze · demonstration session</figcaption><p class="sample">1   Draw the first maze by hand.
 2   Discover that the exit can’t be reached.
@@ -29,10 +30,10 @@
 <ol><li>Clone the public Claude Code Replay Viewer repository. In its directory, run npm install and then npm run dev -- --hostname 127.0.0.1 on the machine that holds your sessions.</li>
 <li>Open the viewer on local port 3033. Select a project and session. Search for a line you remember saying, or move the scrubber to a file change.</li>
 <li>Step back one event, then forward. Compare the change with the words of the request. Check the transcript before drawing conclusions from a keyword marker.</li></ol>
-<aside>The maze is a demonstration in the repository. Real session logs can contain private prompts, paths and code. Keep the viewer and your logs local.</aside>
+
 <p class="related">See also <a href="/projects/margin/" data-count="story">Margin</a> — Find the sentence you’ll have to defend before you send a draft.</p>
 </article>
 </main>
-<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Views, clicks, plays and campaign tags are counted. No visitor IDs.</small></footer>
+<footer><a href="/projects/" data-count="projects">All projects</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
 </body>
 </html>
