@@ -3,57 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All examples — Chul-Ho Kim</title>
-<meta name="description" content="Browser demos, platform concepts and two essays by Codex on AI.">
-
+<title>Chul-Ho Kim — Projects</title>
+<meta name="description" content="Projects by Chul-Ho Kim. Writing, audio, design and interactive stories.">
 <link rel="canonical" href="https://cjohnkim.com/projects/">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
-<link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
-<link rel="stylesheet" href="/projects/reading.css">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide">
+<link rel="alternate" type="application/json" href="/works.json" title="Project catalog">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Chul-Ho Kim — Projects","url":"https://cjohnkim.com/projects/","publisher":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"mainEntity":{"@type":"ItemList","numberOfItems":17,"itemListElement":[{"@type":"ListItem","position":1,"name":"Luma","description":"A child’s first computer","url":"https://cjohnkim.com/projects/luma/"},{"@type":"ListItem","position":2,"name":"Design Club","description":"Menu design workshop","url":"https://cjohnkim.com/projects/design-club/"},{"@type":"ListItem","position":3,"name":"The Other Bank","description":"Interactive ferry crossing","url":"https://cjohnkim.com/projects/other-bank/"},{"@type":"ListItem","position":4,"name":"The Corner Piece","description":"Interactive mystery","url":"https://cjohnkim.com/projects/corner-piece/"},{"@type":"ListItem","position":5,"name":"Memos for Mac","description":"Voice memo search","url":"https://cjohnkim.com/projects/memos/"},{"@type":"ListItem","position":6,"name":"Side A","description":"Audio editing","url":"https://cjohnkim.com/projects/side-a/"},{"@type":"ListItem","position":7,"name":"Plainstage","description":"Playwriting in plain text","url":"https://cjohnkim.com/projects/plainstage/"},{"@type":"ListItem","position":8,"name":"Topic Lab","description":"Local AI model comparison","url":"https://cjohnkim.com/projects/topic-lab/"},{"@type":"ListItem","position":9,"name":"Writing Desk","description":"Manuscripts and source notes","url":"https://cjohnkim.com/projects/writing-desk/"},{"@type":"ListItem","position":10,"name":"Margin","description":"Draft review","url":"https://cjohnkim.com/projects/margin/"},{"@type":"ListItem","position":11,"name":"Reel","description":"Transcript editing","url":"https://cjohnkim.com/projects/reel/"},{"@type":"ListItem","position":12,"name":"Jump Cue","description":"Podcast from voice memos","url":"https://cjohnkim.com/projects/jump-cue/"},{"@type":"ListItem","position":13,"name":"Life Archive","description":"Personal archive search","url":"https://cjohnkim.com/projects/life-archive/"},{"@type":"ListItem","position":14,"name":"Replay","description":"Coding session playback","url":"https://cjohnkim.com/projects/replay/"},{"@type":"ListItem","position":15,"name":"PostSketch","description":"Sketch variations","url":"https://cjohnkim.com/projects/postsketch/"},{"@type":"ListItem","position":16,"name":"Roomscape","description":"Room layouts","url":"https://cjohnkim.com/projects/roomscape/"},{"@type":"ListItem","position":17,"name":"Viewpoints on AI","description":"Two essays by Codex","url":"https://cjohnkim.com/projects/viewpoints-on-ai/"}]}}</script>
 <style>
-.directory{max-width:44rem}
-.directory h2{font:600 .73rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin:2rem 0 .5rem}
-.directory li a,.directory li.try{display:flex;justify-content:space-between;align-items:baseline;gap:1em}
-.directory li a{padding:.54rem 0}
-.directory li.try a{text-decoration:underline}
-.directory li.try a:last-child,.directory li span{color:var(--soft);font-size:.88em;white-space:nowrap}
-.directory li.try a:hover{color:var(--accent)}
-@media(max-width:420px){.directory li span{display:none}.directory li.try{gap:.65em}}
+:root{color-scheme:light dark;--paper:#fcfbf8;--ink:#24221e;--soft:#6b665e;--link:#884329}
+@media(prefers-color-scheme:dark){:root{--paper:#191918;--ink:#f2eee6;--soft:#b4afa5;--link:#e4ad93}}
+body{margin:0 auto;max-width:31rem;padding:clamp(2rem,7vh,5rem) 6vw 2rem;color:var(--ink);background:var(--paper);font:17px/1.45 Georgia,serif}
+h1{margin:0 0 1.35rem;font-size:1.48em;font-weight:normal;letter-spacing:-.025em}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:9.8rem 1fr auto;gap:.7rem;align-items:baseline}
+a{display:block;padding:.32rem 0;color:inherit;text-underline-offset:.21em;text-decoration-color:color-mix(in srgb,currentColor 32%,transparent)}
+a:hover,a:focus-visible{color:var(--link);text-decoration-color:currentColor}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+span{font-size:.94em;color:var(--soft)}
+li a:last-child{color:var(--link);font-size:.89em}
+footer{margin-top:2.2rem;color:var(--soft);font:12px/1.5 system-ui,sans-serif}
+@media(max-width:520px){
+ body{font-size:16px;padding:2rem 5vw}
+ li{grid-template-columns:1fr auto;gap:0 .6rem;padding:.34rem 0}
+ a{padding:.12rem 0}
+ span{grid-row:2;grid-column:1/-1}
+ li a:last-child{grid-row:1;grid-column:2;padding:.4rem;margin:-.28rem 0}
+ h1{margin-bottom:1rem}
+}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"All examples","url":"https://cjohnkim.com/projects/","publisher":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"mainEntity":{"@type":"ItemList","numberOfItems":17,"itemListElement":[{"@type":"ListItem","position":1,"name":"Try a kid’s first computer","url":"https://cjohnkim.com/projects/luma/"},{"@type":"ListItem","position":2,"name":"Design a taco menu","url":"https://cjohnkim.com/projects/design-club/"},{"@type":"ListItem","position":3,"name":"Run the night ferry","url":"https://cjohnkim.com/projects/other-bank/"},{"@type":"ListItem","position":4,"name":"Solve a mystery at the quay","url":"https://cjohnkim.com/projects/corner-piece/"},{"@type":"ListItem","position":5,"name":"Jump from a transcript to the recording","url":"https://cjohnkim.com/projects/memos/"},{"@type":"ListItem","position":6,"name":"Trace an audio edit to its source","url":"https://cjohnkim.com/projects/side-a/"},{"@type":"ListItem","position":7,"name":"Move a scene between editors","url":"https://cjohnkim.com/projects/plainstage/"},{"@type":"ListItem","position":8,"name":"Compare two models on the same evidence","url":"https://cjohnkim.com/projects/topic-lab/"},{"@type":"ListItem","position":9,"name":"Keep a recording beside a draft","url":"https://cjohnkim.com/projects/writing-desk/"},{"@type":"ListItem","position":10,"name":"Check a claim against the evidence","url":"https://cjohnkim.com/projects/margin/"},{"@type":"ListItem","position":11,"name":"Edit a transcript in layers","url":"https://cjohnkim.com/projects/reel/"},{"@type":"ListItem","position":12,"name":"Match episode time to recording time","url":"https://cjohnkim.com/projects/jump-cue/"},{"@type":"ListItem","position":13,"name":"Search a local archive with citations","url":"https://cjohnkim.com/projects/life-archive/"},{"@type":"ListItem","position":14,"name":"Find the turn that changed a coding session","url":"https://cjohnkim.com/projects/replay/"},{"@type":"ListItem","position":15,"name":"Compare variations on one sketch","url":"https://cjohnkim.com/projects/postsketch/"},{"@type":"ListItem","position":16,"name":"Try furniture in a photo of a room","url":"https://cjohnkim.com/projects/roomscape/"},{"@type":"ListItem","position":17,"name":"Who gets to read first? When should an assistant interrupt?","url":"https://cjohnkim.com/projects/viewpoints-on-ai/"}]}}</script>
 <script defer src="/traffic.js?v=4" data-page="projects"></script>
 </head>
-<body class="directory">
-<header><a href="/" data-count="visit">Chul-Ho Kim</a></header>
+<body>
 <main>
-<h1>All examples</h1>
-<section><h2>Browser demos</h2>
-<ul>
-<li class="try"><a href="/projects/luma/play/" data-count="visit">Try a kid’s first computer</a><a href="/projects/luma/" data-count="story" aria-label="How it works — Try a kid’s first computer">How it works</a></li>
-<li class="try"><a href="/projects/design-club/play/" data-count="visit">Design a taco menu</a><a href="/projects/design-club/" data-count="story" aria-label="How it works — Design a taco menu">How it works</a></li>
-<li class="try"><a href="/projects/other-bank/play/" data-count="visit">Run the night ferry</a><a href="/projects/other-bank/" data-count="story" aria-label="How it works — Run the night ferry">How it works</a></li>
-<li class="try"><a href="/projects/corner-piece/play/" data-count="visit">Solve a mystery at the quay</a><a href="/projects/corner-piece/" data-count="story" aria-label="How it works — Solve a mystery at the quay">How it works</a></li>
-</ul></section>
-<section><h2>Platform concepts</h2>
-<ul>
-<li><a href="/projects/memos/" data-count="story"><strong>Jump from a transcript to the recording</strong><span>Listening</span></a></li>
-<li><a href="/projects/side-a/" data-count="story"><strong>Trace an audio edit to its source</strong><span>Listening</span></a></li>
-<li><a href="/projects/plainstage/" data-count="story"><strong>Move a scene between editors</strong><span>Writing</span></a></li>
-<li><a href="/projects/topic-lab/" data-count="story"><strong>Compare two models on the same evidence</strong><span>AI</span></a></li>
-<li><a href="/projects/writing-desk/" data-count="story"><strong>Keep a recording beside a draft</strong><span>Writing</span></a></li>
-<li><a href="/projects/margin/" data-count="story"><strong>Check a claim against the evidence</strong><span>Writing</span></a></li>
-<li><a href="/projects/reel/" data-count="story"><strong>Edit a transcript in layers</strong><span>Listening</span></a></li>
-<li><a href="/projects/jump-cue/" data-count="story"><strong>Match episode time to recording time</strong><span>Listening</span></a></li>
-<li><a href="/projects/life-archive/" data-count="story"><strong>Search a local archive with citations</strong><span>Search</span></a></li>
-<li><a href="/projects/replay/" data-count="story"><strong>Find the turn that changed a coding session</strong><span>AI</span></a></li>
-<li><a href="/projects/postsketch/" data-count="story"><strong>Compare variations on one sketch</strong><span>Design</span></a></li>
-<li><a href="/projects/roomscape/" data-count="story"><strong>Try furniture in a photo of a room</strong><span>Design</span></a></li>
-</ul></section>
-<section><h2>Essays</h2>
-<ul>
-<li><a href="/projects/viewpoints-on-ai/" data-count="story"><strong>Who gets to read first? When should an assistant interrupt?</strong><span>By Codex</span></a></li>
-</ul></section>
+<h1>Chul-Ho Kim</h1>
+<ul aria-label="Projects">
+<li><a href="/projects/luma/" data-count="story">Luma</a><span>A child’s first computer</span><a href="/projects/luma/play/" data-count="visit" aria-label="Luma demo">Demo</a></li>
+<li><a href="/projects/design-club/" data-count="story">Design Club</a><span>Menu design workshop</span><a href="/projects/design-club/play/" data-count="visit" aria-label="Design Club demo">Demo</a></li>
+<li><a href="/projects/other-bank/" data-count="story">The Other Bank</a><span>Interactive ferry crossing</span><a href="/projects/other-bank/play/" data-count="visit" aria-label="The Other Bank demo">Demo</a></li>
+<li><a href="/projects/corner-piece/" data-count="story">The Corner Piece</a><span>Interactive mystery</span><a href="/projects/corner-piece/play/" data-count="visit" aria-label="The Corner Piece demo">Demo</a></li>
+<li><a href="/projects/memos/" data-count="story">Memos for Mac</a><span>Voice memo search</span></li>
+<li><a href="/projects/side-a/" data-count="story">Side A</a><span>Audio editing</span></li>
+<li><a href="/projects/plainstage/" data-count="story">Plainstage</a><span>Playwriting in plain text</span></li>
+<li><a href="/projects/topic-lab/" data-count="story">Topic Lab</a><span>Local AI model comparison</span></li>
+<li><a href="/projects/writing-desk/" data-count="story">Writing Desk</a><span>Manuscripts and source notes</span></li>
+<li><a href="/projects/margin/" data-count="story">Margin</a><span>Draft review</span></li>
+<li><a href="/projects/reel/" data-count="story">Reel</a><span>Transcript editing</span></li>
+<li><a href="/projects/jump-cue/" data-count="story">Jump Cue</a><span>Podcast from voice memos</span></li>
+<li><a href="/projects/life-archive/" data-count="story">Life Archive</a><span>Personal archive search</span></li>
+<li><a href="/projects/replay/" data-count="story">Replay</a><span>Coding session playback</span></li>
+<li><a href="/projects/postsketch/" data-count="story">PostSketch</a><span>Sketch variations</span></li>
+<li><a href="/projects/roomscape/" data-count="story">Roomscape</a><span>Room layouts</span></li>
+<li><a href="/projects/viewpoints-on-ai/" data-count="story">Viewpoints on AI</a><span>Two essays by Codex</span></li>
+</ul>
 </main>
-<footer><a href="/" data-count="visit">Home</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Project notes by Codex. We count views, clicks, plays and campaign tags through Google Apps Script. We don’t assign visitor IDs.</small></footer>
+<footer>Page views, clicks and campaign tags counted via Google Apps Script. No visitor IDs.</footer>
 </body>
 </html>
