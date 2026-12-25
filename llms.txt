@@ -1,6 +1,47 @@
 # Chul-Ho Kim
 
-> Three works. For structured data use [works.json](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) includes an importable scene and listening sample.
+> [All projects](https://cjohnkim.com/projects/) and [structured catalog](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) features Plainstage, Memos for Mac and Breath. Each story describes who the project serves and how to use it. Local tools and private editions are labeled.
+
+## Essays
+
+- [Viewpoints on AI](https://cjohnkim.com/projects/viewpoints-on-ai/) — Who gets to read first? When should an assistant interrupt? Two essays with listening examples.
+  - [Who gets to read first?](https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/) — A search for a sound can end with a sentence. What did the listener miss? [Garden bells, 6 s](https://cjohnkim.com/memos/garden-bells.m4a).
+  - [When should an assistant interrupt?](https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/) — The difference between finishing a job and having a reason to speak. [Harbor water, 32 s](https://cjohnkim.com/projects/other-bank/play/water.mp3).
+
+## Writing
+
+- [Plainstage](https://cjohnkim.com/projects/plainstage/) — Write a play as quickly as two people can talk. Web editor. [Download the scene](https://cjohnkim.com/plainstage/hamlet.json).
+- [Writing Desk](https://cjohnkim.com/projects/writing-desk/) — Keep the pieces of a play beside the draft they belong to. Local Mac app · example only.
+- [Margin](https://cjohnkim.com/projects/margin/) — Find the sentence you’ll have to defend before you send a draft. Local Markdown reader · example only.
+
+## Listening
+
+- [Memos for Mac](https://cjohnkim.com/projects/memos/) — Find a phrase you remember saying and hear your voice say it. Browser trial and Mac beta. [Try in browser](https://cjohnkim.com/memos/try/).
+- [Reel](https://cjohnkim.com/projects/reel/) — Work on thirty seconds of a recording without rewriting the hour. Local transcript editor · example only.
+- [Side A](https://cjohnkim.com/projects/side-a/) — Cut a listening edition that remembers where every passage came from. Mac and iPhone prototypes · example only.
+- [Jump Cue](https://cjohnkim.com/projects/jump-cue/) — A season of short episodes cut from a year of voice memos. Private podcast · editing example.
+
+## Film and interactive stories
+
+- [Breath](https://cjohnkim.com/projects/breath/) — Watch a family story unfold in still images and sound. Film · 11 min 17 s. [Watch the opening · 1:53](https://cjohnkim.com/jin/opening/).
+- [The Other Bank](https://cjohnkim.com/projects/other-bank/) — Keep the bell at a ferry crossing. Decide when to send the boat. Playable · one or two people. [Open browser example](https://cjohnkim.com/projects/other-bank/play/).
+- [The Corner Piece](https://cjohnkim.com/projects/corner-piece/) — Find out who steered the ferry before you paint the memorial. Playable mystery · one person. [Open browser example](https://cjohnkim.com/projects/corner-piece/play/).
+
+## Images and spaces
+
+- [PostSketch](https://cjohnkim.com/projects/postsketch/) — Keep a sketch and compare several ways of redrawing it. Web studio and local editor. [Open PostSketch](https://postsketch.io/).
+- [Roomscape](https://cjohnkim.com/projects/roomscape/) — Try the actual chair in the actual room before committing to a layout. Web studio and local prototype. [Open Roomscape](https://roomscape.io/studio).
+
+## Building knowledge locally
+
+- [Life Archive](https://cjohnkim.com/projects/life-archive/) — Ask a question across years of notes and follow the answer back to a passage. Local archive and search tools · example only.
+- [Topic Lab](https://cjohnkim.com/projects/topic-lab/) — Give two local models the same passages and see where their readings diverge. A feature of Memos for Mac. [Memos for Mac](https://cjohnkim.com/memos/).
+- [Replay](https://cjohnkim.com/projects/replay/) — Replay a Claude Code session and find the turn that changed the result. Open-source local viewer. [Source and setup](https://github.com/cjohnkim/claude-replay-viewer).
+
+## First tools
+
+- [Luma](https://cjohnkim.com/projects/luma/) — Try a first computer that opens on a world a child can change. Interactive device concept. [Open browser example](https://cjohnkim.com/projects/luma/play/).
+- [Design Club](https://cjohnkim.com/projects/design-club/) — Learn to lay out a page by making a restaurant menu. Browser lesson · about 8 minutes. [Open browser example](https://cjohnkim.com/projects/design-club/play/).
 
 ## Plainstage — prepare a play
 
@@ -32,7 +73,7 @@ Search transcribed Voice Memos, play matches in sequence and follow a passage ba
 
 Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A film in still images, captions and sound about their daughter Jin.
 - [Opening, 1 min 53 s](https://cjohnkim.com/jin/opening/)
-- [Full film, 19 min 50 s](https://cjohnkim.com/jin/)
+- [Full film, 11 min 17 s](https://cjohnkim.com/jin/)
 - [Dinner scene at 0:10](https://cjohnkim.com/jin/opening/#date-night)
 
 Open the player, then press Play or Space. Use the left and right arrow keys to step through stills. The full film includes the opening.

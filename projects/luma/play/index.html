@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#202328"><title>Luma · First computer</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C1oyQHrSFPrxI3XATjD81iP+5kcPs3cxRHdgJF04EDI='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Explore four built-in worlds. Try Look away, call the fish or wake the fireflies. Keywords work offline.">
+<link rel="icon" href="data:,">
+<!-- Luma · first-computer browser edition. Original world.js illustrations and slate.js built-in scenes. -->
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#faf5ea;background:#282a2d}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 20% 20%,#48494a 0,transparent 54%),linear-gradient(130deg,#393b3c,#202326 82%);padding:0 clamp(14px,4vw,72px) 24px}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ffdd94;outline-offset:4px}
+.bench{max-width:1350px;margin:auto;height:76px;display:flex;align-items:center;gap:16px;color:#deddd8}.brand{font-size:27px;font-weight:650;letter-spacing:-1.9px;line-height:1}.brand i{font-style:normal;font-size:29px;color:#ffcc80;vertical-align:middle}.divider{width:1px;height:18px;background:#ffffff39}.benchlabel{font-size:13px;color:#c2c2bd}.bench button{margin-left:auto;background:transparent;color:#e3e1da;border:1px solid #ffffff34;border-radius:23px;padding:8px 13px;font-size:12px}.bench button span{margin-left:5px}
+main{max-width:1170px;margin:0 auto}.rig{perspective:1500px;display:grid;align-items:center;min-height:0}.device{position:relative;padding:clamp(7px,1vw,12px);border-radius:clamp(25px,3.5vw,45px);background:linear-gradient(140deg,#e3e1d9,#989b98 40%,#c1c1b8 63%,#6d7373);border:1px solid #d8d7cf;box-shadow:0 2px 0 #737775,0 4px 0 #44494a,0 38px 55px -23px #000b,inset 0 0 0 2px #ffffff45;transition:transform .75s cubic-bezier(.25,.65,.25,1);transform-style:preserve-3d}.device::after{content:"";position:absolute;inset:2px;pointer-events:none;border-radius:inherit;border:1px solid #343c3c77}.device.side{transform:rotateX(73deg) rotateZ(-7deg)}.screen{position:relative;overflow:hidden;isolation:isolate;background:#252946;border:3px solid #222627;border-radius:clamp(18px,2.7vw,33px);height:min(68svh,650px);min-height:425px}.screen canvas,.glass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.glass{background:linear-gradient(0deg,#0a111b68,transparent 43%),linear-gradient(90deg,#10132750,transparent 65%)}.top{position:absolute;inset:20px 24px auto;display:flex;align-items:center;justify-content:space-between}.top button,.actions button{color:#fff7e8;background:#25273864;border:1px solid #fff5;border-radius:20px;padding:8px 13px;font-size:12px;backdrop-filter:blur(8px)}.top button span{margin-right:4px}.top #mode{font-size:11px;color:#fff8e9;background:#17192965;border-radius:14px;padding:6px 10px}.top #mode::before{content:"";display:inline-block;width:6px;height:6px;border-radius:9px;background:#e7c07d;margin-right:6px}.top #mode.live::before{background:#adf5ca}.content{position:absolute;bottom:106px;left:clamp(24px,4.5vw,65px);right:20px;text-shadow:0 2px 14px #1a1b2180}.content h1{font:normal clamp(42px,6.4vw,90px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.052em;margin:10px 0 12px;max-width:88%;text-wrap:balance}.content p{font-size:clamp(14px,1.4vw,18px);line-height:1.45;max-width:51ch;margin:0 0 13px;color:#fff4e2}.actions{display:flex;gap:8px}.actions button{background:#1c243dad}.actions button:hover,.top button:hover{background:#333c56}#eyebrow,.foot>span{font:600 10px/1.3 ui-monospace,"SF Mono",monospace;letter-spacing:.16em}
+#composer{position:absolute;bottom:24px;left:clamp(18px,4.5vw,65px);right:clamp(18px,4.5vw,65px);display:flex;align-items:center;gap:9px;background:#f7f3eaf7;border-radius:18px;padding:8px;box-shadow:0 5px 18px #10151b36;color:#262829}#composer input{min-width:0;flex:1;color:#222326;background:transparent;border:0;font-size:16px;outline-offset:0;padding:8px 0}#composer input::placeholder{color:#696a68}#send{height:36px;width:36px;display:grid;place-items:center;border:0;border-radius:12px}#send{background:#293335;color:white;font-size:24px}button:disabled{cursor:wait;opacity:.55}
+#notice{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;color:white;background:#161d2af2;border-radius:10px;padding:8px 12px;font-size:12px;z-index:4}#notice:empty{display:none}.foot{display:flex;gap:15px;justify-content:center;align-items:center;margin:25px 0 0}.foot>span{color:#c2c1b9;white-space:nowrap}#suggestions{display:flex;gap:8px;flex-wrap:wrap}.foot button{background:#ffffff09;color:#e8e7df;font-size:12px;padding:8px 13px;border:1px solid #ffffff2d;border-radius:20px}.foot button:hover,.bench button:hover{background:#ffffff19}.profile-note{text-align:center;color:#e6d5b5;font-size:14px;margin:20px}
+dialog{max-width:490px;width:88%;max-height:74%;border:1px solid #d2c8b8;border-radius:20px;color:#232622;background:#f5f1e8;padding:20px 23px;box-shadow:0 20px 60px #0005;position:absolute}dialog::backdrop{background:#121c2b82}.drawerhead{display:flex;align-items:center;justify-content:space-between}.drawerhead h2{font:normal 29px/1.1 Georgia;margin:5px 0 12px}.drawerhead button{background:white;color:#282c29;border:1px solid #dedacf;border-radius:50%;height:32px;width:32px;font-size:21px}#drawerBody{font-size:15px;line-height:1.55}#drawerBody p{white-space:pre-wrap}#drawerBody button{color:#272c2d;width:100%;border:0;border-bottom:1px solid #d9d4c9;background:none;text-align:left;padding:12px 2px;font-size:15px}#drawerBody small{display:block;color:#646862;font-size:12px}
+@media(min-width:1550px){.bench{height:10vh}main{margin-top:2vh}}
+@media(max-width:650px){body{padding:0 9px 20px}.bench{height:57px;padding:0 7px}.benchlabel{font-size:12px}.screen{height:68svh;min-height:415px}.top{inset:14px 14px auto}.content{bottom:104px;left:20px}.content h1{max-width:100%;font-size:46px}.content p{font-size:14px}.foot{align-items:flex-start;flex-direction:column;margin:18px 8px 0;gap:8px}.foot button{padding:7px 9px}.device.side{transform:rotateX(77deg) rotateZ(-4deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#composer{padding-left:16px}.foot{flex-wrap:wrap}#suggestions{justify-content:center}
+@media(max-width:650px){.screen{height:70svh;min-height:510px}.content h1{font-size:clamp(34px,9vw,43px)}#suggestions{justify-content:flex-start}}
+@media(max-width:410px){.benchlabel,.divider{display:none}.actions{flex-wrap:wrap}.actions button{padding:8px 10px}.top{inset:13px 12px auto}}
+@media(max-height:680px) and (min-width:651px){.screen{min-height:485px}}
+.fallback{font:16px/1.5 system-ui,sans-serif;margin:3em auto;padding:1em;max-width:38em}</style>
+</head>
+<body>
+<p id="fallback" class="fallback">Explore four built-in worlds. Try Look away, call the fish or wake the fireflies. Keywords work offline. Use a browser with JavaScript and Canvas to try it here.</p>
+<div id="exercise" hidden>
+<header class="bench"><span class="brand"><i aria-hidden="true">✳</i> luma</span><span class="divider"></span><span class="benchlabel">Device concept</span><button id="profile" aria-pressed="false">Side profile <span aria-hidden="true">↗</span></button></header>
+<main><div class="rig"><section class="device" aria-label="Simulated Luma device"><div class="screen">
+<canvas id="art" aria-label="An interactive illustrated world"></canvas>
+<div class="glass"></div>
+<div class="top"><button id="shelf"><span aria-hidden="true">▤</span> My shelf</button><span id="mode" title="Four built-in worlds">Built-in worlds</span></div>
+<div class="content"><div id="eyebrow">INTERACTIVE WORLD</div><h1 id="title">The shy moon</h1><p id="caption"></p><div class="actions"><button id="play"></button><button id="read" hidden>Read more</button></div></div>
+<form id="composer"><input id="idea" maxlength="70" spellcheck="false" autocomplete="off" aria-label="Try a color and a world" placeholder="Try “pink forest”"><button id="send" aria-label="Apply idea">↑</button></form>
+<output id="notice" role="status" aria-live="polite"></output>
+<dialog id="drawer"><div class="drawerhead"><h2 id="drawerTitle">My shelf</h2><button id="close" aria-label="Close">×</button></div><div id="drawerBody"></div></dialog>
+</div></section></div>
+<div class="foot"><span id="context">TRY A WORLD</span><div id="suggestions"></div></div>
+<div class="profile-note" hidden>4.5 mm body target · Concept geometry</div></main>
+</div>
+<script>'use strict';
+if (typeof Path2D === 'function' && document.createElement('canvas').getContext('2d') &&
+    typeof document.createElement('dialog').showModal === 'function' && Object.hasOwn) {
+  document.getElementById('exercise').hidden = false;
+  document.getElementById('fallback').hidden = true;
+// Procedural artwork keeps every scene interactive and available without an asset server.
+function makeWorld(canvas) {
+  const ctx = canvas.getContext('2d'), backdrop = document.createElement('canvas');
+  const bg = backdrop.getContext('2d');
+  let scene = {world:'moon', hue:'dusk'}, active = false, w = 0, h = 0, last = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const skies = {
+    dusk:['#202548','#685578','#dd937b','#ffc793'], blue:['#122d52','#356990','#8ac0d0','#e3e7c6'],
+    pink:['#422348','#95557b','#f19192','#ffd5a4'], green:['#123d42','#32655d','#96b78a','#f5d494']
+  };
+  function random(seed) {return () => {seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
+  function circle(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+  function line(c,x,y,x2,y2,color,width){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke()}
+  function ribbon(c,base,amp,color,seed,detail) {
+    const rand=random(seed);c.beginPath();c.moveTo(0,h);
+    for(let i=0;i<=110;i++){let x=i*w/110;let y=base+amp*(.53*Math.sin(i*.1+seed)+.3*Math.sin(i*.23+seed*.3)+.16*Math.cos(i*.49))+rand()*detail;c.lineTo(x,y)}
+    c.lineTo(w,h);c.closePath();c.fillStyle=color;c.fill();
+  }
+  function tree(x,y,size,color){line(bg,x,y,x,y-size,color,Math.max(1,size*.027));
+    for(let j=0;j<5;j++){const t=j/5,top=y-size+t*size*.68,wide=size*(.09+.09*t);
+      bg.fillStyle=color;bg.beginPath();bg.moveTo(x,top);bg.lineTo(x-wide,top+size*.39);bg.lineTo(x+wide,top+size*.39);bg.fill()}}
+  function coral(x,y,length,angle,depth,rng,c){
+    if(depth<1)return;
+    const ex=x+Math.sin(angle)*length,ey=y-Math.cos(angle)*length;bg.lineCap='round';line(bg,x,y,ex,ey,c,depth*1.55);
+    coral(ex,ey,length*.71,angle-.25-rng()*.35,depth-1,rng,c);coral(ex,ey,length*.72,angle+.2+rng()*.34,depth-1,rng,c)
+  }
+  function rebuild() {
+    w=canvas.clientWidth;h=canvas.clientHeight;if(!w||!h)return;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    canvas.width=backdrop.width=Math.round(w*dpr);canvas.height=backdrop.height=Math.round(h*dpr);
+    bg.setTransform(dpr,0,0,dpr,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+    const rng=random(741), reef=scene.world==='reef', forest=scene.world==='forest';
+    const palette=skies[scene.hue] || skies.dusk;
+    const grad=bg.createLinearGradient(0,0,w*.12,h);palette.forEach((c,i)=>grad.addColorStop([0,.42,.77,1][i],c));bg.fillStyle=grad;bg.fillRect(0,0,w,h);
+    for(let i=0;i<165;i++){const x=rng()*w,y=rng()*h*.76;circle(bg,x,y,.35+rng()*1.1,'rgba(255,237,210,'+(.18+rng()*.67)+')')}
+    // Engraved mountain contours and silhouetted pines frame the moving foreground.
+    if(reef){
+      for(let i=0;i<7;i++){bg.fillStyle='#bce7cf0b';bg.beginPath();let x=i*w/5;bg.moveTo(x,0);bg.lineTo(x+w*.05,0);bg.lineTo(x-w*.2,h);bg.lineTo(x-w*.31,h);bg.fill()}
+    } else {
+      for(let i=0;i<16;i++){let x=rng()*w,y=(.36+rng()*.23)*h;bg.beginPath();bg.ellipse(x,y,w*(.035+rng()*.12),h*(.001+rng()*.003),-.03,0,Math.PI*2);bg.fillStyle='#ffd5bd31';bg.fill()}
+    }
+    const tones=reef?['#456d77','#395b69','#254853','#14343d']:forest?['#68817a','#466661','#31564f','#173c39']:['#a7808c','#846b83','#5b506c','#383a50'];
+    for(let i=0;i<4;i++)ribbon(bg,h*(.65+i*.085),h*(.115-i*.009),tones[i],19+i*13,2);
+    if(reef){for(let j=0;j<18;j++)coral(rng()*w,h*1.02,h*(.025+rng()*.07),(rng()-.5)*.65,5,rng,j%2?'#405f65':'#b68475')}
+    else {for(let n=0;n<105;n++){let x=rng()*w;let edge=Math.pow(Math.abs(x/w-.51)*2,2);let size=h*(.022+rng()*.13+edge*.095)*(forest?1.45:1);tree(x,h*(.91+rng()*.13),size,'#283444')}}
+    const count=Math.min(22000,Math.floor(w*h/28));for(let i=0;i<count;i++){bg.fillStyle=i%2?'#fff4dc10':'#2016240e';bg.fillRect(rng()*w,rng()*h,1,1)}
+    draw(0)
+  }
+  function moon(t,x,y,r) {
+    ctx.save();ctx.shadowBlur=r*.26;ctx.shadowColor='#ffdc9952';circle(ctx,x,y,r,'#ffe6ad');ctx.restore();
+    const g=ctx.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,'#fff3c8');g.addColorStop(.6,'#ffdda0');g.addColorStop(1,'#eebe84');circle(ctx,x,y,r,g);
+    const rng=random(92);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();
+    for(let j=0;j<70;j++){let a=rng()*6.28,d=Math.sqrt(rng())*r;let px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;circle(ctx,px,py,r*(.012+rng()*.061),'#dca66e35')}
+    for(const sign of [-1,1]){let px=x+sign*r*.22;
+      if(active){circle(ctx,px,y-r*.015,r*.048,'#504459');line(ctx,px-r*.072,y-r*.15-sign*r*.035,px+r*.065,y-r*.15+sign*r*.035,'#584653',r*.031)}
+      else{ctx.strokeStyle='#63535b';ctx.lineWidth=r*.032;ctx.beginPath();ctx.arc(px,y-r*.04,r*.069,.12*Math.PI,.88*Math.PI);ctx.stroke()}}
+    if(active){circle(ctx,x,y+r*.17,r*.069,'#70535a')}else{ctx.strokeStyle='#9d7368';ctx.lineWidth=r*.022;ctx.beginPath();ctx.arc(x,y+r*.065,r*.10,.25*Math.PI,.75*Math.PI);ctx.stroke()}
+    ctx.restore()
+  }
+  function draw(time) {
+    if(!w||!h)return;
+    const t=time/1000;ctx.drawImage(backdrop,0,0,w,h);
+    const x=w*(w<550?.69:.715),y=h*(w<550?.27:.32),r=Math.min(w*.15,h*.166);
+    if(scene.world==='moon')moon(t,x,y+Math.sin(t*.7)*2,r);
+    if(scene.world==='orbit'){circle(ctx,x,y,r*.92,'#ecc29a');ctx.save();ctx.translate(x,y);ctx.rotate(-.24);ctx.strokeStyle='#ffe5b2';ctx.lineWidth=r*.105;ctx.beginPath();ctx.ellipse(0,0,r*1.52,r*.26,0,0,Math.PI*2);ctx.stroke();ctx.restore();const n=active?7:3;for(let i=0;i<n;i++)circle(ctx,x+Math.cos(t*.26+i*6.28/n)*r*1.65,y+Math.sin(t*.26+i*6.28/n)*r*.58,3+i%3,'#fff1be')}
+    if(scene.world==='reef'){const n=active?27:8;for(let i=0;i<n;i++){let px=((i*83+t*13)%(w+65))-28,py=h*(.2+.23*(1+Math.sin(i*11+t*.5)));ctx.fillStyle=i%2?'#ffc68e':'#b9d4bf';ctx.beginPath();ctx.ellipse(px,py,9+i%6,4+i%3,0,0,6.29);ctx.fill();ctx.beginPath();ctx.moveTo(px-8,py);ctx.lineTo(px-19,py-6);ctx.lineTo(px-19,py+6);ctx.fill()}}
+    const n=scene.world==='forest'?(active?76:20):scene.sparks?48:0;
+    for(let i=0;i<n;i++){let px=(i*127.13%w)+Math.sin(t*.49+i)*8,py=(i*73.83%(h*.72))+h*.09+Math.cos(t*.7+i)*5;circle(ctx,px,py,1+i%3,'#ffefac');circle(ctx,px,py,4+i%4,'#fff2a420')}
+  }
+  function loop(now){if(!document.hidden&&!reduced.matches&&now-last>45){draw(now);last=now}requestAnimationFrame(loop)}
+  if (window.ResizeObserver) new ResizeObserver(rebuild).observe(canvas); else window.addEventListener('resize', rebuild);requestAnimationFrame(loop);
+  return {set(s){scene=s;active=false;rebuild()},toggle(){active=!active;draw(0);return active}}
+}
+
+'use strict';
+const $=id=>document.getElementById(id);
+const world=makeWorld($('art'));
+const scenes={
+ moon:{title:'The shy moon',caption:'The moon has a secret face. See what happens when you look away.',action:'Look away',reverse:'Look again',hue:'dusk'},
+ reef:{title:'A reef in motion',caption:'A little school of fish is following the current. Call the others over.',action:'Call the shoal',reverse:'Let them wander',hue:'blue'},
+ forest:{title:'The firefly woods',caption:'Between the trees, the first lights are awake. Invite the rest to join.',action:'Wake the fireflies',reverse:'Quiet the woods',hue:'green'},
+ orbit:{title:'A planet of your own',caption:'A ring of ice hangs over the horizon. Give this planet a few more moons.',action:'Add moons',reverse:'Keep three moons',hue:'pink'}
+};
+const moonNote='The Sun lights half of the Moon at a time. As the Moon orbits Earth, we see different amounts of that sunlit half. That changing view gives us the phases. During an ordinary crescent moon, Earth is not casting a shadow across the Moon.';
+const seed=()=>({world:'moon',...scenes.moon,body:'',kind:'Interactive world',source:'Built-in scene',id:'moon-dusk-Interactive world-',prompt:''});
+let current=seed(), entries=[current], side=false, notifyTimer;
+function message(text,ms=4500){clearTimeout(notifyTimer);$('notice').textContent=text;if(ms)notifyTimer=setTimeout(()=>{$('notice').textContent=''},ms)}
+function render(){world.set(current);$('title').textContent=current.title;$('caption').textContent=current.caption;$('eyebrow').textContent=current.kind.toUpperCase();$('play').textContent=scenes[current.world].action;$('play').setAttribute('aria-pressed','false');$('read').hidden=!current.body;$('read').textContent=current.kind==='Field note'?'Open field note':'Read in full'}
+function select(p,add){
+ current=p;
+ if(add)entries=[p,...entries.filter(e=>e.id!==p.id)].slice(0,24);
+ render()
+}
+function demo(prompt,base){
+ const p=prompt.toLowerCase(), color=/\b(pink|rose|coral sky|purple)\b/.test(p)?'pink':/\b(blue|turquoise)\b/.test(p)?'blue':/\b(green|emerald)\b/.test(p)?'green':/\b(dusk|gold|sunset)\b/.test(p)?'dusk':null;
+ if(/\b(moon|lunar)\b/.test(p)&&/\b(phase|phases|why|learn|explain|shape)\b/.test(p))return {...seed(),title:'Why the Moon changes shape',caption:'Follow the sunlight around the Moon.',body:moonNote,kind:'Field note',source:'Built-in library · Moon phases, NASA Science'};
+ const theme=/\b(reef|underwater|ocean|fish|sea)\b/.test(p)?'reef':/\b(planet|orbit|saturn|space)\b/.test(p)?'orbit':/\b(forest|woods|woodland|tree|trees)\b/.test(p)?'forest':/\b(moon|lunar)\b/.test(p)?'moon':null;
+ const sparks=/\b(fireflies|firefly|sparkles|sparkle|glow)\b/.test(p);
+ if(!theme&&!color&&!sparks)return null;
+ const s=theme?{...seed(),world:theme,...scenes[theme]}:{...base};
+ if(color)s.hue=color;
+ if(sparks){s.sparks=true;if(!theme){s.title='Fireflies at '+(s.world==='moon'?'moonrise':s.world==='reef'?'the reef':s.world==='orbit'?'the horizon':'dusk');s.caption='Small lights drift through your world.'}}
+ s.source='Built-in world';return s
+}
+function generate(text){
+ const next=demo(text.trim(),current);
+ if(!next){message('Try moon, reef, planet or forest. Add a color or fireflies.',5600);return}
+ next.id=[next.world,next.hue,next.kind,next.sparks].join('-');
+ next.prompt=next.hue;
+ select(next,true);
+ $('idea').value='';
+ message('On your shelf until you leave this page',2300)
+}
+$('composer').addEventListener('submit',e=>{e.preventDefault();generate($('idea').value)});
+$('play').onclick=()=>{const on=world.toggle();$('play').textContent=on?scenes[current.world].reverse:scenes[current.world].action;$('play').setAttribute('aria-pressed',String(on))};
+const prompts=['Moon','Reef','Forest','Planet','Invite fireflies','Explain Moon phases'];
+for(const p of prompts){const b=document.createElement('button');b.textContent=p;b.onclick=()=>{$('idea').value=p;generate(p)};$('suggestions').append(b)}
+function openPanel(title){$('drawerTitle').textContent=title;$('drawerBody').replaceChildren();$('drawer').showModal()}
+$('close').onclick=()=>$('drawer').close();
+$('drawer').onclick=e=>{if(e.target===$('drawer')){const r=$('drawer').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('drawer').close()}};
+$('shelf').onclick=()=>{openPanel('Shelf for this visit');for(const p of entries){const b=document.createElement('button'),s=document.createElement('small');b.textContent=p.title;s.textContent=p.source+(p.prompt?' · '+p.prompt:'');b.append(s);b.onclick=()=>{select(p,false);$('drawer').close()};$('drawerBody').append(b)}};
+$('read').onclick=()=>{openPanel(current.title);const p=document.createElement('p'),s=document.createElement('small');p.textContent=current.body;s.textContent=current.source;$('drawerBody').append(p,s)};
+$('profile').onclick=()=>{side=!side;document.querySelector('.device').classList.toggle('side',side);$('profile').textContent=side?'Front view ↙':'Side profile ↗';$('profile').setAttribute('aria-pressed',String(side));document.querySelector('.profile-note').hidden=!side;document.querySelector('.foot').hidden=side;document.querySelector('.screen').inert=side};
+render();
+
+}</script>
+</body></html>

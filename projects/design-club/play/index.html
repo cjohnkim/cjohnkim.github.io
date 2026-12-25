@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Restaurant menu · Design Club</title>
+  
+  
+  
+  
+  
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K0qOYrKaSuYqPJWtULAnmnnIiNNd3gJyZlOidz60Jds='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Design a restaurant menu in five steps, then download a printable PNG.">
+<link rel="icon" href="data:,">
+<!-- Design Club · adapted from menu-school, with original menu-art.js illustrations. -->
+<style>:root{color-scheme:light;--ink:#252720;--muted:#63675e;--line:#e4e5dc;--tomato:#c94432;--darkred:#a93426;--softred:#fcece6;--butter:#fff3c8;--paper:#fffefb;--rail:76px;font-family:-apple-system,BlinkMacSystemFont,"Avenir Next","Segoe UI",sans-serif;font-synthesis:none;color:var(--ink);background:#f8f8f3}
+*{box-sizing:border-box}
+body{margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #2475af;outline-offset:3px}
+button{transition:background-color .15s,border-color .15s,box-shadow .15s}
+button:active:not(:disabled){filter:brightness(.96)}
+button svg,i svg{display:block;flex:none}
+i[data-icon]{display:inline-flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.masthead{display:flex;align-items:center;gap:22px;padding:0 28px;height:68px;background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:790;letter-spacing:-1.4px;white-space:nowrap}
+.brand-mark{width:35px;height:35px;color:var(--tomato);display:block}
+.brand-mark svg{width:100%;height:100%}
+.header-divider,.meta-separator{width:1px;height:20px;background:#d8dbd0;flex:none}
+.product-context{font-size:13px;color:#65695f;font-weight:520;letter-spacing:.02px}
+.guide-button{margin-left:auto;border:1px solid #d9dcd1;background:white;border-radius:9px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;font-size:13px;font-weight:640}
+.guide-button:hover,.icon-button:not(:disabled):hover,.zoom-control button:not(:disabled):hover{background:#f2f3ec}
+.studio-layout{display:grid;grid-template-columns:clamp(284px,22vw,326px) 1fr;min-height:650px;height:calc(100dvh - 68px)}
+.lesson{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto;background:#fffefb;border-right:1px solid var(--line);padding:30px clamp(20px,2vw,32px) 21px;scrollbar-width:thin}
+.eyebrow{display:inline-flex;gap:7px;align-items:center;color:#a33a2c;font-weight:750;font-size:10px;text-transform:uppercase;letter-spacing:1.37px}
+.lesson-intro h1{font-size:clamp(29px,2.35vw,37px);font-weight:720;letter-spacing:-1.55px;line-height:1.08;margin:12px 0 10px;text-wrap:balance}
+.lesson-blurb{max-width:265px;font-size:14px;line-height:1.5;color:#63675e}
+.lesson-meta{display:flex;gap:12px;align-items:center;margin-top:16px;color:#62665c;font-size:11.5px;font-weight:540}
+.lesson-meta span:not(.meta-separator){display:inline-flex;align-items:center;gap:5px}
+.lesson-meta .meta-separator{height:11px}
+.lesson-path{border-top:1px solid var(--line);margin-top:25px;padding-top:21px}
+.progress-label{display:flex;align-items:center;justify-content:space-between}
+.progress-label h2{font-size:13px;font-weight:690;letter-spacing:-.15px}
+#step-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress-track{height:5px;border-radius:8px;background:#eaece2;margin:10px 0 17px;overflow:hidden}
+#progress-fill{height:100%;width:0;background:var(--tomato);border-radius:8px;transition:width .25s}
+#step-list{position:relative;display:flex;flex-direction:column}
+.step-item{position:relative}
+.step-item:not(:last-child)::before{content:"";position:absolute;top:29px;bottom:-4px;left:13px;width:1px;background:#dedfd5}
+.step-row{display:flex;width:100%;align-items:center;text-align:left;gap:11px;border:0;background:none;padding:6px 0;min-height:44px;font:inherit}
+.step-number{position:relative;z-index:1;width:27px;height:27px;display:inline-flex;justify-content:center;align-items:center;flex:none;border:1px solid #d9dcd1;box-shadow:0 0 0 3px var(--paper);border-radius:50%;background:#fafbf6;color:#73766c;font-size:12px;font-weight:650}
+.step-name{color:#5e6258;font-size:14px;line-height:1.35;font-weight:595;letter-spacing:-.2px}
+.step-row.current .step-number,.step-item.current>.step-row .step-number{border-color:var(--tomato);background:var(--tomato);color:white}
+.step-row.current .step-name,.step-item.current>.step-row .step-name{color:#282b22;font-weight:730}
+.step-row.complete .step-number{background:#e7f0df;color:#42623e;border-color:#c8d8bf}
+.step-row:not(:disabled):hover .step-name{text-decoration:underline;text-underline-offset:3px}
+#coach-block{margin:-1px 0 10px 38px}
+#coach-copy{color:var(--muted);font-size:12.5px;line-height:1.48;max-width:220px}
+.coach-action,.panel-primary{border:0;border-radius:8px;background:var(--tomato);color:#fff;padding:10px 13px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:670;line-height:1.25}
+.coach-action{margin-top:10px}
+.coach-action:hover,.panel-primary:hover{background:var(--darkred)}
+.tip-card{margin-top:auto;position:relative;display:flex;align-items:center;gap:2px;flex:none;border:1px solid #ebdc9e;border-radius:11px;background:#fff5cf;padding:13px 10px 13px 14px}
+.lesson-path+.tip-card{margin-top:auto}
+.tip-card h2{display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:-.15px;color:#514219}
+.tip-card p{font-size:11.5px;line-height:1.45;color:#675833;margin-top:4px}
+#tomato{width:64px;height:65px;margin-right:-4px;flex:none;transform:rotate(5deg)}
+.workspace{min-width:0;min-height:0;display:flex;flex-direction:column}
+.document-bar{background:#fffefb;min-height:72px;display:flex;align-items:center;gap:11px;padding:10px 24px 10px 22px;border-bottom:1px solid var(--line)}
+.doc-icon{width:36px;height:36px;border:1px solid #e6e7dd;background:#f7f8f2;border-radius:10px;display:grid;place-items:center;color:#62685c}
+.doc-info{min-width:0}
+.doc-info h2{font-size:15px;font-weight:670;letter-spacing:-.3px;line-height:1.3}
+#save-state{display:flex;align-items:center;gap:5px;font-size:11px;color:#6a7064;margin-top:3px}
+#save-state svg{color:#648059}
+.doc-actions,.history-group{display:flex;align-items:center;gap:2px}
+.doc-actions{gap:15px;margin-left:auto}
+.history-group{padding-right:12px;border-right:1px solid #dedfd6}
+.icon-button,.zoom-control button{border:0;background:transparent;width:33px;height:33px;display:inline-flex;justify-content:center;align-items:center;border-radius:7px}
+.icon-button:disabled,.zoom-control button:disabled{color:#adb0a5}
+.download-button{background:#282c25;border:1px solid #282c25;color:white;display:inline-flex;align-items:center;gap:8px;border-radius:9px;padding:10px 15px;font-size:13px;font-weight:640}
+.download-button:hover{background:#42473c}
+.editor-interior{display:flex;flex:1;min-height:0;position:relative}
+.tool-rail{display:flex;flex-direction:column;align-items:center;gap:9px;background:#fffefb;width:var(--rail);border-right:1px solid var(--line);padding:17px 5px;flex:none;z-index:2}
+.tool-rail button{position:relative;border:0;background:none;border-radius:9px;width:64px;height:58px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;font-size:10px;font-weight:560;color:#5a6055}
+.tool-rail button i svg{width:21px;height:21px}
+.tool-rail button:hover{background:#f4f4ed}
+.tool-rail button[aria-pressed="true"],.tool-rail button.active,.tool-rail button.selected{color:var(--darkred);background:var(--softred)}
+.canvas-area{position:relative;min-width:0;min-height:0;flex:1;overflow:hidden;background-color:#efefe9;background-image:radial-gradient(#c7cbbf 0.85px,transparent 0.9px);background-size:15px 15px}
+#stage-scroll{position:absolute;inset:0 0 48px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.paper-space{width:max-content;min-width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;padding:23px 25px 10px}
+#stage{--zoom:1;position:relative;flex:none;width:calc(var(--base-paper-width,400px) * var(--zoom));box-shadow:0 3px 8px #33382b24,0 14px 30px -12px #393b2d44;line-height:0;background:#fff1cd}
+#poster{display:block;width:100%;height:auto;touch-action:manipulation}
+#poster.dragging{cursor:grabbing}
+.artboard-footer{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 20px 12px;pointer-events:none;color:#5e6358}
+.page-count,.zoom-control{display:inline-flex;align-items:center;background:#fffefa;border:1px solid #dcdfd3;box-shadow:0 1px 3px #24282008;border-radius:8px;pointer-events:auto}
+.page-count{gap:6px;padding:7px 9px;font-size:10.5px;font-weight:575}
+.zoom-control{padding:1px 2px}
+.zoom-control button{width:30px;height:27px}
+#zoom-value{font-size:11px;font-weight:640;min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
+#tool-panel{position:absolute;left:12px;top:12px;width:min(267px,calc(100% - 24px));max-height:calc(100% - 24px);z-index:3;display:flex;flex-direction:column;border:1px solid #daded2;border-radius:13px;background:#fffefa;box-shadow:0 8px 30px #31372923,0 2px 5px #2b2f210a;overflow:hidden}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;padding:13px 13px 11px 17px;border-bottom:1px solid var(--line)}
+.panel-heading h2{font-size:17px;letter-spacing:-.5px}
+#panel-body{overflow:auto;padding:15px}
+.panel-copy,.panel-hint{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 13px}
+.panel-hint{margin:12px 0 0}
+.template-grid,.palette-list{display:grid;gap:9px}
+.template-option,.graphic-option,.palette-option{width:100%;border:1px solid #dce0d4;background:#fff;border-radius:9px;padding:8px;text-align:left;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:630;min-width:0}
+.template-option:hover,.graphic-option:hover,.palette-option:hover{background:#f8f8f1}
+.template-option canvas{width:49px;height:auto;display:block;border-radius:2px}
+.template-option span{display:block}
+#panel-body .selected,#panel-body [aria-pressed="true"]{border-color:var(--tomato);box-shadow:inset 0 0 0 1px var(--tomato);background:#fff5ee}
+#panel-body .field-label,#panel-body label{display:block;font-size:12px;line-height:1.4;font-weight:610}
+#panel-body input:not([type="radio"]):not([type="color"]),#panel-body select{width:100%;min-width:0;color:var(--ink);border:1px solid #ccd1c3;background:white;border-radius:7px;padding:9px;font-size:13px;outline-offset:2px}
+#panel-body .field-input{margin-top:4px}
+.panel-primary{margin-top:12px}
+.dish-fieldset{margin:0 0 12px;padding:0;border:0}
+.dish-fieldset legend{margin-bottom:4px;font-size:11px;font-weight:650;color:#646b5e}
+.dish-fields{display:grid;grid-template-columns:minmax(0,1fr) 61px;gap:6px}
+.graphic-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.graphic-option{justify-content:center;flex-direction:column;padding:12px 5px}
+.graphic-option svg{width:23px;height:23px}
+.swatches{display:inline-flex;gap:1px}
+.swatches i,.swatches span{height:17px;width:17px;border-radius:50%;border:1px solid #0002}
+#toast{position:fixed;z-index:9;bottom:22px;left:50%;transform:translateX(-50%);border-radius:9px;background:#2b352a;color:white;box-shadow:0 3px 16px #17201235;padding:11px 16px;font-size:13px;max-width:calc(100vw - 24px);width:max-content;pointer-events:none}
+#modal{border:1px solid #d8dbcd;background:var(--paper);color:var(--ink);border-radius:17px;box-shadow:0 16px 75px #24282145;padding:0;width:min(475px,calc(100vw - 28px));max-height:85dvh}
+#modal::backdrop{background:#23291f65}
+#modal-content{padding:27px;position:relative}
+.dialog-close{position:absolute;right:14px;top:14px;border:0;border-radius:8px;padding:6px;background:#f0f1e9;display:grid;place-items:center}
+.dialog-title{margin-right:25px;font-size:25px;letter-spacing:-1px}
+.dialog-copy,.guide-list{font-size:14px;line-height:1.5;color:#5b6256}
+.dialog-copy{margin:8px 0 15px}
+.guide-list{padding-left:21px;margin:15px 0}
+.guide-list li{margin-bottom:11px;padding-left:3px}
+#modal a{color:var(--darkred);text-underline-offset:3px}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:16px}
+@media(min-width:1200px) and (min-height:840px){.lesson{padding-top:35px;padding-bottom:26px}.lesson-intro h1{margin-top:15px}.lesson-path{margin-top:30px;padding-top:25px}.step-row{min-height:49px}.tool-rail{padding-top:21px}}
+@media(min-width:1100px){.canvas-area:has(#tool-panel:not([hidden])) #stage-scroll{left:280px}}
+@media(max-height:800px) and (min-width:721px){.lesson{padding-top:20px;padding-bottom:15px}.lesson-intro h1{font-size:30px;margin:9px 0}.lesson-meta{margin-top:10px}.lesson-path{margin-top:18px;padding-top:16px}.progress-track{margin-bottom:9px}.step-row{min-height:39px}.tip-card{padding-top:8px;padding-bottom:8px}.tip-card canvas{width:52px;height:54px}}
+@media(max-width:1000px){:root{--rail:66px}.studio-layout{grid-template-columns:258px 1fr}.lesson{padding-left:20px;padding-right:20px}.tool-rail button{width:56px}.document-bar{padding-left:16px;padding-right:16px}.lesson-intro h1{font-size:29px}}
+@media(max-width:720px){.masthead{height:56px;padding:0 15px;gap:12px}.brand{font-size:20px;gap:5px}.brand-mark{width:29px;height:29px}.product-context{font-size:11px}.guide-button{padding:7px 9px}.guide-button span{display:none}.studio-layout{display:flex;height:auto;min-height:0;flex-direction:column}.lesson{padding:13px 16px;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}.eyebrow,.lesson-blurb,.lesson-meta,.desktop-break,.tip-card{display:none}.lesson-intro h1{font-size:22px;margin:0;letter-spacing:-.9px}.lesson-path{margin-top:8px;padding:0;border:0}.progress-label{position:absolute;right:16px;top:75px}.progress-label h2{display:none}.progress-track{margin:7px 0 8px;height:3px}#step-list{display:block}.step-item:not(:has(.current)):not(.current){display:none}.step-item:before{display:none}.step-row{min-height:24px;padding:0}.step-number{height:21px;width:21px;font-size:10px}.step-name{font-size:13px}#coach-block{margin:4px 0 0 32px;display:flex;gap:8px;align-items:center;justify-content:space-between}#coach-copy{font-size:11px;max-width:none}.coach-action{font-size:11px;flex:none;margin:0;padding:8px 9px}.workspace{min-height:550px;height:calc(100svh - 180px)}.document-bar{min-height:56px;padding:7px 12px;gap:7px}.doc-icon{display:none}.doc-info h2{font-size:13px}.doc-actions{gap:6px}.history-group{padding-right:4px;gap:0}.history-group button{width:28px}.download-button{padding:8px 10px;font-size:12px}.editor-interior{flex-direction:column}.tool-rail{flex-direction:row;gap:1px;padding:4px 7px;width:100%;border:0;border-bottom:1px solid var(--line);justify-content:space-around}.tool-rail button{height:43px;width:58px;gap:2px}.tool-rail button i svg{width:17px;height:17px}.paper-space{padding:13px 12px 4px}#stage-scroll{bottom:41px}.artboard-footer{padding:4px 10px 7px}#tool-panel{width:min(255px,calc(100% - 18px));left:8px;top:8px}.artboard-footer .page-count{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+.graphic-option canvas{width:100%;height:auto;max-width:91px;border-radius:4px}
+#panel-body>.field-label+.field-label{margin-top:13px}
+#panel-body>.field-label+.panel-hint{margin-top:12px}
+.guide-list li p{font-size:13px}
+#panel-body input[aria-invalid="true"]{border-color:var(--tomato)}
+@media(min-width:721px){.lesson-path{margin-bottom:20px}}
+
+#selection-box{position:absolute;pointer-events:none;border:1.5px solid #3573ba;border-radius:2px;box-shadow:0 0 0 1px #ffffffa0}
+#panel-body>.transfer-tip,.transfer-tip{font-size:11.5px;line-height:1.45;color:#586352;padding:9px 10px;background:#f1f4eb;border-radius:7px;margin-top:14px}
+#panel-body select,#panel-body input[type="range"]{display:block;margin-top:4px;width:100%;accent-color:var(--tomato)}
+#panel-body input[type="range"]{padding:4px 0;border:0;background:transparent}
+.dialog-actions button:not(.panel-primary){border:1px solid #d3d9cb;background:#fff;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:630}
+@media(min-width:721px) and (max-width:1099px){.canvas-area:has(#tool-panel:not([hidden])) #stage-scroll{left:min(42%,248px)}#tool-panel{width:calc(min(42%,248px) - 17px);left:8px;top:8px}}
+@media(max-width:720px){
+  .panel-open .workspace{height:auto;min-height:0}
+  .panel-open .editor-interior{flex:auto}
+  .panel-open .canvas-area{display:grid;grid-template-rows:clamp(205px,31svh,295px) auto;overflow:visible}
+  .panel-open #stage-scroll{position:relative;inset:auto;grid-area:1/1}
+  .panel-open .paper-space{padding:8px 10px}
+  .panel-open .artboard-footer{grid-area:1/1;align-self:end;padding:3px 6px;position:relative;bottom:auto;pointer-events:none}
+  .panel-open .artboard-footer .page-count{visibility:hidden}
+  .panel-open #tool-panel{grid-area:2/1;position:relative;inset:auto;width:100%;max-height:none;box-shadow:none;border:0;border-top:1px solid #d7dbce;border-radius:0}
+  .panel-open .panel-heading{padding:4px 10px 4px 15px}
+  .panel-open #panel-body{padding:10px 15px 16px;overflow:visible}
+  .panel-open .template-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .panel-open .template-option{flex-direction:column;padding:7px 3px;gap:5px;text-align:center;font-size:11px}
+  .panel-open .template-option canvas{width:38px}
+  .panel-open .graphic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .panel-open .graphic-option{padding:5px}
+  .panel-open .graphic-option canvas{width:57px}
+  .panel-open .palette-list{grid-template-columns:1fr 1fr}
+  .panel-open .dish-fields{grid-template-columns:minmax(0,1fr) 84px}
+  .panel-open #panel-body input:not([type="radio"]):not([type="color"]):not([type="range"]),.panel-open #panel-body select{font-size:16px}
+}
+@media(max-width:355px){.product-context{font-size:10px}.masthead{gap:8px}.progress-label{top:73px}.lesson-intro h1{font-size:19px}#coach-block{margin-left:0}.guide-button{padding:6px}.coach-action{font-size:10.5px}}
+#panel-body .size-label{margin-top:12px}
+#title-size-value{float:right;color:var(--muted);font-weight:500}
+.graphic-move,.guide-step-links button{border:1px solid #d5dacb;border-radius:7px;background:white;font-size:12px;font-weight:600;padding:8px 10px}
+.graphic-move{margin-top:10px}
+.graphic-move:hover,.guide-step-links button:not(:disabled):hover,.dialog-actions button:not(.panel-primary):hover{background:#f3f5ec}
+.guide-jump{font-size:13px;margin-bottom:16px}
+.guide-jump summary{cursor:pointer;font-weight:630}
+.guide-step-links{display:grid;gap:5px;margin-top:8px}
+.guide-step-links button{text-align:left}
+.guide-step-links button:disabled{opacity:.55}
+.transfer-tip strong{display:block;color:#43543d;margin-bottom:2px}
+.dialog-actions .panel-primary{margin-top:0}
+
+@media(max-width:380px){.product-context,.header-divider{display:none}.lesson-intro h1{font-size:19px}#coach-block{margin-left:0}.download-button span{display:none}.doc-info{min-width:0}.doc-actions{margin-left:auto}}
+.fallback{font:16px/1.5 system-ui,sans-serif;margin:3em auto;padding:1em;max-width:38em}</style>
+</head>
+<body>
+<p id="fallback" class="fallback">Design a restaurant menu in five steps, then download a printable PNG. Use a browser with JavaScript and Canvas to try it here.</p>
+<div id="exercise" hidden>
+  <header class="masthead">
+    <div class="brand" aria-label="Design Club">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><g fill="currentColor"><path d="M17.4 4.5h5.2l.9 9.2 7-6.1 3.7 3.7-6.1 7 9.2.9v5.2l-9.2.9 6.1 7-3.7 3.7-7-6.1-.9 9.2h-5.2l-.9-9.2-7 6.1L5.8 32l6.1-7-9.2-.9v-5.2l9.2-.9-6.1-7 3.7-3.7 7 6.1z" transform="translate(1.8 -.7) scale(.91)"/></g><circle cx="20" cy="19.7" r="4.6" fill="white"/></svg></span>
+      <span>Design Club</span>
+    </div>
+    <span class="header-divider"></span>
+    <span class="product-context">Menu workshop</span>
+    <button id="guide" class="guide-button" aria-label="Lesson guide"><i data-icon="book-open"></i><span>Lesson guide</span></button>
+  </header>
+  <main class="studio-layout">
+    <aside class="lesson" aria-label="Restaurant menu lesson">
+      <div class="lesson-intro">
+        <span class="eyebrow"><i data-icon="flag" data-size="14"></i>Guided project</span>
+        <h1>Make a<br class="desktop-break"> restaurant menu</h1>
+        <p class="lesson-blurb">Turn a few favorite dishes into a menu for your very own restaurant.</p>
+        <div class="lesson-meta"><span><i data-icon="clock" data-size="15"></i>About 8 min</span><span class="meta-separator"></span><span><i data-icon="signal" data-size="15"></i>Beginner</span></div>
+      </div>
+      <section class="lesson-path" aria-labelledby="progress-title">
+        <div class="progress-label"><h2 id="progress-title">Lesson progress</h2><span id="step-count">0 of 5</span></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <div id="step-list"></div>
+        <div id="coach-block">
+          <h3 id="coach-title" class="visually-hidden">Choose a template</h3>
+          <p id="coach-copy">Pick a starting style for your restaurant.</p>
+          <button id="coach-action" class="coach-action">Browse templates</button>
+        </div>
+      </section>
+      <aside class="tip-card"><div><h2><i data-icon="sparkles" data-size="15"></i>Chef’s tip</h2><p>Short dish names are easy for hungry customers to scan.</p></div><canvas id="tomato" width="170" height="174" role="img" aria-label="A smiling tomato wearing a chef’s hat"></canvas></aside>
+    </aside>
+    <section class="workspace" aria-label="Menu editor">
+      <header class="document-bar">
+        <span class="doc-icon" aria-hidden="true"><i data-icon="file" data-size="18"></i></span>
+        <div class="doc-info"><h2 id="document-title">My restaurant menu</h2><span id="save-state"><i data-icon="cloud-check" data-size="14"></i>Saved in this tab</span></div>
+        <div class="doc-actions">
+          <div class="history-group"><button id="undo" class="icon-button" title="Undo" aria-label="Undo" disabled><i data-icon="undo"></i></button><button id="redo" class="icon-button" title="Redo" aria-label="Redo" disabled><i data-icon="redo"></i></button></div>
+          <button id="download" aria-label="Download PNG" class="download-button"><i data-icon="download" data-size="17"></i><span>Download</span></button>
+        </div>
+      </header>
+      <div class="editor-interior">
+        <nav class="tool-rail" aria-label="Design tools">
+          <button data-tool="templates"><i data-icon="layout"></i><span>Templates</span></button>
+          <button data-tool="text"><i data-icon="type"></i><span>Text</span></button>
+          <button data-tool="menu"><i data-icon="menu-list"></i><span>Dishes</span></button>
+          <button data-tool="elements"><i data-icon="shapes"></i><span>Elements</span></button>
+          <button data-tool="colors"><i data-icon="palette"></i><span>Colors</span></button>
+        </nav>
+        <div class="canvas-area">
+          <div id="stage-scroll"><div class="paper-space"><div id="stage"><canvas id="poster" width="1080" height="1350" tabindex="0" role="img" aria-label="Editable restaurant menu. Choose a tool to edit the menu."></canvas></div></div></div>
+          <footer class="artboard-footer"><span class="page-count"><i data-icon="pages" data-size="14"></i>Page 1 of 1</span><div class="zoom-control"><button id="zoom-out" aria-label="Zoom out" title="Zoom out"><i data-icon="minus" data-size="16"></i></button><span id="zoom-value" aria-label="Canvas zoom">100%</span><button id="zoom-in" aria-label="Zoom in" title="Zoom in"><i data-icon="plus" data-size="16"></i></button></div></footer>
+          <aside id="tool-panel" aria-label="Tool settings" hidden>
+            <div class="panel-heading"><h2 id="panel-title"></h2><button id="close-panel" class="icon-button" aria-label="Close tool settings" title="Close"><i data-icon="x" data-size="17"></i></button></div>
+            <div id="panel-body"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="modal" aria-label="Lesson guide"><div id="modal-content"></div></dialog>
+</div>
+<script>'use strict';
+if (typeof Path2D === 'function' && document.createElement('canvas').getContext('2d') &&
+    typeof document.createElement('dialog').showModal === 'function' && Object.hasOwn) {
+  document.getElementById('exercise').hidden = false;
+  document.getElementById('fallback').hidden = true;
+(() => {
+  'use strict';
+  const symbols = {
+    'flag':'<path d="M5 21V3m0 1c4-3 7 2 11 0l3-1v10c-5 4-9-2-14 1"/>',
+    'book-open':'<path d="M12 6c-2.7-2.3-6-2.7-10-1v14c3.8-1.8 7.1-1.2 10 1 2.9-2.2 6.2-2.8 10-1V5c-4-1.7-7.3-1.3-10 1zm0 0v14"/>',
+    'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 6.7v5.7l3.6 2.1"/>',
+    'signal':'<path d="M4 19v-4m6 4v-8m6 8V7m5 12V4"/>',
+    'file':'<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h5M8.5 13h6m-6 3.5h5"/>',
+    'cloud-check':'<path d="M7 18H6a4.5 4.5 0 0 1-1-8.9 7 7 0 0 1 13.4-1.3A5.1 5.1 0 0 1 19 18h-1"/><path d="m8.5 15 2.4 2.5 4.6-5"/>',
+    'undo':'<path d="M8 5 3 10l5 5M3.5 10h10a6 6 0 0 1 6 6v2"/>',
+    'redo':'<path d="m16 5 5 5-5 5m4.5-5h-10a6 6 0 0 0-6 6v2"/>',
+    'download':'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>',
+    'layout':'<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3.5 9h17M10 9v11.5"/>',
+    'type':'<path d="M3.5 7V4.5h13V7m-6.5-2v15m-3 .5h6M15 10h7m-3.5.5V20"/>',
+    'menu-list':'<path d="M6 4v5m-2-5v4c0 3 4 3 4 0V4M6 10v10m5-16v7h2V4c-1.4.5-2 2-2 3m2 4v9m4-13h4m-4 5h4m-4 5h4"/>',
+    'shapes':'<path d="m8 3 5 8H3z"/><rect x="3" y="14" width="8" height="7" rx="1.1"/><circle cx="17.4" cy="15.7" r="4.5"/>',
+    'palette':'<path d="M21 11.2c0 2.9-1.8 3.7-4.4 3.4-2.9-.5-4.3.5-3.4 2.7 1.4 2.7-.2 4.2-3.5 3.5C5.5 20 2.5 16.5 2.5 12c0-5.4 4.1-9 9.4-9 5.1 0 9.1 3.2 9.1 8.2z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="11.5" r="1.2"/><circle cx="9.7" cy="7.8" r="1.2"/><circle cx="14.2" cy="7.6" r="1.2"/><circle cx="17.6" cy="10.4" r="1.2"/></g>',
+    'sparkles':'<path d="m10 4 1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8zM19 2l.8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8z"/>',
+    'pages':'<rect x="6.5" y="3" width="13.5" height="16" rx="1.5"/><path d="M3 7v13a1.5 1.5 0 0 0 1.5 1.5H16"/>',
+    'check':'<path d="m4 12 5 5L20 6"/>','arrow-right':'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+    'plus':'<path d="M5 12h14M12 5v14"/>','minus':'<path d="M5 12h14"/>','x':'<path d="m6 6 12 12M18 6 6 18"/>'
+  };
+  window.icon = (name, size = 18) => '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(symbols[name] || '')+'</svg>';
+  document.querySelectorAll('[data-icon]').forEach(el => {
+    el.innerHTML = window.icon(el.dataset.icon, Number(el.dataset.size) || 18);
+  });
+
+  const scroller = document.getElementById('stage-scroll');
+  function fitPaper() {
+    const pad = getComputedStyle(scroller.firstElementChild);
+    const w = scroller.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    const h = scroller.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
+    scroller.style.setProperty('--base-paper-width', Math.max(100, Math.floor(Math.min(w, h * .8, 690)))+'px');
+  }
+  if (window.ResizeObserver) new ResizeObserver(fitPaper).observe(scroller); else window.addEventListener('resize', fitPaper);
+  fitPaper();
+
+  // A little sous-chef for the lesson's reading tip.
+  const ctx = document.getElementById('tomato').getContext('2d');
+  ctx.scale(2,2);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  function shape(path,fill,stroke='#543c28',width=1.8) {
+    const p = new Path2D(path);
+    if(fill){ ctx.fillStyle=fill; ctx.fill(p); }
+    if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=width; ctx.stroke(p); }
+  }
+  shape('M19 67c6 2 6 7 4 11l-7 1q-4 2 0 3l12-1q3-3 2-11m21-2 6 7 1 4 8 1q4 1 2 3l-13-1-9-12','#7f6437');
+  shape('M18 42C0 52 10 73 29 75c7 2 13 1 18-1 10 2 24-4 27-18 3-13-5-22-19-21-10-4-20 4-24 5z','#eb7754');
+  shape('M19 49q-7 12 1 17',null,'#ffb88b',2.7);
+  shape('M28 39c-3 0-6-3-6-6 5 0 9 1 13 4-1-3 1-8 5-10 1 3 2 8 1 10 4-5 9-4 13-5-1 5-6 9-12 10 0 3-1 7-4 10-2-3-3-6-3-9-4 4-11 5-16 4 3-4 5-6 9-8z','#788153');
+  shape('M26 30l2 6q10 5 25 0l3-8c8-2 10-12 4-15-3-2-6-1-8 1C49 4 36 5 32 13c-3-4-10-4-13 0-4 5-1 14 7 17z','#fff9de');
+  shape('M28 30q11 5 25 0m-23-7 2 6m10-9v7m6-5-1 5',null,'#705941',1.45);
+  shape('M34 55q0-3 1.6-3 1.5 0 1.5 3t-1.5 3q-1.6 0-1.6-3m15-1q0-3 1.6-3t1.5 3q0 3-1.5 3t-1.6-3','#493a28',null);
+  shape('M39 61q5 5 10-1',null,'#493a28',1.7);
+  shape('M25 58l-2 3m5-2-2 3m30-6-2 3m5-2-2 3',null,'#a64a35',1);
+  shape('M73 31l3-3m-4 9 5-1M9 34l-3-2',null,'#ab8138',1.6);
+})();
+
+/* Original screen-print illustrations. All measurements are in menu (720 × 900) units. */
+(() => {
+  "use strict";
+  const WIDTH = 720, HEIGHT = 900;
+  const templates = [
+    {id: "diner", name: "Classic Diner"},
+    {id: "taco", name: "Taco Cantina"},
+    {id: "pizza", name: "Pizza Parlour"}
+  ];
+  const palettes = {
+    tomato: {ink: "#ac3528", accent: "#ec9b50", light: "#ffdc99", paper: "#fff1d3"},
+    lagoon: {ink: "#155a62", accent: "#83b9ae", light: "#d4e7bb", paper: "#f5f1d7"},
+    plum: {ink: "#793a61", accent: "#d998a0", light: "#f9d7ae", paper: "#fff0db"},
+    forest: {ink: "#355943", accent: "#afbe77", light: "#efdb91", paper: "#fff0ce"}
+  };
+  const menus = {
+    diner: ["Sunny Side", "DINER", "tomato", "burger", ["Classic Burger", "$8"], ["Crinkle Fries", "$4"], ["Vanilla Shake", "$5"]],
+    taco: ["Taco Loco", "CANTINA", "forest", "taco", ["Crunchy Tacos", "$7"], ["Chips & Salsa", "$4"], ["Fresh Limeade", "$3"]],
+    pizza: ["Little Slice", "PIZZERIA", "plum", "pizza", ["Cheese Slice", "$4"], ["Garlic Knots", "$5"], ["Lemon Soda", "$3"]]
+  };
+  function defaultDesign(id = "diner") {
+    const template = Object.hasOwn(menus, id) ? id : "diner";
+    const [name, subtitle, palette, sticker, ...rows] = menus[template];
+    return {template, name, subtitle, palette, sticker, titleFont: "template", titleScale: 1, artX: 0, artY: 0,
+      items: rows.map(([name, price]) => ({name, price}))};
+  }
+  function path(ctx, d, fill, stroke, width = 3.3) {
+    const p = new Path2D(d);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(p); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(p); }
+  }
+  function ellipse(ctx, x, y, rx, ry, rotation, fill, stroke, width = 2) {
+    ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rotation, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
+  }
+  function spark(ctx, x, y, size, ink, angle = 0) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(size, size);
+    path(ctx, "M0 -1 Q.1 -.17 .68 0 Q.12 .14 0 1 Q-.12 .13 -.68 0 Q-.13 -.14 0 -1Z", ink);
+    ctx.restore();
+  }
+  function limbs(ctx, c) {
+    const {ink, paper, light, accent} = c;
+    // Rubber-hose arms with a waving three-fingered glove.
+    path(ctx, "M61 127 Q31 136 24 98 M255 120 Q287 113 301 85", null, ink, 11);
+    path(ctx, "M61 125 Q34 133 26 99 M254 118 Q286 111 298 86", null, light, 3);
+    path(ctx, "M13 105 Q5 107 8 101L23 96Q29 94 31 99Q32 103 27 105L17 108Z", paper, ink);
+    path(ctx, "M11 101Q7 96 5 90Q-9 84 -6 78Q-3 74 5 79Q-5 62 0 59Q5 55 13 70Q9 52 15 52Q20 51 24 68Q26 53 32 57Q36 60 31 76Q40 67 43 74Q46 81 35 88Q31 97 23 99Z", paper, ink);
+    path(ctx, "M12 83Q21 78 26 85 M16 72L19 78", null, ink, 2);
+    path(ctx, "M288 87L299 76Q303 73 307 78L309 82Q310 85 298 94Q295 97 291 94Z", paper, ink);
+    path(ctx, "M297 78Q288 72 288 67Q288 63 292 63L299 67Q297 53 300 48Q305 44 308 51L309 62Q317 42 322 46Q327 49 319 65Q332 54 336 59Q340 64 324 76Q315 86 307 84Z", paper, ink);
+    path(ctx, "M299 69Q306 66 311 72 M316 69L322 65", null, ink, 2);
+    // A bouncing walk, long socks and oversized lace-up shoes.
+    path(ctx, "M124 185 Q124 215 99 229 M204 185Q196 207 218 226", null, ink, 15);
+    path(ctx, "M122 190Q120 215 99 226 M201 191Q197 206 216 223", null, paper, 4);
+    path(ctx, "M104 215L115 224L102 237L88 227Z M204 219L217 210L229 223L217 234Z", light, ink, 3);
+    path(ctx, "M100 220L109 228 M209 220L218 215", null, ink, 2.5);
+    path(ctx, "M92 226Q94 221 100 225L108 232Q111 237 101 242L71 258Q55 264 45 256Q38 249 49 243Q58 237 69 236Q76 236 81 229Q86 223 92 226Z", ink, ink, 3);
+    path(ctx, "M44 250Q53 258 70 252L106 235Q109 239 103 244L73 260Q57 268 44 259Q41 255 44 250Z", paper, ink, 3);
+    path(ctx, "M77 234L83 239 M83 231L89 236 M89 228L94 233", null, paper, 2.5);
+    path(ctx, "M212 228Q208 222 218 219Q225 212 235 219L242 224Q247 227 261 225Q278 223 283 231Q289 240 273 246Q250 253 222 247Q213 245 213 240Z", ink, ink, 3);
+    path(ctx, "M214 239Q231 249 254 245Q272 244 284 236Q286 246 269 251Q247 257 218 249Q211 247 214 239Z", paper, ink, 3);
+    path(ctx, "M237 221L234 228 M243 224L240 231 M249 226L246 232", null, paper, 2.5);
+    ellipse(ctx, 261, 233, 10, 2.7, -.15, accent);
+  }
+  function face(ctx, c, x = 168, y = 73) {
+    const {ink, paper, accent} = c;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-.05);
+    ellipse(ctx, -21, -5, 7.7, 17, -.07, ink);
+    ellipse(ctx, 13, -7, 7.3, 17, -.07, ink);
+    ellipse(ctx, -19, -11, 2.4, 4.5, -.05, paper);
+    ellipse(ctx, 15, -13, 2.4, 4.5, -.05, paper);
+    path(ctx, "M-33 -27Q-23 -35 -15 -30 M4 -32Q13 -39 21 -34", null, ink, 3.5);
+    path(ctx, "M-22 15Q0 24 22 12Q14 38 -3 35Q-13 34 -22 15Z", ink, ink, 2);
+    path(ctx, "M-18 17Q1 24 17 16Q13 23 -1 24Q-12 23 -18 17Z", paper);
+    path(ctx, "M-7 32Q0 26 8 30Q3 35 -7 32Z", accent);
+    path(ctx, "M-28 16Q-26 12 -21 13 M19 10Q23 10 25 14", null, ink, 2);
+    for (const d of [-1,1]) {
+      for (let i = 0; i < 3; i++) {
+        path(ctx, `M${d * 34 + i * 4} ${10 - i}l-2 5`, null, ink, 1.7);
+      }
+    }
+    ctx.restore();
+  }
+  function burger(ctx, c) {
+    const {ink, accent, light, paper} = c;
+    limbs(ctx, c);
+    ctx.save(); ctx.translate(158, 117); ctx.rotate(-.065); ctx.translate(-158, -117);
+    // Bottom roll, charred patty, folded cheese, ruffled lettuce, tomato, toasted crown.
+    path(ctx, "M45 156C64 164 218 164 270 144Q279 176 258 188C219 207 102 211 66 194Q45 183 45 156Z", light, ink, 4.5);
+    path(ctx, "M51 173C90 194 215 191 268 167Q265 181 254 186C199 207 98 202 70 191Q57 186 51 173Z", accent);
+    path(ctx, "M63 182Q84 202 159 198 M215 193Q242 190 254 183", null, ink, 2);
+    for (let i=0; i<17; i++) {
+      const x = 69 + i*10.4, y=185+Math.sin(i/6)*6;
+      path(ctx,`M${x} ${y}l2.4 -1.3`,null,ink,1.4);
+    }
+    path(ctx, "M48 142Q41 137 48 131Q55 125 66 128Q99 123 118 127Q144 120 170 126Q196 117 213 122Q247 115 262 121Q273 121 277 131Q285 140 277 147Q284 155 275 161Q269 170 246 169Q216 182 182 177Q149 188 117 179Q97 184 74 175Q54 178 48 166Q35 162 42 153Q37 146 48 142Z", ink, ink, 3.5);
+    path(ctx, "M51 155Q57 150 61 156Q65 161 74 157 M87 165Q95 161 103 166 M132 166Q141 172 147 166 M178 170Q186 163 192 168 M226 159Q236 164 241 156 M255 151Q263 153 270 146", null, light, 2.8);
+    path(ctx, "M42 134L132 129L201 122L271 119L253 137L227 140L203 160Q201 164 196 161L164 142L112 145L87 160Q83 163 79 160Z", accent, ink, 3.8);
+    path(ctx, "M168 144L197 156L213 144 M50 136L78 142", null, paper, 2.5);
+    path(ctx, "M44 111Q52 105 65 110Q73 115 87 112L255 95Q273 95 277 107Q285 114 277 119Q291 130 280 132Q270 130 267 136Q263 146 254 138Q245 131 239 139Q231 153 223 140Q218 132 209 141Q200 152 192 143Q187 137 180 145Q172 154 165 146Q160 137 151 143Q140 158 132 148Q125 139 117 148Q107 157 98 146Q92 137 85 145Q77 152 70 143Q66 137 58 141Q51 146 49 138Q46 133 40 136Q31 141 33 131Q28 119 42 119Z", paper, ink, 3.8);
+    path(ctx,"M44 124Q51 118 57 124Q62 131 69 126 M88 128Q95 135 103 131 M141 133Q149 128 158 132 M177 130Q184 123 191 128 M215 125Q223 120 228 125 M250 120Q256 115 263 119",null,ink,2.1);
+    path(ctx, "M43 106C84 116 233 112 271 98L275 106Q275 117 240 121Q144 140 67 125Q40 122 43 106Z", accent, ink, 3.8);
+    path(ctx, "M39 102C42 62 78 27 130 14C192 -2 238 16 261 49Q275 69 278 92Q279 103 269 107C219 124 97 126 46 113Q37 111 39 102Z", light, ink, 4.6);
+    path(ctx, "M44 99Q66 51 110 34Q141 20 168 20C111 18 68 55 53 91Q49 99 44 99Z", paper);
+    path(ctx, "M251 44Q275 69 274 94Q276 101 265 104Q217 119 178 117Q232 108 252 90Q264 77 251 44Z", accent);
+    path(ctx, "M47 107Q89 118 123 117 M240 109Q261 106 268 101",null,ink,1.8);
+    const seeds = [[68,81,-.8],[78,68,-.7],[89,53,-.6],[110,43,-.4],[120,56,-.8],[99,74,-.7],[81,93,-.4],[129,32,-.4],[150,24,-.2],[173,26,.1],[194,22,.3],[210,30,.6],[230,41,.8],[245,58,.8],[256,75,1.1],[239,79,.7],[218,51,.8],[116,87,-.5],[67,99,-.2]];
+    for (const [x,y,a] of seeds) {
+      ctx.save(); ctx.translate(x,y); ctx.rotate(a);
+      path(ctx, "M-4 0Q-.5 -3 4 0Q1 3 -4 0Z", ink); ctx.restore();
+    }
+    face(ctx,c,167,70);
+    ctx.restore();
+  }
+  function taco(ctx, c) {
+    const {ink, paper, light, accent} = c;
+    limbs(ctx,c);
+    path(ctx, "M34 137Q25 118 41 111Q34 91 54 91Q45 69 67 68Q64 46 86 48Q87 27 108 32Q117 13 133 24Q145 4 162 17Q182 3 194 20Q210 10 225 29Q246 24 251 44Q271 39 271 61Q289 69 279 85Q299 97 287 110Q301 128 284 143Z", accent, ink, 4);
+    path(ctx,"M37 138Q36 124 50 119Q42 102 58 99Q51 84 69 80Q73 61 90 65Q97 43 117 48Q123 29 144 33Q158 17 171 31Q187 20 199 35Q218 25 227 46Q245 40 253 61Q273 59 269 83Q290 87 279 103Q291 117 281 132Z",paper,ink,3.7);
+    for (const [x,y] of [[69,73],[110,43],[170,24],[241,45],[275,84]]) {
+      ctx.save();ctx.translate(x,y);ctx.rotate(-.3);
+      path(ctx,"M-5 2L-4 -8Q0 -11 10 -6L9 4Z", ink);ctx.restore();
+    }
+    path(ctx,"M33 147C44 103 87 59 137 43C193 26 238 44 268 87Q284 110 286 132C287 167 259 183 218 190Q142 207 75 193Q23 181 33 147Z",light,ink,4.6);
+    path(ctx,"M42 166Q58 188 119 189Q205 194 260 166Q278 157 281 140C279 177 245 184 212 191Q155 202 99 195Q57 191 42 174Z",accent);
+    path(ctx,"M46 145Q62 104 93 82 M102 75L113 69 M246 173Q268 164 274 153",null,ink,2.3);
+    for(let i=0;i<72;i++){
+      const a=i*2.399, r=8*Math.sqrt(i+1);
+      const x=162+1.68*r*Math.cos(a), y=136+.70*r*Math.sin(a);
+      if (x>118 && x<200 && y<162) continue;
+      ellipse(ctx,x,y,2.1,1.3,a,c.ink);
+    }
+    face(ctx,c,164,118);
+  }
+  function pizza(ctx,c) {
+    const {ink,paper,light,accent}=c;
+    limbs(ctx,c);
+    path(ctx,"M208 122Q234 127 256 120 M145 171Q124 174 124 189 M179 190Q191 187 204 188",null,ink,11);
+    path(ctx,"M212 120Q234 125 254 118 M144 169Q123 172 122 188 M182 188Q195 185 203 186",null,light,3);
+    path(ctx,"M58 87Q139 38 239 27Q250 22 256 31Q261 37 254 49L185 202Q179 220 162 208L61 119Q40 99 58 87Z",accent,ink,4.5);
+    path(ctx,"M62 88Q147 41 246 33L185 181Q181 188 177 186L176 198Q171 208 165 193L158 185Q153 191 149 181L142 168L103 140Q98 137 95 143Q89 153 85 137L82 121Q57 107 54 94Z",light,ink,3.8);
+    for(const [x,y,r] of [[101,100,14],[136,66,10],[213,63,13],[192,146,9],[146,155,8],[231,41,6]]){
+      ellipse(ctx,x,y,r,r*.84,-.32,accent,ink,2.5);
+      path(ctx,`M${x-r*.54} ${y+2}q0 -6 5 -7`,null,ink,1.9);
+    }
+    path(ctx,"M46 85Q37 74 49 66Q124 17 233 7Q249 3 255 14Q262 26 250 32Q138 46 62 96Q52 101 46 85Z",accent,ink,4.5);
+    path(ctx,"M53 72Q120 28 229 14",null,paper,4);
+    path(ctx,"M63 80L67 75 M88 66L94 63 M119 50L125 48 M175 34L183 31 M220 22L226 21",null,ink,2.2);
+    face(ctx,c,159,107);
+  }
+  const artists={burger,taco,pizza};
+  function tracked(ctx, value, x, y, font, spacing, ink) {
+    ctx.font = font; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    const letters = Array.from(value);
+    const widths = letters.map(letter => ctx.measureText(letter).width);
+    let left = x - (widths.reduce((sum, w) => sum + w, 0) + Math.max(0, letters.length - 1) * spacing) / 2;
+    ctx.fillStyle = ink;
+    letters.forEach((letter, index) => {
+      ctx.fillText(letter, left, y); left += widths[index] + spacing;
+    });
+  }
+  function checks(ctx, y, h, c, theme) {
+    ctx.save(); ctx.translate(0,y); ctx.fillStyle = c.ink;
+    if (theme === "taco") {
+      for(let x=-30;x<WIDTH;x+=48) {
+        path(ctx,`M${x} 0l24 ${h}l24 -${h}h-9l-15 ${h*.65}l-15 -${h*.65}Z`,c.ink);
+      }
+    } else {
+      const cell = theme === "pizza" ? 20 : 24;
+      for(let i=-1;i<WIDTH/cell+1;i++) {
+        ctx.fillRect(i*cell, i%2 === 0 ? 0 : h/2, cell+.12, h/2+.1);
+      }
+    }
+    ctx.restore();
+  }
+  const titleFonts = {
+    serif: 'bold 128px Baskerville, "Times New Roman", serif',
+    sans: '900 119px "Arial Black", Arial, sans-serif',
+    slab: 'bold 118px "American Typewriter", "Courier New", monospace'
+  };
+  function title(ctx, design, theme, c) {
+    const word = String(design.name ?? "").trim();
+    const templateFont = theme === "pizza" ? 'bold italic 125px Georgia, serif' :
+      theme === "taco" ? 'bold 125px Georgia, serif' : 'bold italic 132px Georgia, serif';
+    const font = Object.hasOwn(titleFonts, design.titleFont) ? titleFonts[design.titleFont] : templateFont;
+    const scale = Number.isFinite(design.titleScale) ? Math.max(.65, Math.min(1, design.titleScale)) : 1;
+    ctx.save(); ctx.translate(360,183 - (1-scale)*35); ctx.rotate(-.035);
+    ctx.scale(scale,scale);
+    ctx.font = font; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    const letters = Array.from(word);
+    const sizes = letters.map(l => ctx.measureText(l).width + (l === " " ? 9 : 0));
+    const kern = theme === "taco" ? -2.8 : -5.5;
+    const run = Math.max(1, sizes.reduce((a,b) => a+b,0)+Math.max(0,letters.length-1)*kern);
+    // The shallow arch and close letterspacing evoke hand-set display lettering.
+    const shrink = Math.min(1, 610/run);
+    ctx.scale(shrink, Math.max(.64,shrink));
+    let pos = -run/2;
+    const positions = letters.map((letter,index) => {
+      const w = sizes[index], angle=(pos+w/2)/run;
+      const result={letter, x:pos+w/2, y:18*angle*angle, angle:angle*.09, w};
+      pos+=w+kern; return result;
+    });
+    for (const [dy,fill,outline,sw] of [[5,c.ink,c.ink,3.5],[1,c.ink,c.paper,2.8],[-1,c.ink,c.ink,1.7]]) {
+      for(const letter of positions){
+        ctx.save(); ctx.translate(letter.x, letter.y+dy); ctx.rotate(letter.angle);
+        ctx.fillStyle=fill; ctx.strokeStyle=outline; ctx.lineWidth=sw;
+        ctx.strokeText(letter.letter,-letter.w/2,0); ctx.fillText(letter.letter,-letter.w/2,0);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+  let paperGrain;
+  function texture(ctx) {
+    if (!paperGrain) {
+      paperGrain = document.createElement("canvas");
+      paperGrain.width=191; paperGrain.height=197;
+      const gc=paperGrain.getContext("2d");
+      let seed=1981;
+      const random=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
+      for(let i=0;i<1600;i++){
+        const x=random()*191, y=random()*197;
+        gc.fillStyle=random()>.38 ? "rgba(76,39,20,.055)" : "rgba(255,255,238,.24)";
+        gc.fillRect(x,y,random()*1.5+.35,random()*1.4+.35);
+      }
+    }
+    ctx.fillStyle=ctx.createPattern(paperGrain,"repeat");
+    ctx.fillRect(0,0,WIDTH,HEIGHT);
+  }
+  function row(ctx,item,y,c) {
+    const name=String(item.name??""), price=String(item.price??"");
+    ctx.font='bold 31px Georgia, serif';
+    const priceWidth=Math.min(145,ctx.measureText(price).width);
+    const maxName=530-priceWidth, textWidth=Math.min(maxName,ctx.measureText(name).width);
+    ctx.textAlign="left";ctx.fillStyle=c.ink;
+    ctx.fillText(name,65,y,maxName);
+    if (name && price) {
+      ctx.save();ctx.beginPath();
+      ctx.moveTo(65+textWidth+13,y-4);ctx.lineTo(655-priceWidth-12,y-4);
+      ctx.strokeStyle=c.ink;ctx.globalAlpha=.6;ctx.lineWidth=2.7;ctx.setLineDash([1,8]);ctx.stroke();
+      ctx.restore();
+    }
+    ctx.textAlign="right";ctx.fillText(price,655,y,145);
+  }
+  function draw(canvas, stored, options={}) {
+    const initial=defaultDesign(stored?.template);
+    const d={...initial,...stored};
+    const c=palettes[d.palette]||palettes.tomato;
+    const theme=initial.template, ctx=canvas.getContext("2d");
+    ctx.save(); ctx.setTransform(canvas.width/WIDTH,0,0,canvas.height/HEIGHT,0,0);
+    ctx.clearRect(0,0,WIDTH,HEIGHT);ctx.fillStyle=c.paper; ctx.fillRect(0,0,WIDTH,HEIGHT);
+    ctx.lineCap="round";ctx.lineJoin="round";
+    checks(ctx,0,36,c,theme);checks(ctx,864,36,c,theme);
+    ctx.strokeStyle=c.ink;ctx.lineWidth=2;
+    path(ctx,"M0 41H720 M0 859H720",null,c.ink,2.1);
+    const topLine={diner:"FRESH OFF THE GRILL",taco:"FRESH FROM THE GRIDDLE",pizza:"FRESH FROM THE OVEN"}[theme];
+    tracked(ctx,topLine,360,85,'bold 16px Arial, sans-serif',4,c.ink);
+    spark(ctx,185,79,6.5,c.ink);spark(ctx,535,79,6.5,c.ink);
+    title(ctx,d,theme,c);
+    const subtitle=String(d.subtitle??"").toUpperCase();
+    ctx.save();
+    ctx.font='bold 28px Arial, sans-serif';
+    const subWidth=ctx.measureText(subtitle).width+Math.max(0,Array.from(subtitle).length-1)*7;
+    const fit=Math.min(1,400/Math.max(1,subWidth));
+    const flank=Math.min(200,subWidth/2)+16;
+    ctx.translate(360,0);
+    if(theme==="taco"){
+      // A folded cantina banner with fishtail ends and printed fold lines.
+      const x=Math.max(78,flank+4);
+      for(const sign of [-1,1]){
+        ctx.save();ctx.scale(sign,1);
+        path(ctx,`M${x-14} 224l48 6 -12 15 12 16 -44 -6Z`,c.accent,c.ink,2.3);
+        path(ctx,`M${x-12} 247l4 8 6 -8Z`,c.ink,c.ink,2);
+        ctx.restore();
+      }
+      path(ctx,`M${-x} 219Q0 212 ${x} 219L${x-2} 251Q0 245 ${-x+2} 251Z`,c.ink,c.ink,2.4);
+    }else if(theme==="pizza"){
+      const x=Math.max(88,flank+8);
+      ctx.beginPath();ctx.roundRect(-x,213,2*x,43,21);
+      ctx.lineWidth=2.8;ctx.strokeStyle=c.ink;ctx.stroke();
+      ellipse(ctx,-x+12,234.5,2.5,2.5,0,c.ink);
+      ellipse(ctx,x-12,234.5,2.5,2.5,0,c.ink);
+    }else if(flank<232){
+      path(ctx,`M${-flank-55} 237H${-flank} M${flank} 237h55`,null,c.ink,2.4);
+    }
+    ctx.scale(fit,1);
+    tracked(ctx,subtitle,0,theme==="diner"?247:244,'bold 28px Arial, sans-serif',7,theme==="taco"?c.paper:c.ink);
+    ctx.restore();
+    // Keep the two side stamps on the page as the learner moves the illustration.
+    ctx.save();ctx.translate(96,414);ctx.rotate(-.085);
+    tracked(ctx,"EST.",0,0,'bold italic 22px Georgia, serif',1,c.ink);
+    path(ctx,"M-23 8Q-1 4 19 8",null,c.ink,1.8);
+    ctx.restore();
+    ctx.save();ctx.translate(627,414);ctx.rotate(.07);
+    tracked(ctx,"2026",0,0,'bold italic 22px Georgia, serif',1,c.ink);
+    path(ctx,"M-25 8Q-5 4 23 8",null,c.ink,1.8);
+    ctx.restore();
+    spark(ctx,155,331,16,c.ink,.18);spark(ctx,564,484,17,c.ink,.15);
+    spark(ctx,142,353,6,c.ink);spark(ctx,583,470,6,c.ink);
+    const dx=Number(d.artX)||0,dy=Number(d.artY)||0;
+    if(Object.hasOwn(artists,d.sticker)) {
+      ctx.save();ctx.translate(176+dx,280+dy);ctx.scale(1.1,1.1);
+      artists[d.sticker](ctx,c);ctx.restore();
+    }
+    const menuCaption={diner:"ON THE MENU",taco:"CANTINA MENU",pizza:"PIZZERIA MENU"}[theme];
+    if(theme==="taco"){
+      tracked(ctx,menuCaption,177,622,'bold 20px Arial, sans-serif',4,c.ink);
+      path(ctx,"M308 611H655 M308 617H655",null,c.ink,2);
+    }else{
+      tracked(ctx,menuCaption,360,622,'bold 20px Arial, sans-serif',4,c.ink);
+      path(ctx,"M65 614H214 M506 614H655",null,c.ink,2.7);
+      spark(ctx,227,614,6,c.ink);spark(ctx,493,614,6,c.ink);
+    }
+    const items=Array.isArray(d.items)?d.items:initial.items;
+    const spacing=Math.min(52,150/Math.max(1,items.length));
+    items.forEach((item,i)=>row(ctx,item||{},674+i*spacing,c));
+    path(ctx,"M65 804H655",null,c.ink,1.8);
+    const tagline={diner:"MADE FRESH  •  SERVED HAPPY",taco:"FRESH TACOS  •  HAPPY TABLES",pizza:"HAND TOSSED  •  OVEN BAKED"}[theme];
+    tracked(ctx,tagline,360,835,'bold 15px Arial, sans-serif',2.6,c.ink);
+    if(options.texture!==false)texture(ctx);
+    ctx.restore();
+    return {name:{x:42,y:99,w:636,h:156},items:{x:53,y:638,w:614,h:155},art:{x:166+dx,y:279+dy,w:388,h:294}};
+  }
+  window.MenuArt={draw,templates,defaultDesign};
+})();
+
+(() => {
+  'use strict';
+
+  const el = id => document.getElementById(id);
+  const art = window.MenuArt;
+  const storageKey = 'design-club.practice.v1';
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
+  const icon = (name, size = 18) => window.icon?.(name, size) || '';
+  const same = (first, second) => JSON.stringify(first) === JSON.stringify(second);
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+  const steps = [
+    {name:'Choose a template', tool:'templates', copy:'Pick a starting look for your restaurant. You can change it as you go.', action:'Browse templates', success:'Your starting layout is ready.'},
+    {name:'Name your restaurant', tool:'text', copy:'Click the big title on your menu and type your restaurant’s name.', action:'Open Text', success:'Your restaurant has its own name.'},
+    {name:'Write your menu', tool:'menu', copy:'What is your signature dish? Change at least one dish or price on the menu.', action:'Edit menu items', success:'Your guests have something to order.'},
+    {name:'Add a graphic', tool:'elements', copy:'Pick a food graphic. Drag it on the menu to find a spot you like.', action:'Explore graphics', success:'Your illustration is in place.'},
+    {name:'Download your menu', tool:null, copy:'Ready for guests? Download a PNG to save a picture you can print.', action:'Download PNG', success:'Your menu is ready for opening day.'}
+  ];
+  const toolTitles = {templates:'Templates', text:'Text', menu:'Menu items', elements:'Graphics', colors:'Colors'};
+  const palettes = [
+    {id:'tomato', name:'Tomato', colors:['#af3426','#f0ba6e','#fff0cb']},
+    {id:'lagoon', name:'Lagoon', colors:['#195e68','#96c9c5','#f0f1dc']},
+    {id:'plum', name:'Plum', colors:['#66394d','#dfa2a6','#fbecd9']},
+    {id:'forest', name:'Forest', colors:['#34533c','#b5bb79','#f4efcf']}
+  ];
+  const graphics = [{id:'burger', name:'Burger'}, {id:'taco', name:'Taco'}, {id:'pizza', name:'Pizza'}];
+  const fresh = () => ({design:art.defaultDesign('diner'), chosen:false, placed:false, downloaded:false, current:0});
+
+  const validPrice = value => /^\$?\s*\d{1,3}(?:\.\d{1,2})?$/.test(String(value).trim());
+
+  function load() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey));
+      const d = saved?.design;
+      if (!d || !art.templates.some(t => t.id === d.template) || typeof d.name !== 'string' ||
+        !d.name.trim() || !Array.isArray(d.items) || d.items.length !== 3 ||
+        d.items.some(item => typeof item?.name !== 'string' || !item.name.trim() || !validPrice(item.price)) ||
+        !palettes.some(p => p.id === d.palette) || !graphics.some(g => g.id === d.sticker) ||
+        !Number.isFinite(d.artX) || !Number.isFinite(d.artY)) return fresh();
+      return {design:d, chosen:!!saved.chosen, placed:!!saved.placed, downloaded:!!saved.downloaded, current:clamp(Math.trunc(Number(saved.current)) || 0, 0, 4)};
+    } catch { return fresh(); }
+  }
+
+  let state = load();
+  let tool = null;
+  let regions = {};
+  let drag = null;
+  let lastInput = null;
+  let focusBeforePanel = null;
+  let toastTimer = 0;
+  let zoom = 1;
+  let downloading = false;
+  const previous = [];
+  const future = [];
+  const canvas = el('poster');
+  canvas.style.touchAction = 'none';
+  const body = el('panel-body');
+  const modal = el('modal');
+  const selection = document.createElement('div');
+  selection.id = 'selection-box';
+  selection.hidden = true;
+  selection.setAttribute('aria-hidden','true');
+  selection.style.pointerEvents = 'none';
+  el('stage').append(selection);
+  let selectedRegion = null;
+
+  function progress() {
+    const d = state.design;
+    const base = art.defaultDesign(d.template);
+    const dishesChanged = d.items.some((item, i) =>
+      item.name.trim().toLowerCase() !== base.items[i].name.trim().toLowerCase() ||
+      Number(String(item.price).replace('$','')) !== Number(String(base.items[i].price).replace('$','')));
+    return [state.chosen, d.name.trim().toLowerCase() !== base.name.trim().toLowerCase(), dishesChanged, state.placed, state.downloaded];
+  }
+
+  function save() {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(state));
+      el('save-state').innerHTML = icon('cloud-check',14) + 'Saved in this tab';
+    } catch {
+      el('save-state').textContent = 'Download to keep a copy';
+    }
+  }
+
+  function toast(message) {
+    const node = el('toast');
+    node.textContent = message;
+    node.hidden = false;
+    node.classList.add('visible', 'show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { node.hidden = true; node.classList.remove('visible', 'show'); }, 2800);
+  }
+
+  function remember(before) {
+    previous.push(before);
+    if (previous.length > 70) previous.shift();
+    future.length = 0;
+  }
+
+  function change(action, input = null) {
+    const before = clone(state);
+    action();
+    if (same(before,state)) return;
+    if (!input || input !== lastInput) remember(before);
+    lastInput = input;
+    if (!same(before.design, state.design)) state.downloaded = false;
+    refresh();
+  }
+
+  function gotoHistory(source, destination) {
+    if (!source.length) return;
+    lastInput = null;
+    destination.push(clone(state));
+    state = source.pop();
+    if (tool) drawPanel();
+    refresh();
+  }
+
+  function drawPoster() {
+    regions = art.draw(canvas, state.design) || {};
+    showSelection();
+    canvas.setAttribute('aria-label', state.design.name + ' ' + state.design.subtitle + ' menu. ' +
+      state.design.items.map(item => item.name + ', ' + item.price).join('. ') +
+      '. Open Text or Menu items to edit. With Graphics open, arrow keys move the illustration.');
+  }
+
+  function showSelection() {
+    const box = selectedRegion && regions[selectedRegion];
+    selection.hidden = !box;
+    if (!box) return;
+    Object.assign(selection.style, {
+      left:(box.x / 720 * 100) + '%', top:(box.y / 900 * 100) + '%',
+      width:(box.w / 720 * 100) + '%', height:(box.h / 900 * 100) + '%'
+    });
+  }
+
+  function updateCoach() {
+    const done = progress();
+    const index = state.current;
+    const step = steps[index];
+    const completed = done.filter(Boolean).length;
+    const firstPending = done.indexOf(false);
+    el('step-count').textContent = completed + ' of 5';
+    el('progress-fill').style.width = (completed * 20) + '%';
+    const stepList = el('step-list');
+    const coach = el('coach-block');
+    const heldFocus = coach.contains(document.activeElement) ? document.activeElement : null;
+    coach.remove();
+    stepList.innerHTML = steps.map((s, i) => {
+      const current = index === i;
+      const disabled = firstPending !== -1 && firstPending < i && !done[i];
+      return '<div class="step-item ' + (current ? 'current' : '') + (done[i] ? ' complete' : '') + '"><button type="button" class="step-row ' + (current?'current ':'') + (done[i]?'complete ':'') +
+        (!current && !done[i]?'upcoming':'') + '" data-step="' + i + '"' +
+        (current?' aria-current="step"':'') + (disabled?' disabled':'') + '><span class="step-number">' +
+        (done[i]?icon('check',14):i+1) + '</span><span class="step-name">' + s.name + '</span></button></div>';
+    }).join('');
+    stepList.children[index].append(coach);
+    if (heldFocus) heldFocus.focus({preventScroll:true});
+    const badge = el('coach-label');
+    if (badge) badge.textContent = 'Step ' + (index + 1) + ' of 5';
+    el('coach-title').textContent = step.name;
+    el('coach-copy').textContent = done[index] ? step.success : step.copy;
+    const label = done[index] ? index === 4 ? 'See your finished menu' : 'Continue' : step.action;
+    el('coach-action').innerHTML = escape(label) + icon(index === 4 && !done[index] ? 'download' : 'arrow-right',16);
+    el('undo').disabled = previous.length === 0;
+    el('redo').disabled = future.length === 0;
+    const next = body.querySelector('[data-panel-next]');
+    if (next) next.hidden = tool !== step.tool || !done[index] || !!body.querySelector('[aria-invalid="true"]');
+    document.body.dataset.step = index + 1;
+    document.querySelectorAll('[data-tool]').forEach(button => {
+      const active = button.dataset.tool === tool;
+      button.classList.toggle('active', active);
+      button.classList.toggle('selected', active);
+      button.setAttribute('aria-expanded', String(active));
+    });
+    const meta = el('step-meta');
+    if (meta) meta.textContent = 'Step ' + (index + 1) + ' of 5';
+  }
+
+  function refresh() {
+    drawPoster();
+    updateCoach();
+    save();
+  }
+
+  function closePanel(returnFocus = true, keepSelection = false) {
+    if (!tool) return;
+    tool = null;
+    if (!keepSelection) selectedRegion = null;
+    showSelection();
+    lastInput = null;
+    el('tool-panel').hidden = true;
+    body.replaceChildren();
+    document.body.classList.remove('panel-open');
+    document.body.removeAttribute('data-active-tool');
+    document.body.removeAttribute('data-panel-origin');
+    updateCoach();
+    if (returnFocus) (focusBeforePanel?.isConnected ? focusBeforePanel : el('coach-action')).focus();
+  }
+
+  function openPanel(id, origin = 'tool') {
+    if (!toolTitles[id]) return;
+    if (!tool) focusBeforePanel = document.activeElement;
+    lastInput = null;
+    tool = id;
+    selectedRegion = {text:'name',menu:'items',elements:'art'}[id] || null;
+    showSelection();
+    document.body.dataset.panelOrigin = origin;
+    el('tool-panel').hidden = false;
+    document.body.classList.add('panel-open');
+    document.body.dataset.activeTool = tool;
+    drawPanel();
+    updateCoach();
+    el('panel-title').setAttribute('tabindex','-1');
+    if (origin !== 'canvas') el('panel-title').focus({preventScroll:true});
+    if (innerWidth <= 720) el('tool-panel').scrollIntoView({block:'nearest'});
+  }
+
+  const nextButton = () => '<button class="panel-primary panel-next" type="button" data-panel-next hidden>Continue lesson ' + icon('arrow-right',16) + '</button>';
+  const field = (label, attrs, val, hint = '') => '<label class="field-label">' + label + '<input class="field-input" ' + attrs + ' value="' + escape(val) + '">' + (hint ? '<small>'+hint+'</small>' : '') + '</label>';
+  function drawPanel() {
+    const d = state.design;
+    const base = art.defaultDesign(d.template);
+    el('panel-title').textContent = toolTitles[tool];
+    if (tool === 'templates') {
+      body.innerHTML = '<p class="panel-copy">Choose a look for your restaurant.</p><div class="template-grid">' +
+        art.templates.map(t => '<button class="template-option '+(t.id === d.template?'selected':'')+'" type="button" data-template="'+escape(t.id)+'" aria-pressed="'+(t.id === d.template)+'"><canvas width="216" height="270" aria-hidden="true"></canvas><span>'+escape(t.name)+'</span></button>').join('') +
+        '</div>' + nextButton();
+      body.querySelectorAll('[data-template]').forEach(card => art.draw(card.querySelector('canvas'),art.defaultDesign(card.dataset.template)));
+    } else if (tool === 'text') {
+      body.innerHTML = '<p class="panel-copy">Give the big title on your menu a name of your own.</p>' +
+        field('Restaurant name', 'data-field="name" maxlength="36" autocomplete="off" required', d.name) +
+        field('Second line', 'data-field="subtitle" maxlength="24" autocomplete="off"', d.subtitle) +
+        '<label class="field-label">Title font<select class="field-input" data-field="titleFont">' +
+          [['template','Template font'],['serif','Classic serif'],['sans','Modern sans'],['slab','Slab serif']].map(([value,label])=>
+            '<option value="'+value+'"'+((d.titleFont || 'template')===value?' selected':'')+'>'+label+'</option>').join('') +
+          '</select></label>' +
+        '<label class="field-label size-label">Title size <output id="title-size-value">'+Math.round((d.titleScale || 1)*100)+'%</output>' +
+          '<input class="size-slider" data-field="titleScale" type="range" min="65" max="100" step="1" value="'+Math.round((d.titleScale || 1)*100)+'"></label>' +
+        '<p class="panel-hint" data-validation>Try a name like Lemon Moon or Pickle Palace.</p>' + nextButton();
+    } else if (tool === 'menu') {
+      body.innerHTML = '<p class="panel-copy">Give a dish your own twist, or set a new price.</p>' +
+        d.items.map((item,i) => '<fieldset class="dish-fieldset"><legend>Dish '+(i+1)+'</legend><div class="dish-fields">' +
+          field('Dish name', 'data-dish="'+i+'" data-field="dish" maxlength="38" autocomplete="off" required', item.name) +
+          field('Price ($)', 'data-dish="'+i+'" data-field="price" inputmode="decimal" maxlength="7" autocomplete="off" required', String(item.price).replace('$','')) + '</div></fieldset>').join('') +
+        '<p class="panel-hint" data-validation>Prices can be whole dollars or include cents.</p>' + nextButton();
+    } else if (tool === 'elements') {
+      body.innerHTML = '<p class="panel-copy">Pick a graphic for your menu, then drag it into place.</p><div class="graphic-grid">'+
+        graphics.map(g => '<button type="button" class="graphic-option '+(g.id===d.sticker?'selected':'')+'" data-graphic="'+g.id+'" aria-pressed="'+(g.id===d.sticker)+'"><canvas width="150" height="108" aria-hidden="true"></canvas><span>'+g.name+'</span></button>').join('') +
+        '</div><button class="graphic-move" type="button" data-move-graphic>Move on menu</button><p class="panel-hint">Drag the graphic, or move it with the arrow keys.</p>' + nextButton();
+      body.querySelectorAll('[data-graphic]').forEach(card => {
+        const big = document.createElement('canvas');
+        big.width = 360; big.height = 450;
+        const boxes = art.draw(big,{...base, sticker:card.dataset.graphic, artX:0, artY:0});
+        const b = boxes?.art;
+        if (!b) return;
+        const small = card.querySelector('canvas');
+        const ctx = small.getContext('2d');
+        const ratio = Math.min(small.width/b.w,small.height/b.h);
+        ctx.drawImage(big,b.x/2,b.y/2,b.w/2,b.h/2,(small.width-b.w*ratio)/2,(small.height-b.h*ratio)/2,b.w*ratio,b.h*ratio);
+      });
+    } else if (tool === 'colors') {
+      body.innerHTML = '<p class="panel-copy">Try a set of colors for your menu.</p><div class="palette-list">' +
+        palettes.map(p => '<button type="button" class="palette-option '+(p.id===d.palette?'selected':'')+'" data-palette="'+p.id+'" aria-pressed="'+(p.id===d.palette)+'"><span class="swatches" aria-hidden="true">'+p.colors.map(c => '<i style="background:'+c+'"></i>').join('')+'</span><span>'+p.name+'</span></button>').join('') + '</div>';
+    }
+  }
+
+  function chooseTemplate(id) {
+    if (!art.templates.some(t => t.id === id)) return;
+    change(() => {
+      const old = state.design;
+      if (id !== old.template) {
+        const prev = art.defaultDesign(old.template);
+        const next = art.defaultDesign(id);
+        ['name','subtitle','palette','titleFont','titleScale'].forEach(key => { if (old[key] !== prev[key]) next[key] = old[key]; });
+        next.items.forEach((item,i) => {
+          for (const k of ['name','price']) if (old.items[i][k] !== prev.items[i][k]) item[k] = old.items[i][k];
+        });
+        if (state.placed) Object.assign(next,{sticker:old.sticker, artX:old.artX, artY:old.artY});
+        state.design = next;
+      }
+      state.chosen = true;
+    });
+    drawPanel();
+    updateCoach();
+    body.querySelector('[data-template="'+id+'"]')?.focus({preventScroll:true});
+  }
+
+  function validPanel() {
+    const invalid = body.querySelector('[aria-invalid="true"]');
+    if (!invalid) return true;
+    invalid.reportValidity();
+    invalid.focus();
+    return false;
+  }
+
+  function go(index) {
+    if (!validPanel()) return;
+    closePanel(false);
+    selectedRegion = null;
+    showSelection();
+    state.current = index;
+    lastInput = null;
+    updateCoach();
+    save();
+    el('coach-action').focus({preventScroll:true});
+    if (innerWidth <= 720) el('coach-block').scrollIntoView({block:'nearest'});
+  }
+
+  function coachAction() {
+    if (!validPanel()) return;
+    if (progress()[state.current]) {
+      if (state.current === 4) showFinished();
+      else go(state.current + 1);
+      return;
+    }
+    if (state.current === 4) {
+      const missing = progress().slice(0,4).indexOf(false);
+      if (missing >= 0) {
+        go(missing);
+        toast('Finish this step before the final download.');
+      } else download();
+    }
+    else openPanel(steps[state.current].tool);
+  }
+
+  function updateField(input) {
+    const key = input.dataset.field;
+    if (key === 'titleFont' || key === 'titleScale') {
+      change(()=>{
+        state.design[key] = key === 'titleFont' ? input.value : Number(input.value) / 100;
+      },input);
+      if (key === 'titleScale') el('title-size-value').textContent = Math.round(state.design.titleScale*100) + '%';
+      return;
+    }
+    const trimmed = input.value.trim();
+    let message = '';
+    if ((key === 'name' || key === 'dish') && !trimmed) message = 'Type a name to put on your menu.';
+    if (key === 'price' && !validPrice(trimmed)) message = 'Use a price from 0 to 999.99, like 6.50.';
+    input.setCustomValidity(message);
+    input.setAttribute('aria-invalid',String(Boolean(message)));
+    const hint = body.querySelector('[data-validation]');
+    if (hint) hint.textContent = message || (tool === 'menu' ? 'Prices can be whole dollars or include cents.' : 'Your words appear on the menu as you type.');
+    if (message) { updateCoach(); return; }
+    change(() => {
+      if (key === 'name' || key === 'subtitle') state.design[key] = trimmed;
+      else {
+        const item = state.design.items[Number(input.dataset.dish)];
+        if (key === 'price') item.price = '$' + Number(trimmed.replace('$','')).toFixed(2);
+        else item.name = trimmed;
+      }
+    },input);
+    updateCoach();
+  }
+
+  function showDialog(markup, label) {
+    const inner = el('modal-content');
+    inner.innerHTML = '<button type="button" class="dialog-close" data-dialog-close aria-label="Close">'+icon('x',20)+'</button>'+markup;
+    modal.setAttribute('aria-label', label);
+    if (!modal.open) modal.showModal();
+  }
+  function guideSteps() {
+    return '<ol class="guide-list">' + steps.map(step =>
+      '<li><strong>'+escape(step.name)+'</strong><p>'+escape(step.copy)+'</p></li>').join('') + '</ol>';
+  }
+  function showGuide() {
+    const done = progress();
+    const next = done.indexOf(false);
+    const jump = '<details class="guide-jump"><summary>Go to a lesson step</summary><div class="guide-step-links">'+
+      steps.map((s,i)=>'<button type="button" data-jump="'+i+'"'+(i!==state.current && !done[i] && next!==i?' disabled':'')+'>'+(i+1)+'. '+s.name+'</button>').join('')+'</div></details>';
+    showDialog('<h2 class="dialog-title">Lesson guide</h2><p class="dialog-copy">Choose a template, then use Continue lesson as you finish each step. Your edits stay in this tab.</p>'+jump+guideSteps()+'<div class="dialog-actions"><button class="panel-primary" type="button" data-dialog-close>Back to my menu '+icon('arrow-right',16)+'</button></div>', 'Lesson guide');
+  }
+  function showFinished() {
+    showDialog('<h2 class="dialog-title">Your menu is ready!</h2><p class="dialog-copy">You designed a menu for <strong>'+escape(state.design.name)+'</strong>. Look in your downloads for the picture you can print.</p><div class="dialog-actions"><button class="panel-primary" data-dialog-close type="button">Keep creating '+icon('arrow-right',16)+'</button><button class="dialog-secondary" type="button" data-restart>Start a new menu</button></div>','Your menu is ready');
+  }
+
+  async function download() {
+    if (downloading || !validPanel()) return;
+    downloading = true;
+    const exported = clone(state.design);
+    try {
+      const image = document.createElement('canvas');
+      image.width = 2160; image.height = 2700;
+      art.draw(image,exported);
+      const blob = await new Promise(resolve=>image.toBlob(resolve,'image/png'));
+      if (!blob) throw new Error('Missing image');
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const filename = exported.name.replace(/[^\p{L}\p{N}-]+/gu,'-').replace(/^-|-$/g,'') || 'restaurant';
+      link.download = filename + '-menu.png';
+      link.href = url;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      if (same(exported,state.design) && progress().slice(0,4).every(Boolean) ) {
+        state.current = 4;
+        state.downloaded = true;
+        updateCoach(); save(); showFinished();
+      } else toast('Menu downloaded as a PNG.');
+    } catch {
+      toast('Couldn’t save the picture. Try Download again.');
+    } finally { downloading = false; }
+  }
+
+  const pointAt = event => {
+    const r = canvas.getBoundingClientRect();
+    return {x:(event.clientX - r.left) * 720 / r.width, y:(event.clientY - r.top) * 900 / r.height};
+  };
+  const inside = (p, b) => b && p.x >= b.x && p.y >= b.y && p.x <= b.x + b.w && p.y <= b.y + b.h;
+  function targetAt(p) {
+    if (inside(p,regions.art)) return 'elements';
+    if (inside(p,regions.name)) return 'text';
+    if (inside(p,regions.items)) return 'menu';
+    return null;
+  }
+  canvas.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    const start = pointAt(e);
+    const target = targetAt(start);
+    if (!target) return;
+    canvas.focus({preventScroll:true});
+    drag = {id:e.pointerId, start, target, moved:false, before:clone(state)};
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) {
+      const target = targetAt(pointAt(e));
+      canvas.style.cursor = target === 'elements' ? 'grab' : target ? 'text' : 'default';
+      return;
+    }
+    if (drag.id !== e.pointerId || drag.target !== 'elements') return;
+    const p = pointAt(e);
+    const dx = p.x - drag.start.x;
+    const dy = p.y - drag.start.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    drag.moved = true;
+    canvas.classList.add('dragging');
+    canvas.style.cursor = 'grabbing';
+    state.design.artX = clamp(Math.round(drag.before.design.artX + dx), -113, 113);
+    state.design.artY = clamp(Math.round(drag.before.design.artY + dy), -55, 55);
+    drawPoster();
+  });
+  function endDrag(event, cancel) {
+    if (!drag || drag.id !== event.pointerId) return;
+    const action = drag;
+    drag = null;
+    canvas.classList.remove('dragging');
+    canvas.style.cursor = 'default';
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    if (cancel) {
+      if (action.moved) { state = action.before; drawPoster(); }
+    } else if (action.moved) {
+      if (same(action.before.design,state.design)) return;
+      remember(action.before);
+      lastInput = null;
+      state.placed = true;
+      state.downloaded = false;
+      refresh();
+    } else openPanel(action.target, 'canvas');
+  }
+  canvas.addEventListener('pointerup',e=>endDrag(e,false));
+  canvas.addEventListener('pointercancel',e=>endDrag(e,true));
+  canvas.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openPanel(steps[state.current].tool || 'elements');
+      return;
+    }
+    const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if (!delta || (selectedRegion !== 'art' && state.current !== 3)) return;
+    e.preventDefault();
+    change(()=>{
+      const distance = e.shiftKey ? 12 : 4;
+      const d = state.design;
+      d.artX = clamp(d.artX + delta[0] * distance,-113,113);
+      d.artY = clamp(d.artY + delta[1] * distance,-55,55);
+      state.placed = true;
+    });
+  });
+
+  function setZoom(next) {
+    zoom = clamp(next,.5,2);
+    el('stage').style.setProperty('--zoom',String(zoom));
+    el('zoom-value').textContent = Math.round(zoom * 100) + '%';
+    el('zoom-in').disabled = zoom >= 2;
+    el('zoom-out').disabled = zoom <= .5;
+  }
+  el('zoom-in').addEventListener('click',()=>setZoom(zoom+.25));
+  el('zoom-out').addEventListener('click',()=>setZoom(zoom-.25));
+  el('undo').addEventListener('click',()=>gotoHistory(previous,future));
+  el('redo').addEventListener('click',()=>gotoHistory(future,previous));
+  el('guide').addEventListener('click',showGuide);
+  el('download').addEventListener('click',download);
+  el('coach-action').addEventListener('click',coachAction);
+  el('close-panel').addEventListener('click',()=>closePanel());
+  el('step-list').addEventListener('click',e=>{
+    const button = e.target.closest('button[data-step]');
+    if (button && !button.disabled && Number(button.dataset.step) !== state.current) go(Number(button.dataset.step));
+  });
+  document.querySelectorAll('[data-tool]').forEach(button=>{
+    button.setAttribute('aria-controls','tool-panel');
+    button.addEventListener('click',()=>{
+      if (button.dataset.tool === tool) closePanel();
+      else openPanel(button.dataset.tool);
+    });
+  });
+  body.addEventListener('click',e=>{
+    const button = e.target.closest('button');
+    if (!button) return;
+    if (button.matches('[data-move-graphic]')) {
+      closePanel(false,true);
+      canvas.focus({preventScroll:true});
+      toast('Drag the graphic or use the arrow keys.');
+      return;
+    }
+    if (button.matches('[data-panel-next]')) { coachAction(); return; }
+    if (button.dataset.template) { chooseTemplate(button.dataset.template); return; }
+    if (button.dataset.graphic) {
+      change(()=>{
+        state.design.sticker = button.dataset.graphic;
+        state.placed = true;
+      });
+    } else if (button.dataset.palette) {
+      change(()=>{ state.design.palette = button.dataset.palette; });
+    } else return;
+    button.parentElement.querySelectorAll('button').forEach(other=>{
+      other.classList.toggle('selected',other === button);
+      other.setAttribute('aria-pressed',String(other === button));
+    });
+  });
+  body.addEventListener('input',e=>{ if (e.target.dataset.field) updateField(e.target); });
+  body.addEventListener('focusout', e=>{
+    if (e.target.dataset.field === 'price' && e.target.validity.valid) {
+      e.target.value = String(state.design.items[Number(e.target.dataset.dish)].price).replace('$','');
+    }
+    lastInput = null;
+  });
+  modal.addEventListener('click', e=>{
+    if (e.target.closest('[data-restart]')) {
+      showDialog('<h2 class="dialog-title">Start a new menu?</h2><p class="dialog-copy">The menu in this tab will be replaced with a fresh menu. Your downloaded picture stays in Downloads.</p><div class="dialog-actions"><button class="panel-primary" type="button" data-confirm-restart>Start new menu</button><button class="dialog-secondary" type="button" data-keep-menu>Keep this menu</button></div>','Start a new menu?');
+    } else if (e.target.closest('[data-keep-menu]')) {
+      showFinished();
+    } else if (e.target.closest('[data-confirm-restart]')) {
+      modal.close();
+      closePanel(false);
+      remember(clone(state));
+      state = fresh();
+      selectedRegion = null;
+      lastInput = null;
+      setZoom(1); refresh();
+      el('coach-action').focus({preventScroll:true});
+      toast('Your new menu is ready to design.');
+    } else if (e.target.closest('[data-jump]')) {
+      const jump = Number(e.target.closest('[data-jump]').dataset.jump);
+      modal.close();
+      go(jump);
+    } else if (e.target.closest('[data-dialog-close]') || e.target === modal) modal.close();
+  });
+  document.addEventListener('keydown',e=>{
+    if (modal.open) return;
+    if (e.key === 'Escape' && tool) { e.preventDefault(); closePanel(); return; }
+    if (!(e.metaKey || e.ctrlKey) || e.altKey || e.target.matches('input, textarea, [contenteditable="true"]')) return;
+    if (e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      if (e.shiftKey) gotoHistory(future,previous); else gotoHistory(previous,future);
+    } else if (e.key.toLowerCase() === 'y') { e.preventDefault(); gotoHistory(future,previous); }
+  });
+
+  setZoom(1);
+  refresh();
+})();
+
+}</script>
+</body>
+</html>
