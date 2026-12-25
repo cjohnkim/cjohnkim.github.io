@@ -1,9 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words, words, words. — Chul-Ho Kim</title>
+<meta name="description" content="Chul-Ho Kim. Take two lines of Hamlet into Plainstage, listen to Garden bells in Memos, or watch Breath.">
+<link rel="canonical" href="https://cjohnkim.com/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
+<link rel="alternate" type="application/json" href="/works.json" title="Works and actions">
+<meta property="og:title" content="Words, words, words. — Chul-Ho Kim">
+<meta property="og:description" content="Plainstage, Memos for Mac and Breath.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cjohnkim.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://cjohnkim.com/","name":"Words, words, words.","inLanguage":"en","creator":{"@type":"Person","name":"Chul-Ho Kim","url":"https://cjohnkim.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Plainstage","url":"https://cjohnkim.com/#plainstage","description":"A plain-text playwriting editor. Prepare a scene for a writer to review and import as a new play.","operatingSystem":"Web browser","applicationCategory":"ProductivityApplication","subjectOf":{"@type":"DigitalDocument","name":"William Shakespeare, Hamlet, Act II, scene ii","url":"https://cjohnkim.com/plainstage/hamlet.json"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Memos for Mac","url":"https://cjohnkim.com/memos/","description":"Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.","operatingSystem":"macOS 13+","applicationCategory":"MultimediaApplication"}},{"@type":"ListItem","position":3,"item":{"@type":"Movie","name":"Breath","url":"https://cjohnkim.com/jin/","description":"Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A film in still images, captions and sound about their daughter Jin.","duration":"PT19M50S","hasPart":{"@type":"Clip","name":"Breath — Opening","url":"https://cjohnkim.com/jin/opening/","duration":"PT1M53.1S"}}}]}}</script>
+<style>
+:root{color-scheme:light dark;--paper:#fbfaf7;--ink:#282621;--soft:#645f55;--rule:#dcd8cf;--accent:#814128}
+@media(prefers-color-scheme:dark){:root{--paper:#191917;--ink:#edeae1;--soft:#b7b3a9;--rule:#403f3a;--accent:#e6b297}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:40rem;padding:clamp(3rem,11vh,7rem) 1.6rem 3rem;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+p,h1,h2,blockquote{margin:0;font:inherit}
+a,button{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 42%, transparent);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover,button:hover{color:var(--accent);text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+blockquote{font-size:clamp(1.06rem,3vw,1.26rem);line-height:1.65;margin-bottom:3.15rem}
+blockquote i{color:var(--soft)}
+section{margin-bottom:1.95rem}
+h2{display:inline;margin-right:.45em;font-weight:bold;font-size:1em}
+section p{display:inline;color:var(--soft)}
+.links,footer,nav{display:flex;align-items:baseline;flex-wrap:wrap}
+.links{gap:.2em 1.3rem;margin-top:.14em;font-size:.95em}
+time{color:var(--soft);font-size:.9em;font-variant-numeric:tabular-nums}
+button{background:none;font:inherit;border:none;padding:0;cursor:pointer}
+button svg{height:.66em;width:.56em;fill:currentColor;margin-right:.38em}
+button[aria-pressed=false] .pause,button[aria-pressed=true] .play{display:none}
+audio{height:32px;width:min(13rem,100%);align-self:center}
+footer{margin-top:3.75rem;padding-top:1.05rem;border-top:1px solid var(--rule);justify-content:space-between;gap:.7rem 1rem;font-size:.9em}
+nav{gap:.8rem;color:var(--soft)}
+footer small{width:100%;font-size:.81em;color:var(--soft)}
+@media(max-width:550px){
+ body{padding:3.5rem 6vw 2.5rem;font-size:16px}
+ blockquote{margin-bottom:2.55rem}
+ section{margin-bottom:1.55rem}
+ .links{gap:0 1rem;line-height:2}
+ footer{margin-top:2.8rem}
+ nav a{padding-block:.25rem}
+}
+@media(max-width:365px){
+ body{padding-left:5vw;padding-right:5vw}
+ blockquote{font-size:1rem}
+}
+</style>
+<script defer src="/traffic.js?v=3" data-page="home"></script>
+</head>
+<body>
+<main>
+  <blockquote aria-label="William Shakespeare, Hamlet, Act II, scene ii">
+    <p><i>Polonius:</i> What do you read, my lord?</p>
+    <p><i>Hamlet:</i> Words, words, words.</p>
+  </blockquote>
 
-Polonius: What do you read, my lord?
-<br>
-Hamlet: Words, words, words.
+  <section id="plainstage">
+    <h2>Plainstage</h2>
+    <p>A place to write plays in plain text.</p>
+    <div class="links">
+      <a data-count="plainstage" href="https://plainstage.io/library" rel="noreferrer">Open the library</a>
+      <a data-count="scene" href="/plainstage/hamlet.json" download="Hamlet-II-ii.json" title="In the Plainstage Library, choose “restore from file” to import a new copy.">Download these two lines</a>
+    </div>
+  </section>
 
-<p><a data-count="memos" href="memos/">Memos for Mac</a></p>
+  <section id="memos">
+    <h2>Memos for Mac</h2>
+    <p>Find a phrase in your recordings and hear it again.</p>
+    <div class="links">
+      <audio controls preload="none" aria-label="Garden bells, three rising bells" src="/memos/garden-bells.m4a"></audio>
+      <button type="button" hidden aria-label="Play Garden bells" aria-pressed="false"><svg viewBox="0 0 10 12" aria-hidden="true"><path class="play" d="M1 0L10 6L1 12Z"/><path class="pause" d="M1 0h3v12H1zM6 0h3v12H6z"/></svg>Garden bells <time datetime="PT6S">0:06</time></button>
+      <a data-count="trial" href="/memos/try/">Try in browser</a>
+      <a data-count="memos" href="/memos/">Mac beta</a>
+    </div>
+  </section>
 
-<small>Page views, link clicks and campaign tags are counted.</small>
-<script defer src="/traffic.js?v=2" data-page="home"></script>
+  <section id="breath">
+    <h2>Breath</h2>
+    <p>A film in stills and sound.</p>
+    <div class="links">
+      <a data-count="opening" href="/jin/opening/">Opening <time datetime="PT1M53S">1:53</time></a>
+      <a data-count="film" href="/jin/">Full film <time datetime="PT19M50S">19:50</time></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <h1>Chul-Ho Kim</h1>
+  <nav aria-label="For agents"><span>For agents</span><a data-count="guide" href="/llms.txt">Text</a><a data-count="catalog" href="/works.json">JSON</a></nav>
+  <small>Views, clicks, plays and campaign tags are counted. No visitor IDs.</small>
+</footer>
+<script>
+{
+  const audio = document.querySelector('audio');
+  const button = document.querySelector('button');
+  const clock = button.querySelector('time');
+  function update() {
+    button.setAttribute('aria-pressed', String(!audio.paused));
+    button.setAttribute('aria-label', (audio.paused ? 'Play' : 'Pause') + ' Garden bells');
+    clock.textContent = '0:0' + (audio.ended ? 6 : Math.ceil(Math.max(0, 6 - audio.currentTime)));
+  }
+  function fallback() {
+    button.hidden = true;
+    audio.hidden = false;
+  }
+  if (audio.canPlayType('audio/mp4')) {
+    audio.hidden = true;
+    button.hidden = false;
+    for (const event of ['play','pause','ended','timeupdate']) audio.addEventListener(event, update);
+    audio.addEventListener('error',fallback);
+    button.addEventListener('click', () => audio.paused ? audio.play().catch(fallback) : audio.pause());
+  }
+}
+</script>
+</body>
+</html>

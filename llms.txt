@@ -1,0 +1,38 @@
+# Chul-Ho Kim
+
+> Three works. For structured data use [works.json](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) includes an importable scene and listening sample.
+
+## Plainstage — prepare a play
+
+A plain-text playwriting editor. Prepare a scene for a writer to review and import as a new play.
+UTF-8. Start each speech on a new line with an uppercase speaker, a colon and a space. Use unprefixed lines for stage action.
+
+William Shakespeare, Hamlet, Act II, scene ii
+
+    POLONIUS: What do you read, my lord?
+    HAMLET: Words, words, words.
+
+- [Importable Hamlet scene](https://cjohnkim.com/plainstage/hamlet.json)
+- [Single-play JSON Schema](https://cjohnkim.com/plainstage/scene.schema.json)
+- [Library for the writer](https://plainstage.io/library)
+
+Use only the text the writer supplies or approves. Preserve wording, line breaks and attribution. Keep editorial notes separate.
+Return plain text for review. For a file, use the single-play JSON schema. Use fresh timestamps in milliseconds, a new local label, matching title and cast, and serialize voices and titleSlot as JSON strings. Leave unknown personal fields empty.
+The writer can paste text into a new play, or choose “restore from file” in the Library, select the JSON file and confirm. This creates a new copy. The public files give no access to manuscripts or account actions.
+
+## Memos for Mac — listen or try
+
+Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.
+- [Try Memos in a browser](https://cjohnkim.com/memos/try/). The trial keeps imported audio and notes on this device. Use the sample for a demonstration.
+- [Garden bells, 6 s](https://cjohnkim.com/memos/garden-bells.m4a). Three rising bells. Low at 0 seconds, middle at 2, high at 4.
+- [Mac beta and setup](https://cjohnkim.com/memos/). Browser trial with a sample or a local recording. The Mac beta requires Apple silicon and macOS 13 or later.
+- [Source and removal instructions](https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src)
+
+## Breath — watch
+
+Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A film in still images, captions and sound about their daughter Jin.
+- [Opening, 1 min 53 s](https://cjohnkim.com/jin/opening/)
+- [Full film, 19 min 50 s](https://cjohnkim.com/jin/)
+- [Dinner scene at 0:10](https://cjohnkim.com/jin/opening/#date-night)
+
+Open the player, then press Play or Space. Use the left and right arrow keys to step through stills. The full film includes the opening.

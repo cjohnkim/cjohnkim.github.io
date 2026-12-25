@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "creator": "Chul-Ho Kim",
+  "url": "https://cjohnkim.com/",
+  "language": "en",
+  "guide": "https://cjohnkim.com/llms.txt",
+  "works": [
+    {
+      "id": "plainstage",
+      "name": "Plainstage",
+      "type": "SoftwareApplication",
+      "url": "https://cjohnkim.com/#plainstage",
+      "description": "A plain-text playwriting editor. Prepare a scene for a writer to review and import as a new play.",
+      "library": "https://plainstage.io/library",
+      "format": "UTF-8. Start each speech on a new line with an uppercase speaker, a colon and a space. Use unprefixed lines for stage action.",
+      "example": {
+        "source": "William Shakespeare, Hamlet, Act II, scene ii",
+        "text": "POLONIUS: What do you read, my lord?\nHAMLET: Words, words, words.",
+        "file": "https://cjohnkim.com/plainstage/hamlet.json"
+      },
+      "schema": "https://cjohnkim.com/plainstage/scene.schema.json",
+      "handoff": [
+        "Use only the text the writer supplies or approves. Preserve wording, line breaks and attribution. Keep editorial notes separate.",
+        "Return plain text for review. For a file, use the single-play JSON schema. Use fresh timestamps in milliseconds, a new local label, matching title and cast, and serialize voices and titleSlot as JSON strings. Leave unknown personal fields empty.",
+        "The writer can paste text into a new play, or choose “restore from file” in the Library, select the JSON file and confirm. This creates a new copy. The public files give no access to manuscripts or account actions."
+      ]
+    },
+    {
+      "id": "memos",
+      "name": "Memos for Mac",
+      "type": "SoftwareApplication",
+      "url": "https://cjohnkim.com/memos/",
+      "description": "Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.",
+      "sample": {
+        "name": "Garden bells",
+        "duration": "PT6S",
+        "url": "https://cjohnkim.com/memos/garden-bells.m4a",
+        "description": "Three rising bells. Low at 0 seconds, middle at 2, high at 4."
+      },
+      "trial": "https://cjohnkim.com/memos/try/",
+      "requirements": "Browser trial with a sample or a local recording. The Mac beta requires Apple silicon and macOS 13 or later.",
+      "privacy": "The trial keeps imported audio and notes on this device. Use the sample for a demonstration.",
+      "source": "https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src"
+    },
+    {
+      "id": "breath",
+      "name": "Breath",
+      "type": "Film",
+      "url": "https://cjohnkim.com/jin/",
+      "description": "Sun and Han drive home from dinner in Queens. An oncoming car crosses the center line. A film in still images, captions and sound about their daughter Jin.",
+      "opening": {
+        "url": "https://cjohnkim.com/jin/opening/",
+        "duration": "PT1M53.1S",
+        "frames": 36
+      },
+      "film": {
+        "url": "https://cjohnkim.com/jin/",
+        "duration": "PT19M50S",
+        "frames": 154
+      },
+      "excerpt": {
+        "name": "After dinner",
+        "url": "https://cjohnkim.com/jin/opening/#date-night",
+        "startSeconds": 10.2
+      },
+      "controls": "Open the player, then press Play or Space. Use the left and right arrow keys to step through stills. The full film includes the opening."
+    }
+  ]
+}

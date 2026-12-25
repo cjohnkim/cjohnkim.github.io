@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "exportedAt": 1798163400000,
+  "source": "local",
+  "plays": [
+    {
+      "origId": "hamlet-ii-ii",
+      "title": "Hamlet, Act II, scene ii",
+      "lastEdited": 1798163400000,
+      "doc": "POLONIUS: What do you read, my lord?\nHAMLET: Words, words, words.",
+      "voices": "{\"voices\":[{\"id\":\"voice-0\",\"name\":\"POLONIUS\"},{\"id\":\"voice-1\",\"name\":\"HAMLET\"}],\"currentVoiceId\":null,\"prevVoiceId\":null}",
+      "titleSlot": "{\"title\":\"Hamlet, Act II, scene ii\",\"subtitle\":\"An excerpt\",\"author\":\"William Shakespeare\",\"contact\":\"\",\"draftDate\":\"\"}"
+    }
+  ]
+}

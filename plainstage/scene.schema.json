@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cjohnkim.com/plainstage/scene.schema.json",
+  "title": "One new play for the Plainstage Library",
+  "description": "A single-play subset of Plainstage backup v1. The writer reviews the file and confirms import. The Library assigns a new ID.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix time in milliseconds"
+    },
+    "source": {
+      "const": "local"
+    },
+    "plays": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "origId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A fresh label for this file. No account identifier is needed."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lastEdited": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Unix time in milliseconds"
+          },
+          "doc": {
+            "type": "string",
+            "minLength": 1,
+            "description": "UTF-8 play text. One NAME: dialogue line per speech. Bare lines are stage action."
+          },
+          "voices": {
+            "type": "string",
+            "contentMediaType": "application/json",
+            "contentSchema": {
+              "type": "object",
+              "properties": {
+                "voices": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "currentVoiceId": {
+                  "type": "null"
+                },
+                "prevVoiceId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "voices",
+                "currentVoiceId",
+                "prevVoiceId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Serialize this object once with JSON.stringify before assigning the field."
+          },
+          "titleSlot": {
+            "type": "string",
+            "contentMediaType": "application/json",
+            "contentSchema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "subtitle": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "contact": {
+                  "type": "string"
+                },
+                "draftDate": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "subtitle",
+                "author",
+                "contact",
+                "draftDate"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Serialize this object once with JSON.stringify before assigning the field."
+          }
+        },
+        "required": [
+          "origId",
+          "title",
+          "lastEdited",
+          "doc",
+          "voices",
+          "titleSlot"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "exportedAt",
+    "source",
+    "plays"
+  ],
+  "additionalProperties": false
+}
