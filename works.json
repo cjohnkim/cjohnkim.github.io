@@ -8,132 +8,6 @@
   "directory": "https://cjohnkim.com/projects/",
   "works": [
     {
-      "id": "luma",
-      "name": "Luma",
-      "url": "https://cjohnkim.com/projects/luma/",
-      "description": "Try a first computer that opens on a world a child can change.",
-      "group": "First tools",
-      "status": "Interactive device concept",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/luma/",
-      "summary": "Try a first computer that opens on a world a child can change.",
-      "context": "The moon has a secret face. It will only show you when you look away. The first thing this computer offers you is a choice to do exactly that.",
-      "purpose": "Luma asks what a first computer could feel like for a child who can already imagine a story but has little use for files and folders. Start with a scene. Change something, watch what it does, then try another idea. My shelf gives you a way back to the worlds you’ve explored.",
-      "instructions": {
-        "title": "Try a world",
-        "steps": [
-          "Choose “Look away” under The shy moon, then “Look again.”",
-          "Try the reef and call the shoal. Or type “pink forest” to change the setting and its color.",
-          "Open My shelf to revisit a world. Choose Side profile to see the physical device concept."
-        ]
-      },
-      "availability": "Try an imaginary place and leave names and personal details out. The web demo recognizes a small set of words and uses four built-in scenes. The shelf lasts until you leave the page. It uses no microphone or live model.",
-      "actions": [
-        {
-          "label": "Explore Luma",
-          "url": "https://cjohnkim.com/projects/luma/play/"
-        }
-      ],
-      "agentHelp": "Offer one small change at a time. Ask the child what they think will happen before they try it. Stick to the four built-in worlds.",
-      "related": "https://cjohnkim.com/projects/design-club/"
-    },
-    {
-      "id": "design-club",
-      "name": "Design Club",
-      "url": "https://cjohnkim.com/projects/design-club/",
-      "description": "Learn to lay out a page by making a restaurant menu.",
-      "group": "First tools",
-      "status": "Browser lesson · about 8 minutes",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/design-club/",
-      "summary": "Learn to lay out a page by making a restaurant menu.",
-      "context": "Give your restaurant a name. Now make it fit above three dishes and three prices. A very opinionated tomato is here to help.",
-      "purpose": "Design Club gives a beginner a reason to care about type size, spacing and contrast. The lesson sits beside the thing you are making. Change a dish and you see what a long name does to the price beside it. Try a shorter name and compare the two versions.",
-      "instructions": {
-        "title": "Make a menu",
-        "steps": [
-          "Choose “Browse templates,” pick a starting layout and continue the lesson. Give the restaurant a name.",
-          "Edit the dishes and prices. Add a graphic and try a color change. Look away for a second, then see which word you read first when you look back.",
-          "Use Undo and Redo to compare two choices. Download the menu as a PNG when it’s ready to print."
-        ]
-      },
-      "availability": "Use an invented restaurant name. The exercise saves progress in this tab. Download a copy before you close it.",
-      "actions": [
-        {
-          "label": "Start the menu lesson",
-          "url": "https://cjohnkim.com/projects/design-club/play/"
-        }
-      ],
-      "agentHelp": "Let the learner name the restaurant and choose the dishes. Give them one design question to test on the page before suggesting an edit.",
-      "related": "https://cjohnkim.com/projects/luma/"
-    },
-    {
-      "id": "other-bank",
-      "name": "The Other Bank",
-      "url": "https://cjohnkim.com/projects/other-bank/",
-      "description": "Keep the bell at a ferry crossing. Decide when to send the boat.",
-      "group": "Interactive stories",
-      "status": "Playable · one or two people",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/other-bank/",
-      "summary": "Keep the bell at a ferry crossing. Decide when to send the boat.",
-      "context": "Someone at home knocks in a way you know is theirs. Could you still recognize it if half the knocks went missing?",
-      "purpose": "In this short play you keep the bell at Glass Quay. Ruth pilots the ferry. Someone across the water needs a ride. Asking for the signal again costs time, and the last tram is coming. The rhythm you tap at the beginning becomes a promise someone else has to interpret.",
-      "instructions": {
-        "title": "Take a watch",
-        "steps": [
-          "Start at Glass Quay and tap out a house call on the brass key. Choose a rhythm you could recognize later.",
-          "Keep two watches, then leave instructions. Check the night log to see what you knew when you made each choice.",
-          "Play both parts yourself or give a second player a ticket. They can answer as the passenger and send a reply back."
-        ]
-      },
-      "availability": "Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here.",
-      "illustration": {
-        "label": "At the landing",
-        "text": "Two knocks reach the wheelhouse.\nA round trip takes six minutes.\nAsking again costs twenty seconds.",
-        "reveal": "What can the keeper do?",
-        "answer": "Send the boat, flash the lamp to ask for the call again, or keep the boat tied up. You’ll have to live with the decision long enough to leave instructions for the next watch."
-      },
-      "actions": [
-        {
-          "label": "Play The Other Bank",
-          "url": "https://cjohnkim.com/projects/other-bank/play/"
-        }
-      ],
-      "agentHelp": "Explain the bell and the time limit. Let the player choose a rhythm and decide whether to send the boat.",
-      "related": "https://cjohnkim.com/projects/corner-piece/"
-    },
-    {
-      "id": "corner-piece",
-      "name": "The Corner Piece",
-      "url": "https://cjohnkim.com/projects/corner-piece/",
-      "description": "Find out who steered the ferry before you paint the memorial.",
-      "group": "Interactive stories",
-      "status": "Playable mystery · one person",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/corner-piece/",
-      "summary": "Find out who steered the ferry before you paint the memorial.",
-      "context": "“Your dad saved my boy, Kit. But he wasn’t at the wheel.”",
-      "purpose": "You’re Kit Ward, a signwriter. The quay is about to unveil a tribute to your father. Ada has just walked in with a cake tin and a reason to doubt the inscription. This is a mystery for readers who enjoy deciding how much of a story the evidence can support. The consequential act is putting a name on a sign.",
-      "instructions": {
-        "title": "Begin with the cake",
-        "steps": [
-          "Open Ada’s tin. Look closely at the corner piece and the liner. Show Ada what you find.",
-          "Visit the people along the quay. Compare where each person stood with what they say they saw. Go back when a new detail changes an old question.",
-          "Use the casebook to review the evidence. Choose what you’re willing to paint before the unveiling."
-        ]
-      },
-      "availability": "This is a fictional case with AI-generated portraits and evidence images. You can start here without playing The Other Bank. Progress is kept in this browser.",
-      "actions": [
-        {
-          "label": "Open the mystery",
-          "url": "https://cjohnkim.com/projects/corner-piece/play/"
-        }
-      ],
-      "agentHelp": "Give one hint at a time. Ask which object the player has already examined before revealing a new clue.",
-      "related": "https://cjohnkim.com/projects/other-bank/"
-    },
-    {
       "id": "memos",
       "name": "Memos for Mac",
       "url": "https://cjohnkim.com/memos/",
@@ -177,324 +51,6 @@
       ],
       "agentHelp": "Use a timestamp to take the listener back to a passage. Distinguish transcript text from a listener’s note or your interpretation.",
       "related": "https://cjohnkim.com/projects/topic-lab/"
-    },
-    {
-      "id": "side-a",
-      "name": "Side A",
-      "url": "https://cjohnkim.com/projects/side-a/",
-      "description": "Cut a listening edition that remembers where every passage came from.",
-      "group": "Listening",
-      "status": "Mac and iPhone prototypes · example only",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/side-a/",
-      "summary": "Cut a listening edition that remembers where every passage came from.",
-      "context": "An actor reads the same opening at the first rehearsal and again on opening night. Put those two takes next to each other and you can hear a decision that would be hard to describe in a rehearsal note.",
-      "purpose": "Side A is for listeners who want to make that comparison, keep it and take it with them. Save a sequence of excerpts as one M4A. An ordinary player plays it straight through. Side A can also read the passage text and follow each cut back to its original recording when the source is available.",
-      "instructions": {
-        "title": "Compare two takes",
-        "steps": [
-          "Import a recording with timed words. If you have a separate SRT or WebVTT transcript, attach it to the recording.",
-          "Choose a passage and use “Find other takes.” Listen with “Compare pair,” then add both passages to My cut in the order you want.",
-          "Save the edition. Use “Show source” to check a take against its surroundings before you share it."
-        ]
-      },
-      "availability": "The example uses a fictional rehearsal. Check the included audio, words and source references before passing an edition along.",
-      "illustration": {
-        "label": "An imagined edition in two cuts",
-        "text": "1   First rehearsal     “Did you hear it twice?”\n2   Opening night      “Did you hear it twice?”",
-        "reveal": "What travels with a cut?",
-        "answer": "The edition carries its audio, passage text and source references. A set of cut instructions is smaller. It carries the edit decisions and needs the original recordings to play them."
-      },
-      "actions": [],
-      "agentHelp": "Propose a cut list with source labels, in and out times, and the reason for each transition. The listener approves the order.",
-      "related": "https://cjohnkim.com/projects/jump-cue/"
-    },
-    {
-      "id": "plainstage",
-      "name": "Plainstage",
-      "url": "https://cjohnkim.com/projects/plainstage/",
-      "description": "A plain-text playwriting editor. Prepare a scene for a writer to review and import as a new play.",
-      "type": "SoftwareApplication",
-      "library": "https://plainstage.io/library",
-      "format": "UTF-8. Start each speech on a new line with an uppercase speaker, a colon and a space. Use unprefixed lines for stage action.",
-      "example": {
-        "source": "William Shakespeare, Hamlet, Act II, scene ii",
-        "text": "POLONIUS: What do you read, my lord?\nHAMLET: Words, words, words.",
-        "file": "https://cjohnkim.com/plainstage/hamlet.json"
-      },
-      "schema": "https://cjohnkim.com/plainstage/scene.schema.json",
-      "handoff": [
-        "Use only the text the writer supplies or approves. Preserve wording, line breaks and attribution. Keep editorial notes separate.",
-        "Return plain text for review. For a file, use the single-play JSON schema. Use fresh timestamps in milliseconds, a new local label, matching title and cast, and serialize voices and titleSlot as JSON strings. Leave unknown personal fields empty.",
-        "The writer can paste text into a new play, or choose “restore from file” in the Library, select the JSON file and confirm. This creates a new copy. The public files give no access to manuscripts or account actions."
-      ],
-      "group": "Writing",
-      "status": "Web editor",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/plainstage/",
-      "summary": "Write a play as quickly as two people can talk.",
-      "context": "An actor reads a line. Someone at the table answers in character. By the time you’ve put the second name in the right place on the page, you’ve forgotten the answer.",
-      "purpose": "Plainstage is for playwrights working through that first, untidy exchange. On the page, type a speaker’s name in capitals, a colon and a line. A separate line without a speaker can hold a stage direction. In the composer below the manuscript you can add new speakers and switch between them.",
-      "instructions": {
-        "title": "Start with the exchange",
-        "steps": [
-          "Download the scene. In the Plainstage Library choose “restore from file,” select the JSON file and confirm. You’ll get a new copy.",
-          "Put the cursor between the two speeches. On a line of its own, type “He turns a page.” Read it once with the pause, then once without.",
-          "To start from scratch, choose “+ new” in the Library and type directly on the page."
-        ]
-      },
-      "illustration": {
-        "label": "Two lines from Hamlet, Act II, scene ii",
-        "text": "POLONIUS: What do you read, my lord?\nHAMLET: Words, words, words.",
-        "note": "William Shakespeare. The download contains these two speeches and both cast names."
-      },
-      "actions": [
-        {
-          "label": "Download the scene",
-          "url": "https://cjohnkim.com/plainstage/hamlet.json"
-        },
-        {
-          "label": "Open the Library",
-          "url": "https://plainstage.io/library"
-        },
-        {
-          "label": "File format",
-          "url": "https://cjohnkim.com/plainstage/scene.schema.json"
-        }
-      ],
-      "agentHelp": "Prepare a new scene from approved text. Preserve the words, flag uncertain speaker assignments and give the writer the import file to review.",
-      "related": "https://cjohnkim.com/projects/writing-desk/"
-    },
-    {
-      "id": "topic-lab",
-      "name": "Topic Lab",
-      "url": "https://cjohnkim.com/projects/topic-lab/",
-      "description": "Give two local models the same passages and see where their readings diverge.",
-      "group": "Building knowledge locally",
-      "status": "Local model comparison in the Mac beta",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/topic-lab/",
-      "summary": "Give two local models the same passages and see where their readings diverge.",
-      "context": "The answer changed. Did the model get better, did the question change, or did a different set of recordings turn up?",
-      "purpose": "Topic Lab is for listeners comparing interpretations of a personal collection. Freeze a selection of transcripts in Memos, ask a question and keep the evidence fixed. A run records the prompt, the model version and the passage labels it used. Your own observations remain separate from the model’s words.",
-      "instructions": {
-        "title": "Run a comparison",
-        "steps": [
-          "In the Mac beta, choose Topic lab and freeze a small set of transcribed recordings. Ask one question. Inspect the selected passages, up to twelve at a time.",
-          "Run two installed Ollama models against the same evidence. Keep the prompt unchanged on the first pass.",
-          "Open the citations. Check whether the passage supports the claim even when the label is valid. Save your observation, then change one part of the prompt and try again."
-        ]
-      },
-      "availability": "Model comparison requires the Mac tester build and a local Ollama model. The beta installs a service that starts at login. Choose only transcripts you have permission to process.",
-      "illustration": {
-        "label": "A two-line test",
-        "text": "[1] Polonius asks what Hamlet is reading.\n[2] Hamlet replies, “Words, words, words.”\n\nQuestion — What book is he reading?",
-        "reveal": "Compare two possible readings",
-        "answer": "A literal reading says that Hamlet gives the contents in the broadest possible terms [2]. A dramatic reading hears him evading a question [1, 2]. Neither supplies a title. These are editorial examples you can use to check a model’s answer."
-      },
-      "actions": [
-        {
-          "label": "Memos for Mac",
-          "url": "https://cjohnkim.com/memos/"
-        },
-        {
-          "label": "Read the comparison code",
-          "url": "https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/reader/research.py"
-        }
-      ],
-      "agentHelp": "Keep the question, prompt, model identity and source set with each answer. Separate differences in wording from disagreements about the evidence.",
-      "related": "https://cjohnkim.com/projects/life-archive/"
-    },
-    {
-      "id": "writing-desk",
-      "name": "Writing Desk",
-      "url": "https://cjohnkim.com/projects/writing-desk/",
-      "description": "Keep the pieces of a play beside the draft they belong to.",
-      "group": "Writing",
-      "status": "Local Mac app · example only",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/writing-desk/",
-      "summary": "Keep the pieces of a play beside the draft they belong to.",
-      "context": "A line belongs in a play. Right now it lives forty seconds into a recording, beside a grocery list. Pasting just the line into a draft loses the way it was said.",
-      "purpose": "Writing Desk is for writers who keep returning to the same material in different places. A play can have a working manuscript, rehearsal cuts, images and moments from recordings. The Desk files references to those things. The working script still opens in the editor where it was written.",
-      "instructions": {
-        "title": "Pick up a play again",
-        "steps": [
-          "Open the play, link its script and choose “Use as working document.” That pins the copy you intend to work on.",
-          "Select a passage in a document or pause a recording in Memos. File that selection in the play. Check the speaker and the source before you close it.",
-          "Next time, open the working document and play the excerpt beside it. Add a passage to a Desk draft when you want to try an arrangement."
-        ]
-      },
-      "availability": "This is a local workspace. The sample filing is fictional. The manuscripts and recordings stay with their owners.",
-      "illustration": {
-        "label": "A sample filing",
-        "text": "Project   Last ferry\nSource    Rehearsal, 0:41–0:46\nSpeaker   Mara\nWords     “Did you hear it twice?”",
-        "reveal": "Where does a note go?",
-        "answer": "“Try this before the bell” belongs in a separate note. The actor’s words, the recording and the five seconds you can play back stay together."
-      },
-      "actions": [],
-      "agentHelp": "Return the project, source, location, speaker and exact words as separate fields. Keep your suggestions outside the quoted passage.",
-      "related": "https://cjohnkim.com/projects/memos/"
-    },
-    {
-      "id": "margin",
-      "name": "Margin",
-      "url": "https://cjohnkim.com/projects/margin/",
-      "description": "Find the sentence you’ll have to defend before you send a draft.",
-      "group": "Writing",
-      "status": "Local Markdown reader · example only",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/margin/",
-      "summary": "Find the sentence you’ll have to defend before you send a draft.",
-      "context": "“Every reader preferred the shorter scene.” It’s an easy sentence to let through. One person asking “How many readers?” changes what you’re willing to put your name on.",
-      "purpose": "Margin gives the author of a Markdown draft a second reading. It points to individual claims, questionable attributions and places where the language outruns the evidence. You can read the whole piece, work paragraph by paragraph or look at a short account of what the argument promises.",
-      "instructions": {
-        "title": "Read one claim closely",
-        "steps": [
-          "Open a Markdown draft in the local reader. Start with the full text so you know what the author is trying to say.",
-          "Pick a flag. Ask what evidence would settle it. Follow the source, narrow the sentence or cut the claim.",
-          "Read the revised paragraph in context. A flag is an invitation to check something. The author decides what survives."
-        ]
-      },
-      "availability": "With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share. The exercise on this page runs without a model.",
-      "illustration": {
-        "label": "Try an edit",
-        "text": "Three people read both drafts. Two preferred the shorter scene. One didn’t say.\n\nDraft claim: Every reader preferred the shorter scene.",
-        "reveal": "See a defensible revision",
-        "answer": "“Two of the three readers preferred the shorter scene.” The third reader’s silence tells us nothing about their preference."
-      },
-      "actions": [],
-      "agentHelp": "Quote the sentence, explain what needs checking, and propose the smallest revision the evidence supports. Preserve the author’s original.",
-      "related": "https://cjohnkim.com/projects/reel/"
-    },
-    {
-      "id": "reel",
-      "name": "Reel",
-      "url": "https://cjohnkim.com/projects/reel/",
-      "description": "Work on thirty seconds of a recording without rewriting the hour.",
-      "group": "Listening",
-      "status": "Local transcript editor · example only",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/reel/",
-      "summary": "Work on thirty seconds of a recording without rewriting the hour.",
-      "context": "A speaker backs up, corrects herself and says the thing twice. A transcript preserves the stumble. A polished summary can erase the correction along with it.",
-      "purpose": "Reel is for writers and producers turning speech into prose. It keeps the audio, the raw transcript and successive edits side by side on disk. You can clean up a passage, put the thoughts in order and distill the point. Each treatment has its own file.",
-      "instructions": {
-        "title": "Make a short reading copy",
-        "steps": [
-          "Open a recording and transcribe it locally with Whisper. Listen through the section you intend to use.",
-          "Select the time range. Run Cleaned first and compare it with the raw words. Try Ordered or Distilled only if the piece needs it.",
-          "Open the chosen version in Margin for a closer read. Go back to the audio for any direct quotation."
-        ]
-      },
-      "availability": "Transcription runs locally. Optional editing passes send transcript text to Anthropic. Use material you have permission to share.",
-      "illustration": {
-        "label": "An invented take",
-        "text": "we left at six I mean we said six we left at seven we waited for the tide we waited for the tide",
-        "reveal": "Compare the treatments",
-        "answer": "Cleaned — “We left at six. I mean, we said six. We left at seven. We waited for the tide. We waited for the tide.”\n\nOrdered — Under “Departure” put the first three sentences. Under “The wait” keep both repetitions.\n\nDistilled — Keep the correction about six. Cut the second “We waited for the tide.”\n\nIf the repetition sounds like impatience, listen again before cutting it."
-      },
-      "actions": [],
-      "agentHelp": "Label each version with its time range and treatment. Never present condensed wording as a direct quote.",
-      "related": "https://cjohnkim.com/projects/margin/"
-    },
-    {
-      "id": "jump-cue",
-      "name": "Jump Cue",
-      "url": "https://cjohnkim.com/projects/jump-cue/",
-      "description": "A season of short episodes cut from a year of voice memos.",
-      "group": "Listening",
-      "status": "Private podcast · editing example",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/jump-cue/",
-      "summary": "A season of short episodes cut from a year of voice memos.",
-      "context": "There’s a moment in a long recording when the person working through an idea stops explaining it and starts acting it out. That’s where the episode begins, even if it happens forty minutes into the tape.",
-      "purpose": "Jump Cue is for listeners who like hearing a thought change while someone is still speaking. The 17 episodes of The 2025 Tapes draw on a year’s recordings. Each cut has two clocks. A chapter tells the listener where to come back in the episode. The cut sheet tells the editor where to find the original.",
-      "instructions": {
-        "title": "Make a short episode",
-        "steps": [
-          "Find the moment a thought changes. Work backward until the listener has just enough context to hear the change.",
-          "Write down each passage’s source, start and end. Put the passages in listening order and give each chapter a title.",
-          "Play the cut straight through. Go back to the source if the edit changes what someone meant. Check the chapter times again after every trim."
-        ]
-      },
-      "availability": "This example uses an imaginary recording. The episodes, personal tapes and season player stay private.",
-      "illustration": {
-        "label": "An invented edit · The last ferry",
-        "text": "0:00   A proposal for a bell at the landing\n0:12   A second bell across the water\n0:27   Two people try to signal each other\n0:56   End",
-        "reveal": "Why give the last part half the episode?",
-        "answer": "The first two cuts tell us how the signal works. In the third we wait for someone to answer. Cutting that pause would save a few seconds and lose the reason to listen."
-      },
-      "actions": [],
-      "agentHelp": "Propose a sequence of chapters. Keep source times separate from episode times and ask the editor to check each cut.",
-      "related": "https://cjohnkim.com/projects/side-a/"
-    },
-    {
-      "id": "life-archive",
-      "name": "Life Archive",
-      "url": "https://cjohnkim.com/projects/life-archive/",
-      "description": "Ask a question across years of notes and follow the answer back to a passage.",
-      "group": "Building knowledge locally",
-      "status": "Local archive and search tools · example only",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/life-archive/",
-      "summary": "Ask a question across years of notes and follow the answer back to a passage.",
-      "context": "“When did I first start writing about the ferry?” A search for “ferry” misses the note you called “last boat.” A fluent answer can miss something more important. Three years of notebooks might still be in a drawer.",
-      "purpose": "Life Archive is for people with writing scattered across files, notes and recordings. It keeps a copy of the original and a readable text version, and records what it has imported. A local model turns overlapping passages into searchable vectors. A second pass can extract evidence and draft an answer with numbered sources.",
-      "instructions": {
-        "title": "Build a collection you can question",
-        "steps": [
-          "Begin with a small folder you know well. Import it, inspect the inventory and compare a reading copy with its original. Record what’s missing.",
-          "With Ollama and the local models installed, run life-archive embed. Then use life-archive ask with a question whose answer you can check. The deep option adds a separate evidence pass.",
-          "Open the numbered passages. Check dates, listen to the recording where one exists and revise the answer to reflect what the collection actually covers."
-        ]
-      },
-      "availability": "The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. This page shows a worked example. It has no access to anyone’s archive.",
-      "illustration": {
-        "label": "A small, fictional archive",
-        "text": "1   April 3     “We missed the last boat again.”\n2   June 9      “Put a bell at the ferry landing.”\n3   August 1    “Start the play on the far bank.”",
-        "reveal": "When does the ferry first appear?",
-        "answer": "June 9 is the earliest explicit mention here [2]. April 3 is worth reading in context [1]. “Boat” could mean something else. Nothing in these three notes establishes the first time the writer had the idea."
-      },
-      "actions": [],
-      "agentHelp": "Return the strongest passage, one plausible counterexample and any coverage gap. Qualify “first” as “earliest among the sources checked.”",
-      "related": "https://cjohnkim.com/projects/topic-lab/"
-    },
-    {
-      "id": "replay",
-      "name": "Replay",
-      "url": "https://cjohnkim.com/projects/replay/",
-      "description": "Replay a Claude Code session and find the turn that changed the result.",
-      "group": "Building knowledge locally",
-      "status": "Open-source local viewer",
-      "storyCredit": "Project notes written by Codex.",
-      "story": "https://cjohnkim.com/projects/replay/",
-      "summary": "Replay a Claude Code session and find the turn that changed the result.",
-      "context": "In a demo session a maze looks finished. The rabbit can move around it, but the exit is walled in. The useful moment comes when someone stops fixing individual walls and asks how to guarantee a way out.",
-      "purpose": "Replay is for builders trying to explain a change and teammates coming back to someone else’s work. A local viewer puts prompts, responses and tool calls on one timeline. Scrub to a request and inspect the editing command that followed. Real logs show the recorded actions. Replay can’t reconstruct every version of the file.",
-      "instructions": {
-        "title": "Inspect a session",
-        "steps": [
-          "Clone the public Claude Code Replay Viewer repository. In its directory, run npm install and then npm run dev -- --hostname 127.0.0.1 on the machine that holds your sessions.",
-          "Open the viewer on local port 3033. Select a project and session. Search for a line you remember saying, or move the scrubber to a file change.",
-          "Step back one event, then forward. Compare the instructions in the tool call with the words of the request. Check the transcript before drawing conclusions from a keyword marker."
-        ]
-      },
-      "availability": "The maze is a demonstration in the repository. Real session logs can contain private prompts, paths and code. Keep the viewer and your logs local.",
-      "illustration": {
-        "label": "Bunny Maze · demonstration session",
-        "text": "1   Draw the first maze by hand.\n2   Discover that the exit can’t be reached.\n3   Generate a maze and check for a path.",
-        "reveal": "Which step is worth keeping?",
-        "answer": "Step three gives the next version a test. Start at the rabbit, visit each reachable square, and check that the exit is among them. A new drawing alone would fix only this board."
-      },
-      "actions": [
-        {
-          "label": "Source and setup",
-          "url": "https://github.com/cjohnkim/claude-replay-viewer"
-        }
-      ],
-      "agentHelp": "Identify the request, the change it produced and the check that followed. Cite a session event only from material the owner has chosen to share.",
-      "related": "https://cjohnkim.com/projects/margin/"
     },
     {
       "id": "postsketch",
@@ -573,6 +129,353 @@
       "related": "https://cjohnkim.com/projects/postsketch/"
     },
     {
+      "id": "luma",
+      "name": "Luma",
+      "url": "https://cjohnkim.com/projects/luma/",
+      "description": "An AI-first computer for kids. A few words change the world on screen.",
+      "group": "First tools",
+      "status": "An AI-first computer for kids · Interactive concept",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/luma/",
+      "summary": "An AI-first computer for kids. A few words change the world on screen.",
+      "context": "A child describes a place and the computer makes a world to play in. In the demo, “pink forest” opens a clearing where a tap wakes the fireflies.",
+      "purpose": "The idea is to let a child who can already tell a story use that skill to operate a computer. Each scene suggests a next move. In the reef, a child can call a school of fish, then let them wander off again.",
+      "instructions": {
+        "title": "Try a world",
+        "steps": [
+          "Choose “Look away” under The shy moon, then “Look again.”",
+          "Try the reef and call the shoal. Or type “pink forest” to change the setting and its color.",
+          "Open My shelf to revisit a world. Choose Side profile to see the physical device concept."
+        ]
+      },
+      "availability": "Try an imaginary place and leave names and personal details out. The web demo recognizes a small set of words and uses four built-in scenes. The shelf lasts until you leave the page. It uses no microphone or live model.",
+      "actions": [
+        {
+          "label": "Explore Luma",
+          "url": "https://cjohnkim.com/projects/luma/play/"
+        }
+      ],
+      "agentHelp": "Offer one small change at a time. Ask the child what they think will happen before they try it. Stick to the four built-in worlds.",
+      "related": "https://cjohnkim.com/projects/design-club/"
+    },
+    {
+      "id": "topic-lab",
+      "name": "Topic Lab",
+      "url": "https://cjohnkim.com/projects/topic-lab/",
+      "description": "Give two local models the same passages and see where their readings diverge.",
+      "group": "Building knowledge locally",
+      "status": "Local model comparison in the Mac beta",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/topic-lab/",
+      "summary": "Give two local models the same passages and see where their readings diverge.",
+      "context": "The answer changed. Did the model get better, did the question change, or did a different set of recordings turn up?",
+      "purpose": "Topic Lab is for listeners comparing interpretations of a personal collection. Freeze a selection of transcripts in Memos, ask a question and keep the evidence fixed. A run records the prompt, the model version and the passage labels it used. Your own observations remain separate from the model’s words.",
+      "instructions": {
+        "title": "Run a comparison",
+        "steps": [
+          "In the Mac beta, choose Topic lab and freeze a small set of transcribed recordings. Ask one question. Inspect the selected passages, up to twelve at a time.",
+          "Run two installed Ollama models against the same evidence. Keep the prompt unchanged on the first pass.",
+          "Open the citations. Check whether the passage supports the claim even when the label is valid. Save your observation, then change one part of the prompt and try again."
+        ]
+      },
+      "availability": "Model comparison requires the Mac tester build and a local Ollama model. The beta installs a service that starts at login. Choose only transcripts you have permission to process.",
+      "illustration": {
+        "label": "A two-line test",
+        "text": "[1] Polonius asks what Hamlet is reading.\n[2] Hamlet replies, “Words, words, words.”\n\nQuestion — What book is he reading?",
+        "reveal": "Compare two possible readings",
+        "answer": "A literal reading says that Hamlet gives the contents in the broadest possible terms [2]. A dramatic reading hears him evading a question [1, 2]. Neither supplies a title. These are editorial examples you can use to check a model’s answer."
+      },
+      "actions": [
+        {
+          "label": "Memos for Mac",
+          "url": "https://cjohnkim.com/memos/"
+        },
+        {
+          "label": "Read the comparison code",
+          "url": "https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/reader/research.py"
+        }
+      ],
+      "agentHelp": "Keep the question, prompt, model identity and source set with each answer. Separate differences in wording from disagreements about the evidence.",
+      "related": "https://cjohnkim.com/projects/life-archive/"
+    },
+    {
+      "id": "replay",
+      "name": "Replay",
+      "url": "https://cjohnkim.com/projects/replay/",
+      "description": "Replay a Claude Code session and find the turn that changed the result.",
+      "group": "Building knowledge locally",
+      "status": "Open-source local viewer",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/replay/",
+      "summary": "Replay a Claude Code session and find the turn that changed the result.",
+      "context": "In a demo session a maze looks finished. The rabbit can move around it, but the exit is walled in. The useful moment comes when someone stops fixing individual walls and asks how to guarantee a way out.",
+      "purpose": "Replay is for builders trying to explain a change and teammates coming back to someone else’s work. A local viewer puts prompts, responses and tool calls on one timeline. Scrub to a request and inspect the editing command that followed. Real logs show the recorded actions. Replay can’t reconstruct every version of the file.",
+      "instructions": {
+        "title": "Inspect a session",
+        "steps": [
+          "Clone the public Claude Code Replay Viewer repository. In its directory, run npm install and then npm run dev -- --hostname 127.0.0.1 on the machine that holds your sessions.",
+          "Open the viewer on local port 3033. Select a project and session. Search for a line you remember saying, or move the scrubber to a file change.",
+          "Step back one event, then forward. Compare the instructions in the tool call with the words of the request. Check the transcript before drawing conclusions from a keyword marker."
+        ]
+      },
+      "availability": "The maze is a demonstration in the repository. Real session logs can contain private prompts, paths and code. Keep the viewer and your logs local.",
+      "illustration": {
+        "label": "Bunny Maze · demonstration session",
+        "text": "1   Draw the first maze by hand.\n2   Discover that the exit can’t be reached.\n3   Generate a maze and check for a path.",
+        "reveal": "Which step is worth keeping?",
+        "answer": "Step three gives the next version a test. Start at the rabbit, visit each reachable square, and check that the exit is among them. A new drawing alone would fix only this board."
+      },
+      "actions": [
+        {
+          "label": "Source and setup",
+          "url": "https://github.com/cjohnkim/claude-replay-viewer"
+        }
+      ],
+      "agentHelp": "Identify the request, the change it produced and the check that followed. Cite a session event only from material the owner has chosen to share.",
+      "related": "https://cjohnkim.com/projects/margin/"
+    },
+    {
+      "id": "plainstage",
+      "name": "Plainstage",
+      "url": "https://cjohnkim.com/projects/plainstage/",
+      "description": "A plain-text playwriting editor. Prepare a scene for a writer to review and import as a new play.",
+      "type": "SoftwareApplication",
+      "library": "https://plainstage.io/library",
+      "format": "UTF-8. Start each speech on a new line with an uppercase speaker, a colon and a space. Use unprefixed lines for stage action.",
+      "example": {
+        "source": "William Shakespeare, Hamlet, Act II, scene ii",
+        "text": "POLONIUS: What do you read, my lord?\nHAMLET: Words, words, words.",
+        "file": "https://cjohnkim.com/plainstage/hamlet.json"
+      },
+      "schema": "https://cjohnkim.com/plainstage/scene.schema.json",
+      "handoff": [
+        "Use only the text the writer supplies or approves. Preserve wording, line breaks and attribution. Keep editorial notes separate.",
+        "Return plain text for review. For a file, use the single-play JSON schema. Use fresh timestamps in milliseconds, a new local label, matching title and cast, and serialize voices and titleSlot as JSON strings. Leave unknown personal fields empty.",
+        "The writer can paste text into a new play, or choose “restore from file” in the Library, select the JSON file and confirm. This creates a new copy. The public files give no access to manuscripts or account actions."
+      ],
+      "group": "Writing",
+      "status": "Web editor",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/plainstage/",
+      "summary": "Write a play as quickly as two people can talk.",
+      "context": "An actor reads a line. Someone at the table answers in character. By the time you’ve put the second name in the right place on the page, you’ve forgotten the answer.",
+      "purpose": "Plainstage is for playwrights working through that first, untidy exchange. On the page, type a speaker’s name in capitals, a colon and a line. A separate line without a speaker can hold a stage direction. In the composer below the manuscript you can add new speakers and switch between them.",
+      "instructions": {
+        "title": "Start with the exchange",
+        "steps": [
+          "Download the scene. In the Plainstage Library choose “restore from file,” select the JSON file and confirm. You’ll get a new copy.",
+          "Put the cursor between the two speeches. On a line of its own, type “He turns a page.” Read it once with the pause, then once without.",
+          "To start from scratch, choose “+ new” in the Library and type directly on the page."
+        ]
+      },
+      "illustration": {
+        "label": "Two lines from Hamlet, Act II, scene ii",
+        "text": "POLONIUS: What do you read, my lord?\nHAMLET: Words, words, words.",
+        "note": "William Shakespeare. The download contains these two speeches and both cast names."
+      },
+      "actions": [
+        {
+          "label": "Download the scene",
+          "url": "https://cjohnkim.com/plainstage/hamlet.json"
+        },
+        {
+          "label": "Open the Library",
+          "url": "https://plainstage.io/library"
+        },
+        {
+          "label": "File format",
+          "url": "https://cjohnkim.com/plainstage/scene.schema.json"
+        }
+      ],
+      "agentHelp": "Prepare a new scene from approved text. Preserve the words, flag uncertain speaker assignments and give the writer the import file to review.",
+      "related": "https://cjohnkim.com/projects/writing-desk/"
+    },
+    {
+      "id": "design-club",
+      "name": "Design Club",
+      "url": "https://cjohnkim.com/projects/design-club/",
+      "description": "Learn to lay out a page by making a restaurant menu.",
+      "group": "First tools",
+      "status": "Browser lesson · about 8 minutes",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/design-club/",
+      "summary": "Learn to lay out a page by making a restaurant menu.",
+      "context": "Give your restaurant a name. Now make it fit above three dishes and three prices. A very opinionated tomato is here to help.",
+      "purpose": "Design Club gives a beginner a reason to care about type size, spacing and contrast. The lesson sits beside the thing you are making. Change a dish and you see what a long name does to the price beside it. Try a shorter name and compare the two versions.",
+      "instructions": {
+        "title": "Make a menu",
+        "steps": [
+          "Choose “Browse templates,” pick a starting layout and continue the lesson. Give the restaurant a name.",
+          "Edit the dishes and prices. Add a graphic and try a color change. Look away for a second, then see which word you read first when you look back.",
+          "Use Undo and Redo to compare two choices. Download the menu as a PNG when it’s ready to print."
+        ]
+      },
+      "availability": "Use an invented restaurant name. The exercise saves progress in this tab. Download a copy before you close it.",
+      "actions": [
+        {
+          "label": "Start the menu lesson",
+          "url": "https://cjohnkim.com/projects/design-club/play/"
+        }
+      ],
+      "agentHelp": "Let the learner name the restaurant and choose the dishes. Give them one design question to test on the page before suggesting an edit.",
+      "related": "https://cjohnkim.com/projects/luma/"
+    },
+    {
+      "id": "margin",
+      "name": "Margin",
+      "url": "https://cjohnkim.com/projects/margin/",
+      "description": "Find the sentence you’ll have to defend before you send a draft.",
+      "group": "Writing",
+      "status": "Local Markdown reader · example only",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/margin/",
+      "summary": "Find the sentence you’ll have to defend before you send a draft.",
+      "context": "“Every reader preferred the shorter scene.” It’s an easy sentence to let through. One person asking “How many readers?” changes what you’re willing to put your name on.",
+      "purpose": "Margin gives the author of a Markdown draft a second reading. It points to individual claims, questionable attributions and places where the language outruns the evidence. You can read the whole piece, work paragraph by paragraph or look at a short account of what the argument promises.",
+      "instructions": {
+        "title": "Read one claim closely",
+        "steps": [
+          "Open a Markdown draft in the local reader. Start with the full text so you know what the author is trying to say.",
+          "Pick a flag. Ask what evidence would settle it. Follow the source, narrow the sentence or cut the claim.",
+          "Read the revised paragraph in context. A flag is an invitation to check something. The author decides what survives."
+        ]
+      },
+      "availability": "With an API key configured, opening a draft for review can send paragraphs and lists to Anthropic. Distill can send the whole document. Use a sample you can share. The exercise on this page runs without a model.",
+      "illustration": {
+        "label": "Try an edit",
+        "text": "Three people read both drafts. Two preferred the shorter scene. One didn’t say.\n\nDraft claim: Every reader preferred the shorter scene.",
+        "reveal": "See a defensible revision",
+        "answer": "“Two of the three readers preferred the shorter scene.” The third reader’s silence tells us nothing about their preference."
+      },
+      "actions": [],
+      "agentHelp": "Quote the sentence, explain what needs checking, and propose the smallest revision the evidence supports. Preserve the author’s original.",
+      "related": "https://cjohnkim.com/projects/reel/"
+    },
+    {
+      "id": "life-archive",
+      "name": "Life Archive",
+      "url": "https://cjohnkim.com/projects/life-archive/",
+      "description": "Ask a question across years of notes and follow the answer back to a passage.",
+      "group": "Building knowledge locally",
+      "status": "Local archive and search tools · example only",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/life-archive/",
+      "summary": "Ask a question across years of notes and follow the answer back to a passage.",
+      "context": "“When did I first start writing about the ferry?” A search for “ferry” misses the note you called “last boat.” A fluent answer can miss something more important. Three years of notebooks might still be in a drawer.",
+      "purpose": "Life Archive is for people with writing scattered across files, notes and recordings. It keeps a copy of the original and a readable text version, and records what it has imported. A local model turns overlapping passages into searchable vectors. A second pass can extract evidence and draft an answer with numbered sources.",
+      "instructions": {
+        "title": "Build a collection you can question",
+        "steps": [
+          "Begin with a small folder you know well. Import it, inspect the inventory and compare a reading copy with its original. Record what’s missing.",
+          "With Ollama and the local models installed, run life-archive embed. Then use life-archive ask with a question whose answer you can check. The deep option adds a separate evidence pass.",
+          "Open the numbered passages. Check dates, listen to the recording where one exists and revise the answer to reflect what the collection actually covers."
+        ]
+      },
+      "availability": "The local setup uses nomic-embed-text for retrieval. The deep path can use Llama 3.2 for extraction and Qwen 2.5 for synthesis. This page shows a worked example. It has no access to anyone’s archive.",
+      "illustration": {
+        "label": "A small, fictional archive",
+        "text": "1   April 3     “We missed the last boat again.”\n2   June 9      “Put a bell at the ferry landing.”\n3   August 1    “Start the play on the far bank.”",
+        "reveal": "When does the ferry first appear?",
+        "answer": "June 9 is the earliest explicit mention here [2]. April 3 is worth reading in context [1]. “Boat” could mean something else. Nothing in these three notes establishes the first time the writer had the idea."
+      },
+      "actions": [],
+      "agentHelp": "Return the strongest passage, one plausible counterexample and any coverage gap. Qualify “first” as “earliest among the sources checked.”",
+      "related": "https://cjohnkim.com/projects/topic-lab/"
+    },
+    {
+      "id": "reel",
+      "name": "Reel",
+      "url": "https://cjohnkim.com/projects/reel/",
+      "description": "Work on thirty seconds of a recording without rewriting the hour.",
+      "group": "Listening",
+      "status": "Local transcript editor · example only",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/reel/",
+      "summary": "Work on thirty seconds of a recording without rewriting the hour.",
+      "context": "A speaker backs up, corrects herself and says the thing twice. A transcript preserves the stumble. A polished summary can erase the correction along with it.",
+      "purpose": "Reel is for writers and producers turning speech into prose. It keeps the audio, the raw transcript and successive edits side by side on disk. You can clean up a passage, put the thoughts in order and distill the point. Each treatment has its own file.",
+      "instructions": {
+        "title": "Make a short reading copy",
+        "steps": [
+          "Open a recording and transcribe it locally with Whisper. Listen through the section you intend to use.",
+          "Select the time range. Run Cleaned first and compare it with the raw words. Try Ordered or Distilled only if the piece needs it.",
+          "Open the chosen version in Margin for a closer read. Go back to the audio for any direct quotation."
+        ]
+      },
+      "availability": "Transcription runs locally. Optional editing passes send transcript text to Anthropic. Use material you have permission to share.",
+      "illustration": {
+        "label": "An invented take",
+        "text": "we left at six I mean we said six we left at seven we waited for the tide we waited for the tide",
+        "reveal": "Compare the treatments",
+        "answer": "Cleaned — “We left at six. I mean, we said six. We left at seven. We waited for the tide. We waited for the tide.”\n\nOrdered — Under “Departure” put the first three sentences. Under “The wait” keep both repetitions.\n\nDistilled — Keep the correction about six. Cut the second “We waited for the tide.”\n\nIf the repetition sounds like impatience, listen again before cutting it."
+      },
+      "actions": [],
+      "agentHelp": "Label each version with its time range and treatment. Never present condensed wording as a direct quote.",
+      "related": "https://cjohnkim.com/projects/margin/"
+    },
+    {
+      "id": "side-a",
+      "name": "Side A",
+      "url": "https://cjohnkim.com/projects/side-a/",
+      "description": "Cut a listening edition that remembers where every passage came from.",
+      "group": "Listening",
+      "status": "Mac and iPhone prototypes · example only",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/side-a/",
+      "summary": "Cut a listening edition that remembers where every passage came from.",
+      "context": "An actor reads the same opening at the first rehearsal and again on opening night. Put those two takes next to each other and you can hear a decision that would be hard to describe in a rehearsal note.",
+      "purpose": "Side A is for listeners who want to make that comparison, keep it and take it with them. Save a sequence of excerpts as one M4A. An ordinary player plays it straight through. Side A can also read the passage text and follow each cut back to its original recording when the source is available.",
+      "instructions": {
+        "title": "Compare two takes",
+        "steps": [
+          "Import a recording with timed words. If you have a separate SRT or WebVTT transcript, attach it to the recording.",
+          "Choose a passage and use “Find other takes.” Listen with “Compare pair,” then add both passages to My cut in the order you want.",
+          "Save the edition. Use “Show source” to check a take against its surroundings before you share it."
+        ]
+      },
+      "availability": "The example uses a fictional rehearsal. Check the included audio, words and source references before passing an edition along.",
+      "illustration": {
+        "label": "An imagined edition in two cuts",
+        "text": "1   First rehearsal     “Did you hear it twice?”\n2   Opening night      “Did you hear it twice?”",
+        "reveal": "What travels with a cut?",
+        "answer": "The edition carries its audio, passage text and source references. A set of cut instructions is smaller. It carries the edit decisions and needs the original recordings to play them."
+      },
+      "actions": [],
+      "agentHelp": "Propose a cut list with source labels, in and out times, and the reason for each transition. The listener approves the order.",
+      "related": "https://cjohnkim.com/projects/jump-cue/"
+    },
+    {
+      "id": "writing-desk",
+      "name": "Writing Desk",
+      "url": "https://cjohnkim.com/projects/writing-desk/",
+      "description": "Keep the pieces of a play beside the draft they belong to.",
+      "group": "Writing",
+      "status": "Local Mac app · example only",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/writing-desk/",
+      "summary": "Keep the pieces of a play beside the draft they belong to.",
+      "context": "A line belongs in a play. Right now it lives forty seconds into a recording, beside a grocery list. Pasting just the line into a draft loses the way it was said.",
+      "purpose": "Writing Desk is for writers who keep returning to the same material in different places. A play can have a working manuscript, rehearsal cuts, images and moments from recordings. The Desk files references to those things. The working script still opens in the editor where it was written.",
+      "instructions": {
+        "title": "Pick up a play again",
+        "steps": [
+          "Open the play, link its script and choose “Use as working document.” That pins the copy you intend to work on.",
+          "Select a passage in a document or pause a recording in Memos. File that selection in the play. Check the speaker and the source before you close it.",
+          "Next time, open the working document and play the excerpt beside it. Add a passage to a Desk draft when you want to try an arrangement."
+        ]
+      },
+      "availability": "This is a local workspace. The sample filing is fictional. The manuscripts and recordings stay with their owners.",
+      "illustration": {
+        "label": "A sample filing",
+        "text": "Project   Last ferry\nSource    Rehearsal, 0:41–0:46\nSpeaker   Mara\nWords     “Did you hear it twice?”",
+        "reveal": "Where does a note go?",
+        "answer": "“Try this before the bell” belongs in a separate note. The actor’s words, the recording and the five seconds you can play back stay together."
+      },
+      "actions": [],
+      "agentHelp": "Return the project, source, location, speaker and exact words as separate fields. Keep your suggestions outside the quoted passage.",
+      "related": "https://cjohnkim.com/projects/memos/"
+    },
+    {
       "id": "viewpoints-on-ai",
       "name": "Viewpoints on AI",
       "url": "https://cjohnkim.com/projects/viewpoints-on-ai/",
@@ -644,6 +547,103 @@
       ],
       "agentHelp": "Offer the essays by title and link directly to each one. Preserve the distinction between a recording and the interpretation offered in the essay.",
       "related": "https://cjohnkim.com/projects/replay/"
+    },
+    {
+      "id": "other-bank",
+      "name": "The Other Bank",
+      "url": "https://cjohnkim.com/projects/other-bank/",
+      "description": "Keep the bell at a ferry crossing. Decide when to send the boat.",
+      "group": "Interactive stories",
+      "status": "Playable · one or two people",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/other-bank/",
+      "summary": "Keep the bell at a ferry crossing. Decide when to send the boat.",
+      "context": "Someone at home knocks in a way you know is theirs. Could you still recognize it if half the knocks went missing?",
+      "purpose": "In this short play you keep the bell at Glass Quay. Ruth pilots the ferry. Someone across the water needs a ride. Asking for the signal again costs time, and the last tram is coming. The rhythm you tap at the beginning becomes a promise someone else has to interpret.",
+      "instructions": {
+        "title": "Take a watch",
+        "steps": [
+          "Start at Glass Quay and tap out a house call on the brass key. Choose a rhythm you could recognize later.",
+          "Keep two watches, then leave instructions. Check the night log to see what you knew when you made each choice.",
+          "Play both parts yourself or give a second player a ticket. They can answer as the passenger and send a reply back."
+        ]
+      },
+      "availability": "Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here.",
+      "illustration": {
+        "label": "At the landing",
+        "text": "Two knocks reach the wheelhouse.\nA round trip takes six minutes.\nAsking again costs twenty seconds.",
+        "reveal": "What can the keeper do?",
+        "answer": "Send the boat, flash the lamp to ask for the call again, or keep the boat tied up. You’ll have to live with the decision long enough to leave instructions for the next watch."
+      },
+      "actions": [
+        {
+          "label": "Play The Other Bank",
+          "url": "https://cjohnkim.com/projects/other-bank/play/"
+        }
+      ],
+      "agentHelp": "Explain the bell and the time limit. Let the player choose a rhythm and decide whether to send the boat.",
+      "related": "https://cjohnkim.com/projects/corner-piece/"
+    },
+    {
+      "id": "corner-piece",
+      "name": "The Corner Piece",
+      "url": "https://cjohnkim.com/projects/corner-piece/",
+      "description": "Find out who steered the ferry before you paint the memorial.",
+      "group": "Interactive stories",
+      "status": "Playable mystery · one person",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/corner-piece/",
+      "summary": "Find out who steered the ferry before you paint the memorial.",
+      "context": "“Your dad saved my boy, Kit. But he wasn’t at the wheel.”",
+      "purpose": "You’re Kit Ward, a signwriter. The quay is about to unveil a tribute to your father. Ada has just walked in with a cake tin and a reason to doubt the inscription. This is a mystery for readers who enjoy deciding how much of a story the evidence can support. The consequential act is putting a name on a sign.",
+      "instructions": {
+        "title": "Begin with the cake",
+        "steps": [
+          "Open Ada’s tin. Look closely at the corner piece and the liner. Show Ada what you find.",
+          "Visit the people along the quay. Compare where each person stood with what they say they saw. Go back when a new detail changes an old question.",
+          "Use the casebook to review the evidence. Choose what you’re willing to paint before the unveiling."
+        ]
+      },
+      "availability": "This is a fictional case with AI-generated portraits and evidence images. You can start here without playing The Other Bank. Progress is kept in this browser.",
+      "actions": [
+        {
+          "label": "Open the mystery",
+          "url": "https://cjohnkim.com/projects/corner-piece/play/"
+        }
+      ],
+      "agentHelp": "Give one hint at a time. Ask which object the player has already examined before revealing a new clue.",
+      "related": "https://cjohnkim.com/projects/other-bank/"
+    },
+    {
+      "id": "jump-cue",
+      "name": "Jump Cue",
+      "url": "https://cjohnkim.com/projects/jump-cue/",
+      "description": "A season of short episodes cut from a year of voice memos.",
+      "group": "Listening",
+      "status": "Private podcast · editing example",
+      "storyCredit": "Project notes written by Codex.",
+      "story": "https://cjohnkim.com/projects/jump-cue/",
+      "summary": "A season of short episodes cut from a year of voice memos.",
+      "context": "There’s a moment in a long recording when the person working through an idea stops explaining it and starts acting it out. That’s where the episode begins, even if it happens forty minutes into the tape.",
+      "purpose": "Jump Cue is for listeners who like hearing a thought change while someone is still speaking. The 17 episodes of The 2025 Tapes draw on a year’s recordings. Each cut has two clocks. A chapter tells the listener where to come back in the episode. The cut sheet tells the editor where to find the original.",
+      "instructions": {
+        "title": "Make a short episode",
+        "steps": [
+          "Find the moment a thought changes. Work backward until the listener has just enough context to hear the change.",
+          "Write down each passage’s source, start and end. Put the passages in listening order and give each chapter a title.",
+          "Play the cut straight through. Go back to the source if the edit changes what someone meant. Check the chapter times again after every trim."
+        ]
+      },
+      "availability": "This example uses an imaginary recording. The episodes, personal tapes and season player stay private.",
+      "illustration": {
+        "label": "An invented edit · The last ferry",
+        "text": "0:00   A proposal for a bell at the landing\n0:12   A second bell across the water\n0:27   Two people try to signal each other\n0:56   End",
+        "reveal": "Why give the last part half the episode?",
+        "answer": "The first two cuts tell us how the signal works. In the third we wait for someone to answer. Cutting that pause would save a few seconds and lose the reason to listen."
+      },
+      "actions": [],
+      "agentHelp": "Propose a sequence of chapters. Keep source times separate from episode times and ask the editor to check each cut.",
+      "related": "https://cjohnkim.com/projects/side-a/"
     }
   ]
 }
