@@ -231,8 +231,86 @@ $('form').onsubmit=async e=>{
   }catch{$('noteStatus').textContent='The note could not be saved.';}
 };
 
+// The order belongs to this search. Each row keeps its original audio and cue.
+const list=$('results');
+let cancelDrag;
+function updateArrows(){
+  matches.forEach(({up,down},index)=>{
+    up.disabled=index===0;
+    down.disabled=index===matches.length-1;
+  });
+}
+function moveClip(match,to,focus){
+  const from=matches.indexOf(match);
+  if(from<0||to===from||to<0||to>=matches.length)return;
+  matches.splice(from,1);
+  matches.splice(to,0,match);
+  list.insertBefore(match.li,matches[to+1]?.li||null);
+  updateArrows();
+  if(focus)(focus.disabled?(to===0?match.down:match.up):focus).focus({preventScroll:true});
+  reveal(list,match.li);
+  $('moved').textContent=match.item.title+' moved to '+(to+1)+' of '+matches.length+'.';
+  if(playing)$('progress').textContent=playbackLabel(playing);
+}
+function dragClip(event,match){
+  if(event.button!==0||cancelDrag)return;
+  const grip=event.currentTarget, id=event.pointerId;
+  grip.setPointerCapture(id);
+  match.li.classList.add('sorting');
+  let target=match;
+  function point(e){
+    if(e.pointerId!==id)return;
+    target.li.classList.remove('before','after');
+    const bounds=list.getBoundingClientRect();
+    if(e.clientY<bounds.top+16)list.scrollTop-=12;
+    if(e.clientY>bounds.bottom-16)list.scrollTop+=12;
+    target=matches.find(m=>e.clientY<m.li.getBoundingClientRect().bottom)||matches.at(-1);
+    if(target!==match)target.li.classList.add(matches.indexOf(target)<matches.indexOf(match)?'before':'after');
+  }
+  function cancel(){
+    target.li.classList.remove('before','after');
+    match.li.classList.remove('sorting');
+    grip.onpointermove=grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=null;
+    document.removeEventListener('keydown',escape);
+    cancelDrag=null;
+  }
+  function escape(e){if(e.key==='Escape')cancel();}
+  cancelDrag=cancel;
+  document.addEventListener('keydown',escape);
+  grip.onpointermove=point;
+  grip.onpointercancel=grip.onlostpointercapture=cancel;
+  grip.onpointerup=e=>{
+    if(e.pointerId!==id)return;
+    cancel();
+    moveClip(match,matches.indexOf(target));
+  };
+}
+function addOrderControls(match){
+  const header=match.li.firstElementChild;
+  const grip=document.createElement('div'),arrows=document.createElement('div');
+  grip.className='grip';
+  grip.textContent='⠿';
+  grip.title='Drag to change playback order';
+  grip.setAttribute('aria-hidden','true');
+  grip.onpointerdown=e=>dragClip(e,match);
+  arrows.className='arrows';
+  for(const [name,step,symbol] of [['up',-1,'↑'],['down',1,'↓']]){
+    const b=document.createElement('button');
+    b.className='link '+name;
+    b.textContent=symbol;
+    b.title='Move '+match.item.title+' at '+time(match.segment.start)+' '+name;
+    b.setAttribute('aria-label',b.title);
+    b.onclick=()=>moveClip(match,matches.indexOf(match)+step,b);
+    arrows.append(b);
+    match[name]=b;
+  }
+  header.prepend(grip);
+  header.append(arrows);
+}
 // Search transcript text only. Read the original audio on demand for the selected passage.
 function clearMatches(){
+  cancelDrag?.();
+  $('moved').textContent='';
   stopMatches();
   matches=[];
   $('results').replaceChildren();
@@ -256,21 +334,26 @@ function search(){
       mark.textContent=text.slice(index,index+phrase.length);
       p.append(text.slice(0,index),mark,text.slice(index+phrase.length));
       const header=document.createElement('div'),label=document.createElement('span');
-      const preview=document.createElement('button'),position=matches.length;
+      const preview=document.createElement('button'),match={item,segment,li,preview};
       header.className='row';
+      label.className='label';
       label.textContent=item.title+' · '+time(segment.start);
       preview.className='link preview';
       preview.textContent='Play';
       preview.setAttribute('aria-label','Play clip from '+label.textContent);
-      preview.onclick=()=>playing?.index===position?togglePause():startMatch(position,true);
+      preview.onclick=()=>playing?.match===match?togglePause():startMatch(matches.indexOf(match),true);
       open.className='link open';open.textContent='Open recording';
       open.setAttribute('aria-label','Open recording '+item.title+' at '+time(segment.start));
       open.onclick=()=>show(item.id,segment);
       header.append(preview,label,open);
       li.append(header,p);
       $('results').append(li);
-      matches.push({item,segment,li,preview});
+      matches.push(match);
     }
+  }
+  if(matches.length>1){
+    matches.forEach(addOrderControls);
+    updateArrows();
   }
   $('matches').hidden=$('back').hidden=$('queue').hidden=!matches.length;
   $('play').textContent=playLabel();
@@ -317,18 +400,20 @@ function stopMatches(message=''){
   $('play').textContent=playLabel();
   $('progress').textContent=message;
 }
+function playbackLabel({match,single}){
+  return (single?'':(matches.indexOf(match)+1)+' of '+matches.length+' · ')+match.item.title+' · '+time(match.segment.start);
+}
 function playClip(active){
-  const {match,index}=active;
-  const label=(active.single?'':(index+1)+' of '+matches.length+' · ')+match.item.title+' · '+time(match.segment.start);
+  const {match}=active;
   active.paused=false;
   updatePlay(active,'Pause');
-  $('progress').textContent=label;
+  $('progress').textContent=playbackLabel(active);
   clips.play().catch(error=>{
     if(playing!==active||active.paused)return;
     if(error.name==='NotAllowedError'){
       active.paused=true;
       updatePlay(active,'Resume');
-      $('progress').textContent='Press Resume to play '+label;
+      $('progress').textContent='Press Resume to play '+playbackLabel(active);
     }else stopMatches('Could not play '+match.item.title+'. Open the recording to check the audio.');
   });
 }
@@ -337,7 +422,7 @@ async function startMatch(index,single=false){
   const match=matches[index];
   if(!match){$('progress').textContent='Finished playing matches.';return;}
   audio.pause();
-  const active=playing={match,index,single};
+  const active=playing={match,single};
   $('stop').hidden=false;
   updatePlay(active,'Pause');
   $('progress').textContent='Opening '+match.item.title+'…';
@@ -354,7 +439,7 @@ async function startMatch(index,single=false){
     const next=()=>{
       if(playing!==active||active.paused)return;
       if(single)stopMatches();
-      else startMatch(index+1);
+      else startMatch(matches.indexOf(match)+1);
     };
     const check=()=>{
       clearTimeout(active.timer);

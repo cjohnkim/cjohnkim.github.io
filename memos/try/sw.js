@@ -1,12 +1,12 @@
 'use strict';
 // Bump this version when any of the static files changes.
 const prefix = 'cjohnkim-memos-try-shell-';
-const version = prefix + '2';
+const version = prefix + '3';
 const scope = self.registration.scope;
 const samples = new Set(['shopping','leaving','breakfast','home']
   .map(name=>new URL('samples/'+name+'.mp3',scope).href));
 const assets = new Set([
-  './', 'trial.js?v=4', 'trial.css?v=4', 'install.js', 'manifest.webmanifest', ...samples,
+  './', 'trial.js?v=5', 'trial.css?v=5', 'install.js', 'manifest.webmanifest', ...samples,
   'icon-192.png', 'icon-512.png', '/projects/reading.css'
 ].map(path => new URL(path, scope).href));
 const asset = url => new Request(url, {
