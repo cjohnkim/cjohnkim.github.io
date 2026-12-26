@@ -4,47 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' blob:; connect-src 'none'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Memos · Browser player</title>
+<title>Memos · Search and play voice memos</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="/projects/reading.css">
-<link rel="stylesheet" href="trial.css?v=3">
+<link rel="stylesheet" href="trial.css?v=4">
 </head>
 <body>
-<header><a href="../">Memos</a><span>Browser player</span><button type="button" class="link" id="install" aria-controls="installHelp" aria-expanded="false" hidden>Install</button></header>
+<header><a href="../">Memos</a><button type="button" class="link" id="install" aria-controls="installHelp" aria-expanded="false" hidden>Install</button></header>
 <aside id="installHelp" aria-label="Install Memos" hidden>
 <strong>Safari on macOS 14 or later</strong> · File → Add to Dock<br>
 <strong>Chrome on desktop</strong> · Menu → Cast, save, and share → Install page as app<br>
 <strong>Safari on iPhone or iPad</strong> · Share → Add to Home Screen
 </aside>
 <main>
-<section aria-label="Library">
-<h1>Find a phrase in your recordings</h1>
-<p>Choose one or more files. With a timed Apple transcript, you can search for a phrase and play the matching passages back to back. You can listen and take notes on any playable file.</p>
+<h1>Search voice memos</h1>
+<nav aria-label="Library">
+<button type="button" class="link" id="samples" aria-pressed="true">Sample memos</button>
+<button type="button" class="link" id="mine" aria-pressed="false">My recordings</button>
+</nav>
+<p id="intro">Four short memos with AI voices. Search for a word to hear just the parts where it comes up.</p>
+<noscript>Turn on JavaScript to search. <a href="samples/shopping.mp3">Listen to the shopping list</a>.</noscript>
+<section id="import" aria-label="Add recordings" hidden>
+<p>Choose Voice Memos files with timed Apple transcripts to search them together. You can play and take notes on other audio files too.</p>
 <p class="hint" id="privacy">Choose files you have permission to store here. Audio, filenames, transcripts and notes stay in this browser on this device. Clearing site data removes them. <span id="installNote">If you want the app in Safari, install it first, then add recordings inside it. The app has a separate library.</span></p>
 <div class="row">
 <label class="pick" for="file">Choose recordings</label>
 <input id="file" type="file" multiple accept=".m4a,.mp4,.mp3,.wav,.aac,audio/*" aria-describedby="privacy">
 <span id="count"></span>
 </div>
-<p id="status" role="status"></p>
 </section>
+<p id="status" role="status"></p>
 <section id="search" aria-label="Search transcripts" hidden>
 <form id="find" role="search" autocomplete="off">
-<label for="query">Search transcripts</label>
 <div class="row">
-<input id="query" type="search" placeholder="A phrase you remember" required maxlength="300" spellcheck="false">
+<input id="query" aria-label="Search transcripts" type="search" placeholder="A word or phrase" required maxlength="300" spellcheck="false">
 <button>Search</button>
 </div>
 </form>
-<p id="summary" role="status"></p>
-<div id="matches" hidden>
-<div class="row">
+<div id="suggestions" class="row" hidden>
+<span>Try</span>
+<button type="button" class="link">coffee</button>
+<button type="button" class="link">keys</button>
+<button type="button" class="link">milk</button>
+<button type="button" class="link">library</button>
+</div>
+<div class="row" id="controls">
+<div id="queue" hidden>
 <button id="play">Play matches</button>
 <button id="stop" class="link" hidden>Stop</button>
 </div>
+<span id="summary" role="status"></span>
+</div>
+<div id="matches" hidden>
 <audio id="clips" preload="metadata"></audio>
 <p id="progress" role="status"></p>
 <ol id="results"></ol>
@@ -52,7 +66,7 @@
 </section>
 <article id="recording" hidden>
 <div class="row">
-<label for="library">Saved recordings</label>
+<label for="library">Full memo</label>
 <select id="library" hidden></select>
 </div>
 <h2 id="title" tabindex="-1"></h2>
@@ -61,6 +75,7 @@
 <button class="link" id="back" hidden>Back to matches</button>
 <h3>Transcript</h3>
 <div id="passages"></div>
+<div id="annotations">
 <h3>Notes</h3>
 <div id="notes"></div>
 <form id="form" autocomplete="off">
@@ -69,10 +84,11 @@
 <button>Save note</button>
 <p id="noteStatus" role="status"></p>
 </form>
+</div>
 </article>
 </main>
 <footer><a href="../#mac">Connect Voice Memos with the Mac beta</a></footer>
-<script src="trial.js?v=3"></script>
+<script src="trial.js?v=4"></script>
 <script src="install.js"></script>
 </body>
 </html>

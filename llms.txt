@@ -6,7 +6,7 @@
 
 ## Projects
 
-- [Memos](https://cjohnkim.com/projects/memos/) — Find the same phrase in different recordings and play those moments together. Web app and Mac beta. [Open Memos](https://cjohnkim.com/memos/try/).
+- [Memos](https://cjohnkim.com/projects/memos/) — Find the same phrase in different recordings and play those moments together. Web app and Mac beta. [Play the demo](https://cjohnkim.com/memos/try/).
 - [Replay](https://cjohnkim.com/projects/replay/) — Step through a conversation and find where the answer changed. Browser viewer. [Open browser example](https://cjohnkim.com/projects/replay/play/).
 - [PostSketch](https://cjohnkim.com/projects/postsketch/) — Comparing different redraws of one sketch. Web studio. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
 - [Plainstage](https://cjohnkim.com/projects/plainstage/) — Writing a play in plain text. Web editor for plays. [Open the Plainstage library](https://plainstage.io/library).

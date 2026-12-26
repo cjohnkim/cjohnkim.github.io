@@ -2,6 +2,26 @@
 const $ = id => document.getElementById(id);
 const audio = $('audio'), clips = $('clips');
 const drafts = new Map();
+// Fictional voice notes. Each cue points into the actual MP3. Only imported
+// recordings belong in the IndexedDB audio and recordings stores.
+const examples = [
+  ['shopping','Shopping list',2.98,7.72,
+    'Eggs, milk, uh, paper towels.',
+    'Oh, and coffee filters. The little ones. The big ones fold over.'],
+  ['leaving','On the way out',3.28,6.69,
+    'The library books are in the blue bag.',
+    'I put the spare keys in the side pocket.'],
+  ['breakfast','Breakfast',4.53,7.94,
+    'That coffee place across from the library opens at seven.',
+    'Get Mom one of those almond cookies.'],
+  ['home','Back home',5.14,10.02,
+    'I found my keys. I left them next to the coffee grinder.',
+    'Oh, and skip the milk. There’s a whole carton behind the orange juice.']
+].map(([name,title,split,end,first,second])=>({
+  id:'sample-'+name,title,src:'samples/'+name+'.mp3',
+  segments:[{start:0,end:split,text:first},{start:split,end,text:second}]
+}));
+let demo=true, personal=[], personalFocus, sampleFocus, sampleQuery='coffee', ownQuery='';
 let db, current, objectURL, serial=0, rows=[];
 let matches=[], playing=null;
 const say = text => {$('status').textContent=text;};
@@ -53,17 +73,48 @@ function reveal(box,child){
   const bounds=box.getBoundingClientRect(), row=child.getBoundingClientRect();
   if(row.top<bounds.top || row.bottom>bounds.bottom)box.scrollTop+=row.top-bounds.top;
 }
-async function refreshList(preferred){
-  rows=await request(db.transaction('recordings').objectStore('recordings').getAll());
-  rows.sort((a,b)=>b.created-a.created);
+async function refreshList(){
+  personal=await request(db.transaction('recordings').objectStore('recordings').getAll());
+  personal.sort((a,b)=>b.created-a.created);
+}
+async function selectLibrary(useSamples, preferred){
+  if(rows.length){
+    if(demo)sampleQuery=$('query').value;
+    else ownQuery=$('query').value;
+  }
+  ++serial;
+  clearMatches();
+  audio.pause();
+  say('');
+  demo=useSamples;
+  rows=demo?examples:personal;
+  $('samples').setAttribute('aria-pressed',String(demo));
+  $('mine').setAttribute('aria-pressed',String(!demo));
+  $('import').hidden=demo;
+  $('intro').hidden=$('suggestions').hidden=!demo;
+  $('recording').classList.toggle('sample',demo);
+  $('query').value=demo?sampleQuery:ownQuery;
   $('library').replaceChildren(...rows.map(r=>new Option(r.title,r.id)));
   $('library').hidden=!rows.length;
   const searchable=rows.filter(r=>r.segments.length).length;
   $('search').hidden=!searchable;
   $('count').textContent=rows.length ? searchable+' of '+rows.length+' searchable.' : '';
-  if(rows.length)await show(rows.some(r=>r.id===preferred)?preferred:rows[0].id);
-  else try{localStorage.removeItem('memos-trial-focus');}catch{}
+  if(searchable&&$('query').value.trim())search();
+  $('recording').hidden=!rows.length;
+  if(rows.length){
+    const id=preferred||(demo?sampleFocus:personalFocus);
+    await show(rows.some(r=>r.id===id)?id:rows[0].id);
+  }else if(!db)say('Local storage is unavailable. You can still play the sample memos.');
 }
+function choose(useSamples){
+  // A fresh visit through the public demo link always starts on samples.
+  // Reloading this tab can still take you back to your own files.
+  try{history.replaceState(null,'',useSamples?'#demo':'#mine');}catch{}
+  try{localStorage.setItem('memos-trial-library',useSamples?'samples':'mine');}catch{}
+  return selectLibrary(useSamples);
+}
+$('samples').onclick=()=>choose(true);
+$('mine').onclick=()=>choose(false);
 async function showNotes(id){
   const notes=await request(db.transaction('notes').objectStore('notes').index('memo').getAll(id));
   if(current?.id!==id)return;
@@ -89,12 +140,12 @@ async function show(id,segment){
   try{
     if(!item)throw new Error();
     if(current!==item){
-      const file=await readAudio(id);
+      const file=item.src?null:await readAudio(id);
       if(version!==serial)return;
-      const url=URL.createObjectURL(file.blob);
+      const url=item.src||URL.createObjectURL(file.blob);
       audio.pause();
       if(objectURL)URL.revokeObjectURL(objectURL);
-      objectURL=url;
+      objectURL=item.src?null:url;
       audio.src=url;
       $('audioStatus').textContent='';
       if(current)drafts.set(current.id,$('note').value);
@@ -115,7 +166,11 @@ async function show(id,segment){
         b.onclick=()=>playSource(s);
         p.append(b,document.createTextNode(s.text.trim()));$('passages').append(p);
       }
-      try{localStorage.setItem('memos-trial-focus',id);}catch{}
+      if(item.src)sampleFocus=id;
+      else {
+        personalFocus=id;
+        try{localStorage.setItem('memos-trial-focus',id);}catch{}
+      }
     }
     if(segment){
       $('title').focus();
@@ -128,9 +183,9 @@ async function show(id,segment){
     }
     return;
   }
-  try{await showNotes(id);}catch{if(version===serial)$('noteStatus').textContent='Could not load saved notes.';}
+  if(db)try{await showNotes(id);}catch{if(version===serial)$('noteStatus').textContent='Could not load saved notes.';}
 }
-audio.onerror=()=>{$('audioStatus').textContent='This browser could not decode the recording. Try an M4A export.';};
+audio.onerror=()=>{$('audioStatus').textContent=demo?'Could not load this sample. Reload to try again.':'This browser could not decode the recording. Try an M4A export.';};
 audio.onplay=()=>{if(!audio.paused)stopMatches();};
 $('library').onchange=()=>{say('');return show($('library').value);};
 $('file').onchange=async()=>{
@@ -152,9 +207,8 @@ $('file').onchange=async()=>{
       }catch{failed.push(file.name);}
     }
     if(saved.length){
-      clearMatches();
-      await refreshList(saved[0].id);
-      if($('query').value.trim()&&!$('search').hidden)search();
+      await refreshList();
+      await selectLibrary(false,saved[0].id);
     }
     const missing=saved.filter(r=>!r.segments.length).length;
     say([
@@ -169,7 +223,7 @@ $('form').onsubmit=async e=>{
   e.preventDefault();const text=$('note').value.trim(),id=current?.id;if(!text||!id)return;
   try{
     const tx=db.transaction('notes','readwrite');tx.objectStore('notes').add({memo:id,text});await commit(tx);
-    if(current.id===id){
+    if(current?.id===id){
       if($('note').value.trim()===text)$('note').value='';
       await showNotes(id);
       $('noteStatus').textContent='Note saved on this device.';
@@ -182,7 +236,7 @@ function clearMatches(){
   stopMatches();
   matches=[];
   $('results').replaceChildren();
-  $('matches').hidden=$('back').hidden=true;
+  $('matches').hidden=$('back').hidden=$('queue').hidden=true;
   $('summary').textContent='';
 }
 function search(){
@@ -201,73 +255,107 @@ function search(){
       const mark=document.createElement('mark'), open=document.createElement('button');
       mark.textContent=text.slice(index,index+phrase.length);
       p.append(text.slice(0,index),mark,text.slice(index+phrase.length));
-      open.className='link';open.textContent='Open recording';
+      const header=document.createElement('div'),label=document.createElement('span');
+      const preview=document.createElement('button'),position=matches.length;
+      header.className='row';
+      label.textContent=item.title+' · '+time(segment.start);
+      preview.className='link preview';
+      preview.textContent='Play';
+      preview.setAttribute('aria-label','Play clip from '+label.textContent);
+      preview.onclick=()=>playing?.index===position?togglePause():startMatch(position,true);
+      open.className='link open';open.textContent='Open recording';
       open.setAttribute('aria-label','Open recording '+item.title+' at '+time(segment.start));
       open.onclick=()=>show(item.id,segment);
-      li.append(item.title+' · '+time(segment.start)+' · ',open,p);
+      header.append(preview,label,open);
+      li.append(header,p);
       $('results').append(li);
-      matches.push({item,segment,li});
+      matches.push({item,segment,li,preview});
     }
   }
-  $('matches').hidden=$('back').hidden=!matches.length;
+  $('matches').hidden=$('back').hidden=$('queue').hidden=!matches.length;
+  $('play').textContent=playLabel();
   $('summary').textContent=matches.length?
+    demo?'From '+sources.size+(sources.size===1?' memo':' memos'):
     matches.length+(matches.length===1?' passage':' passages')+' in '+sources.size+(sources.size===1?' recording.':' recordings.'):
     'No matching passages. Try a shorter phrase from a transcript.';
 }
 $('find').onsubmit=e=>{e.preventDefault();search();};
-$('query').oninput=clearMatches;
+$('query').oninput=()=>{
+  if(demo&&$('query').value.trim())search();
+  else clearMatches();
+};
+for(const button of $('suggestions').querySelectorAll('button')){
+  button.onclick=()=>{$('query').value=button.textContent;search();};
+}
 $('back').onclick=()=>$('play').focus();
 
 // The queue uses its own audio element so switching excerpts never changes a draft note.
+function playLabel(){
+  return demo?'Play '+matches.length+(matches.length===1?' clip':' clips'):'Play matches';
+}
+function updatePlay(active,action){
+  const {match:{preview,item,segment},single}=active;
+  preview.textContent=action;
+  preview.setAttribute('aria-label',action+' clip from '+item.title+' at '+time(segment.start));
+  preview.toggleAttribute('data-playing',action==='Pause');
+  $('play').toggleAttribute('data-playing',!single&&action==='Pause');
+  $('play').textContent=single||action==='Play'?playLabel():action;
+}
 function stopMatches(message=''){
   const active=playing;
   playing=null;
   if(active){
     clearTimeout(active.timer);
     active.match.li.removeAttribute('aria-current');
-    clips.onended=clips.ontimeupdate=clips.onplaying=clips.onerror=null;
+    updatePlay(active,'Play');
+    clips.onended=clips.ontimeupdate=clips.onplaying=clips.onerror=clips.onloadedmetadata=null;
     clips.pause();
     clips.removeAttribute('src');
-    if(active.url)URL.revokeObjectURL(active.url);
+    if(active.url&&!active.match.item.src)URL.revokeObjectURL(active.url);
   }
   $('stop').hidden=true;
-  $('play').textContent='Play matches';
+  $('play').textContent=playLabel();
   $('progress').textContent=message;
 }
 function playClip(active){
   const {match,index}=active;
-  const label=(index+1)+' of '+matches.length+' · '+match.item.title+' · '+time(match.segment.start);
+  const label=(active.single?'':(index+1)+' of '+matches.length+' · ')+match.item.title+' · '+time(match.segment.start);
   active.paused=false;
-  $('play').textContent='Pause';
+  updatePlay(active,'Pause');
   $('progress').textContent=label;
   clips.play().catch(error=>{
     if(playing!==active||active.paused)return;
     if(error.name==='NotAllowedError'){
       active.paused=true;
-      $('play').textContent='Resume';
+      updatePlay(active,'Resume');
       $('progress').textContent='Press Resume to play '+label;
     }else stopMatches('Could not play '+match.item.title+'. Open the recording to check the audio.');
   });
 }
-async function startMatch(index){
+async function startMatch(index,single=false){
   stopMatches();
   const match=matches[index];
   if(!match){$('progress').textContent='Finished playing matches.';return;}
   audio.pause();
-  const active=playing={match,index};
+  const active=playing={match,index,single};
   $('stop').hidden=false;
-  $('play').textContent='Pause';
+  updatePlay(active,'Pause');
   $('progress').textContent='Opening '+match.item.title+'…';
   match.li.setAttribute('aria-current','true');
   reveal($('results'),match.li);
   const fail=()=>{if(playing===active)stopMatches('Could not play '+match.item.title+'. Open the recording to check the audio.');};
   try{
-    const file=await readAudio(match.item.id);
+    // Start sample playback in the click itself, including on mobile Safari.
+    const file=match.item.src?null:await readAudio(match.item.id);
     if(playing!==active)return;
-    active.url=URL.createObjectURL(file.blob);
+    active.url=match.item.src||URL.createObjectURL(file.blob);
     const {start,end}=match.segment;
     const until=end>start?end:start+20;
-    const next=()=>{if(playing===active&&!active.paused)startMatch(index+1);};
+    const next=()=>{
+      if(playing!==active||active.paused)return;
+      if(single)stopMatches();
+      else startMatch(index+1);
+    };
     const check=()=>{
       clearTimeout(active.timer);
       if(playing!==active||active.paused)return;
@@ -278,26 +366,50 @@ async function startMatch(index){
     clips.onerror=fail;
     clips.onended=next;
     clips.onplaying=clips.ontimeupdate=check;
+    clips.onloadedmetadata=()=>{
+      if(playing===active&&clips.currentTime<start)clips.currentTime=start;
+    };
     clips.src=active.url;
     clips.currentTime=start;
     if(!active.paused)playClip(active);
   }catch{fail();}
 }
-$('play').onclick=()=>{
-  if(!playing)return startMatch(0);
+function togglePause(){
   if(playing.paused){
     playing.paused=false;
     if(playing.url)playClip(playing);
-    else $('play').textContent='Pause';
+    else updatePlay(playing,'Pause');
   }else{
     playing.paused=true;
     clearTimeout(playing.timer);
     clips.pause();
-    $('play').textContent='Resume';
+    updatePlay(playing,'Resume');
   }
-};
+}
+$('play').onclick=()=>!playing||playing.single?startMatch(0):togglePause();
 $('stop').onclick=()=>stopMatches();
-(async()=>{db=await database();let id;
-  try{id=localStorage.getItem('memos-trial-focus');}catch{}
-  await refreshList(id);
-})().catch(()=>say('Local storage is unavailable. Open this page in a regular browser window.'));
+(async()=>{
+  // The public demo also works when the visitor blocks browser storage.
+  // Opening the installed app or returning to a chosen library restores it.
+  const installed=navigator.standalone||window.matchMedia?.('(display-mode: standalone)').matches;
+  let savedMode;
+  try{
+    personalFocus=localStorage.getItem('memos-trial-focus');
+    savedMode=localStorage.getItem('memos-trial-library');
+  }catch{}
+  $('annotations').hidden=true;
+  $('file').disabled=true;
+  const initial=selectLibrary(true);
+  try{
+    db=await database();
+    await refreshList();
+    if(!personal.length)try{localStorage.removeItem('memos-trial-focus');}catch{}
+    $('annotations').hidden=false;
+    $('file').disabled=false;
+  }catch{db=null;}
+  await initial;
+  const restore=installed&&personal.length&&savedMode!=='samples'&&location.hash!=='#demo';
+  if(!demo||location.hash==='#mine'||restore){
+    await selectLibrary(false);
+  }else if(db&&current)await showNotes(current.id);
+})().catch(()=>say('Could not open saved notes.'));

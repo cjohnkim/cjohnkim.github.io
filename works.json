@@ -57,14 +57,14 @@
       "instructions": {
         "title": "Get started",
         "steps": [
-          "Choose two recordings with timed Apple transcripts. Search for a phrase they have in common. Press Play matches to hear the clips in order. Open recording takes you back to that moment in the full memo.",
-          "Open Memos and choose Install before adding files. On a Mac with Safari, choose File → Add to Dock. Open the app from the Dock and add your recordings there.",
+          "Press “Play 3 clips” to hear where “coffee” comes up. Then try “keys” or “milk.” Choose “Open recording” to hear that part in context.",
+          "Choose Install before adding files. In Safari on a Mac, choose File → Add to Dock. Open the app, click My recordings and choose Voice Memos files with timed Apple transcripts.",
           "For automatic imports, download Memos Beta. Move the app to Applications, open it and choose Setup → Connect Voice Memos. You can also make a story with a local model in Ollama."
         ],
         "choices": [
           {
             "title": "Try it in your browser",
-            "detail": "No account or model needed. You can play and take notes on files without transcripts. The web app can’t transcribe them."
+            "detail": "Four sample memos with AI voices. You don’t need an account or any files."
           },
           {
             "title": "Keep it on your device",
@@ -78,7 +78,7 @@
       },
       "actions": [
         {
-          "label": "Open Memos",
+          "label": "Play the demo",
           "url": "https://cjohnkim.com/memos/try/"
         },
         {
