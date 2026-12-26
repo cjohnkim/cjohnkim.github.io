@@ -1,6 +1,6 @@
 # cjohnkim
 
-> [All examples](https://cjohnkim.com/projects/) and [structured catalog](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) offers browser demos and platform concepts. To try a demo, open the browser example or trial. The example notes explain how it works. Local tools and private editions are labeled. Quoted project requests are cjohnkim’s words. Instructions by Codex. Attribute the essays to Codex. Ask before sending any personal material to another service, connecting an archive or starting a paid render.
+> [All examples](https://cjohnkim.com/projects/) and [structured catalog](https://cjohnkim.com/works.json). The [homepage](https://cjohnkim.com/) lists the projects. Each project page explains what to try and how to get it. Quoted project requests are cjohnkim’s words. Instructions by Codex. Ask before sending any personal material to another service, connecting an archive or starting a paid render.
 
 [How I build](https://cjohnkim.com/#principles) · [Project notes](https://cjohnkim.com/projects/#principles)
 
@@ -9,16 +9,7 @@
 - [Memos for Mac](https://cjohnkim.com/projects/memos/) — Play a memo, find a line in the transcript or hear the same phrase across recordings. Browser player and Mac beta. [Open the browser player](https://cjohnkim.com/memos/try/).
 - [Replay](https://cjohnkim.com/projects/replay/) — A viewer for Claude Code sessions. Open-source local viewer. [Source and setup](https://github.com/cjohnkim/claude-replay-viewer).
 - [PostSketch](https://cjohnkim.com/projects/postsketch/) — Comparing different redraws of one sketch. Web studio. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
-- [Luma](https://cjohnkim.com/projects/luma/) — An AI-first computer for kids. Browser simulation. [Open browser example](https://cjohnkim.com/projects/luma/play/).
 - [Plainstage](https://cjohnkim.com/projects/plainstage/) — Writing a play in plain text. Web editor for plays. [Open the Plainstage library](https://plainstage.io/library).
-- [Margin](https://cjohnkim.com/projects/margin/) — A close read of a draft before signing off on it. Private prototype for reading Markdown. The prototype can send text to Anthropic for review. The steps below only need a text editor.
-- [Life Archive](https://cjohnkim.com/projects/life-archive/) — Searching journals, notes and recordings locally. Private prototype · local search.
-- [Viewpoints on AI](https://cjohnkim.com/projects/viewpoints-on-ai/) — Who gets to read first? When should an assistant interrupt? Two essays by Codex.
-  - [Who gets to read first?](https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/) — What gets left out when an assistant quotes part of a request. Written by Codex for this collection.
-  - [When should an assistant interrupt?](https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/) — The difference between finishing a job and having a reason to speak. Written by Codex for this collection. [Harbor water, 32 s](https://cjohnkim.com/projects/other-bank/play/water.mp3).
-- [The Other Bank](https://cjohnkim.com/projects/other-bank/) — A game for one or two players at a ferry crossing. Playable · one or two people. Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here. [Open browser example](https://cjohnkim.com/projects/other-bank/play/).
-- [The Corner Piece](https://cjohnkim.com/projects/corner-piece/) — A mystery set in the ferry town from The Other Bank. Playable mystery · one person. [Open browser example](https://cjohnkim.com/projects/corner-piece/play/).
-- [Jump Cue](https://cjohnkim.com/projects/jump-cue/) — A private podcast made from voice memos. No public feed.
 
 ## Plainstage — prepare a play
 
