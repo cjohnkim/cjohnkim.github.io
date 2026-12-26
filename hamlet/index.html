@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101b22">
+<title>My Hamlet · cjohnkim</title>
+<meta name="description" content="A one-person performance of scenes from William Shakespeare’s Hamlet. All voices by cjohnkim.">
+<link rel="canonical" href="https://cjohnkim.com/hamlet/">
+<style>
+:root{color-scheme:dark;--ink:#f5f0e7;--gold:#f5ca83;--muted:#acc0c7;--line:#35454e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:#101b22;color:var(--ink)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 69% 0,#213541,transparent 60%);font:18px/1.4 Georgia,serif}
+main{width:min(680px,89%);margin:auto;padding:clamp(34px,7vh,82px) 0 44px}
+header{position:relative;isolation:isolate;margin-bottom:36px}
+p,h1,h2,ol{margin:0;padding:0}
+h1{font:normal clamp(48px,10vw,90px)/1.14 "Iowan Old Style","Times New Roman",serif;letter-spacing:-.045em;margin:10px 0}
+.eyebrow,h2{font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.credit{color:#cbd6d8;font-size:17px}
+.night{z-index:-1;position:absolute;right:-2%;width:31%;top:50%;transform:translateY(-50%);color:var(--muted)}
+a{color:inherit;text-underline-offset:.18em}
+audio{width:100%}
+button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+#controls{display:flex;align-items:center;gap:clamp(14px,4vw,26px)}
+#toggle{background:var(--gold);color:#111e25;height:64px;width:64px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+#toggle:hover{background:#ffdfa6}
+#toggle svg{width:42%;fill:currentColor}
+#toggle .pause,.playing #toggle .play{display:none}
+.playing #toggle .pause{display:block}
+.track{flex:auto;min-width:0}
+.scrub{position:relative;height:56px}
+#wave{width:100%;height:100%;display:block}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}
+.scrub:focus-within{outline:1px solid var(--gold);outline-offset:4px}
+.clock,time{color:var(--muted);font:13px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.clock{display:flex;justify-content:space-between;padding-top:5px}
+#elapsed{color:var(--gold)}
+#error{font:15px/1.5 var(--sans);margin:14px 0}
+section{margin-top:36px}
+h2{color:var(--muted);margin-bottom:12px}
+ol{list-style:none;border-bottom:1px solid var(--line)}
+li{border-top:1px solid var(--line)}
+li button{display:grid;width:100%;grid-template-columns:25px 1fr auto;align-items:center;gap:6px;min-height:51px;text-align:left;line-height:1.25;padding:10px 2px}
+li button:before{content:"";width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;opacity:0}
+li button:hover,li button[aria-current],li button[aria-current] time{color:var(--gold)}
+li button:hover:before,li button[aria-current]:before{opacity:1}
+li small{display:inline-block;font:italic 14px Georgia,serif;color:var(--muted);margin-left:8px}
+footer{display:flex;align-items:center;justify-content:space-between;margin-top:26px;font:14px var(--sans);color:var(--muted)}
+@media(max-width:560px){
+ main{padding-top:40px}
+ header{margin-bottom:26px}
+ h1{font-size:12.6vw}
+ .credit{font-size:15px}
+ .eyebrow,h2{font-size:10px;letter-spacing:.15em}
+ .night{width:26%;right:-1.5%;top:46%}
+ #toggle{width:54px;height:54px}
+ .scrub{height:46px}
+ li button{grid-template-columns:15px 1fr auto;font-size:17px}
+ li small{display:block;margin:3px 0 0;font-size:13px}
+ section{margin-top:28px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="night" viewBox="0 0 210 156" aria-hidden="true">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#ffdfab" stop-opacity=".16"/><stop offset="1" stop-color="#ffdfab" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mist"><stop stop-color="#9cb6c1" stop-opacity="0"/><stop offset=".6" stop-color="#9cb6c1"/><stop offset="1" stop-color="#9cb6c1" stop-opacity="0"/></linearGradient>
+</defs>
+<circle cx="119" cy="57" r="56" fill="url(#halo)"/>
+<circle cx="119" cy="57" r="19" fill="#f9d69d"/>
+<path fill="#263b46" d="M60 65l102-4-76 6zm35 5 76-3-54 5z"/>
+<g fill="none" stroke="url(#mist)" stroke-width=".85">
+ <path d="M0 98h210M18 102l145-1M43 106h98M90 109h65M53 112h78M90 116h79M70 120h81M103 124h57M84 128h74M93 132h49M87 136h60"/>
+ <path opacity=".6" d="M7 59l70-2M24 52l89-4M28 77l110-3M116 32l85-5M141 39l60-3"/>
+</g>
+<path fill="none" stroke="#efd09b" stroke-width="1.2" opacity=".75" d="M112 99h15m-12 4h10m-15 3h11m-5 5h11m-14 4h6m-1 5h6m-13 6h4"/>
+<path d="M135 98l13-7 4-1 2-6 5-1V65h-2V53h6v5h5v-5h6v5h5v-5h6v12h-2v12h5v4h5v-4h5v20z" fill="#101b22"/>
+<path stroke="#9fb3bc" fill="none" d="M135 98l13-7 4-1 2-6 5-1V65h-2V53h6m5 5v-5h6m5 5v-5h6"/>
+<path fill="#f4c784" d="M165 75v-5a1 1 0 0 1 2 0v5z"/>
+</svg>
+<p class="eyebrow">William Shakespeare</p>
+<h1><i>My</i> Hamlet</h1>
+<p class="credit">All voices by cjohnkim</p>
+</header>
+<audio id="recording" controls preload="metadata" src="./my-hamlet.mp3" aria-label="My Hamlet"></audio>
+<div id="controls" hidden>
+ <button id="toggle" aria-label="Play My Hamlet" title="Play">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 2.5 22 12 6 21.5z"/><path class="pause" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>
+ </button>
+ <div class="track">
+  <div class="scrub">
+   <svg id="wave" viewBox="0 0 896 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs><clipPath id="played"><rect id="fill" height="100" width="0"/></clipPath><path id="levels" d="M2 21v58M6 8v84M10 14v72M14 8v85M18 21v58M22 9v83M26 18v65M30 6v89M34 22v57M38 8v85M42 8v85M46 22v57M50 18v65M54 28v44M58 9v83M62 6v88M66 10v81M70 9v82M74 13v75M78 9v82M82 8v85M86 6v88M90 24v52M94 7v86M98 12v77M102 10v81M106 5v90M110 8v84M114 8v84M118 8v85M122 8v84M126 8v85M130 15v71M134 8v84M138 12v77M142 10v80M146 12v77M150 15v70M154 10v81M158 14v73M162 47v6M166 14v72M170 9v82M174 5v90M178 5v90M182 6v88M186 5v91M190 10v81M194 14v72M198 13v75M202 4v92M206 5v91M210 11v78M214 32v36M218 35v30M222 8v85M226 13v75M230 16v69M234 9v83M238 15v71M242 22v57M246 7v86M250 8v85M254 11v78M258 10v80M262 9v82M266 9v83M270 9v83M274 18v64M278 14v73M282 15v70M286 12v76M290 6v89M294 6v88M298 8v85M302 11v78M306 11v79M310 8v85M314 8v85M318 9v83M322 9v82M326 6v89M330 11v79M334 11v79M338 11v79M342 8v85M346 10v81M350 12v76M354 8v85M358 9v83M362 9v82M366 13v75M370 8v85M374 7v86M378 12v76M382 26v49M386 8v84M390 9v83M394 9v82M398 9v82M402 4v93M406 3v94M410 11v79M414 8v84M418 10v81M422 7v86M426 6v88M430 18v65M434 6v89M438 6v88M442 10v80M446 3v94M450 5v91M454 9v82M458 11v79M462 7v86M466 12v77M470 11v79M474 7v86M478 8v85M482 15v71M486 12v77M490 15v70M494 7v86M498 7v87M502 17v66M506 10v81M510 5v91M514 6v88M518 11v79M522 11v79M526 7v86M530 5v90M534 7v86M538 6v89M542 12v76M546 26v49M550 9v82M554 7v86M558 5v90M562 10v81M566 16v69M570 12v77M574 9v82M578 14v73M582 6v88M586 30v40M590 13v74M594 5v91M598 5v91M602 7v86M606 12v76M610 5v90M614 16v68M618 28v45M622 12v77M626 20v61M630 35v31M634 11v78M638 22v56M642 16v69M646 9v83M650 26v48M654 33v34M658 13v74M662 35v30M666 7v86M670 12v76M674 10v80M678 17v67M682 12v77M686 14v73M690 14v73M694 11v78M698 13v74M702 10v81M706 16v68M710 18v64M714 22v57M718 12v76M722 14v73M726 14v72M730 13v75M734 18v64M738 13v74M742 13v74M746 11v79M750 13v74M754 10v80M758 23v55M762 10v81M766 8v84M770 11v79M774 17v66M778 5v91M782 8v84M786 16v69M790 8v85M794 10v81M798 6v88M802 11v79M806 9v83M810 14v73M814 10v80M818 9v83M822 10v81M826 10v81M830 9v83M834 7v87M838 11v79M842 8v84M846 7v87M850 8v84M854 7v87M858 8v85M862 9v82M866 9v82M870 10v80M874 8v84M878 10v80M882 39v22M886 13v75M890 13v75M894 7v87"/></defs>
+    <use href="#levels" stroke="#92a8b3" stroke-width="2.5"/>
+    <use href="#levels" clip-path="url(#played)" stroke="#f5ca83" stroke-width="2.5"/>
+    <path id="needle" stroke="#fff1ce" stroke-width="3" d="M1 0V100"/>
+   </svg>
+   <input type="range" id="seek" aria-label="Seek through My Hamlet" min="0" max="730.18" value="0" step="0.1">
+  </div>
+  <div class="clock"><span id="elapsed">0:00</span><span id="total">12:10</span></div>
+ </div>
+</div>
+<p id="error" role="status" hidden>Can’t play the recording here. <a href="./my-hamlet.mp3">Open the MP3</a></p>
+<section id="scenes" hidden>
+<h2>Scenes</h2>
+<ol>
+<li><button data-start="0.0"><span>Who’s there?</span><time datetime="PT0.0S">0:00</time></button></li>
+<li><button data-start="129.8"><span>Seems, madam?</span><time datetime="PT129.8S">2:09</time></button></li>
+<li><button data-start="312.2"><span>I think I saw him yesternight</span><time datetime="PT312.2S">5:12</time></button></li>
+<li><button data-start="494.42"><span>My uncle killed his brother<small>Rehearsal</small></span><time datetime="PT494.42S">8:14</time></button></li>
+<li><button data-start="556.12"><span>What would he do?<small>Rehearsal</small></span><time datetime="PT556.12S">9:16</time></button></li>
+<li><button data-start="581.38"><span>To be, or not to be</span><time datetime="PT581.38S">9:41</time></button></li>
+<li><button data-start="631.8"><span>There’s the respect</span><time datetime="PT631.8S">10:31</time></button></li>
+<li><button data-start="699.23"><span>Soft you now</span><time datetime="PT699.23S">11:39</time></button></li>
+</ol>
+</section>
+<footer><a href="/">cjohnkim</a><a download="My Hamlet.mp3" href="./my-hamlet.mp3">Download MP3</a></footer>
+</main>
+<script>
+(() => {
+ const el = id => document.getElementById(id);
+ const audio=el('recording'), toggle=el('toggle'), seek=el('seek');
+ const rows=Array.from(document.querySelectorAll('li button'));
+ const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ const error=()=>{el('error').hidden=false};
+ function draw(){
+   const t=audio.currentTime;
+   const at=896*t/Number(seek.max);
+   seek.value=String(t);
+   el('elapsed').textContent=clock(t);
+   seek.setAttribute('aria-valuetext',clock(t)+' of '+el('total').textContent);
+   el('fill').setAttribute('width',at);
+   el('needle').setAttribute('transform','translate('+Math.min(893,at)+' 0)');
+   rows.forEach((row,i)=>{
+     if (+row.dataset.start<=t && (!rows[i+1]||+rows[i+1].dataset.start>t)) row.setAttribute('aria-current','true');
+     else row.removeAttribute('aria-current');
+   });
+ }
+ function state(){
+   const playing=!audio.paused && !audio.ended;
+   el('controls').classList.toggle('playing',playing);
+   toggle.title=playing?'Pause':'Play';
+   toggle.setAttribute('aria-label',toggle.title+' My Hamlet');
+   if(playing)el('error').hidden=true;
+   draw();
+ }
+ function start(){
+   audio.play().catch(e=>{if(e.name!=='AbortError')error()});
+ }
+ function duration(){
+   if(Number.isFinite(audio.duration)&&audio.duration>0){
+     seek.max=String(audio.duration);
+     el('total').textContent=clock(audio.duration);
+     draw();
+   }
+ }
+ toggle.onclick=()=>{if(audio.paused||audio.ended)start();else audio.pause()};
+ seek.oninput=()=>{audio.currentTime=+seek.value;draw()};
+ seek.onkeydown=e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+     e.preventDefault();
+     audio.currentTime=Math.max(0,Math.min(+seek.max,audio.currentTime+(e.key==='ArrowLeft'?-5:5)));
+     draw();
+   }
+ };
+ rows.forEach(row=>row.onclick=()=>{audio.currentTime=+row.dataset.start;start();draw()});
+ audio.onloadedmetadata=duration;
+ audio.ontimeupdate=draw;
+ audio.onplay=audio.onpause=audio.onended=state;
+ audio.onerror=error;
+ if(audio.error)error();
+ duration();state();
+ audio.hidden=true;
+ el('controls').hidden=el('scenes').hidden=false;
+})();
+</script>
+</body>
+</html>
