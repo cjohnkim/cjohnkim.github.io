@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Memos · Browser player and Mac beta</title>
-<meta name="description" content="Listen to a recording and take notes in your browser. Use the Mac beta to play matching passages from several recordings together.">
+<title>Memos · cjohnkim</title>
+<meta name="description" content="Find the same phrase in several recordings and hear those moments together. Open Memos in your browser or install it on your device.">
 <link rel="stylesheet" href="/projects/reading.css">
 <script defer src="/traffic.js?v=5" data-page="memos"></script>
 </head>
@@ -12,36 +12,44 @@
 <header><a href="/">cjohnkim</a><a href="/projects/memos/">About Memos</a></header>
 <main>
 <h1>Memos</h1>
-<h2><a data-count="trial" href="try/">Open the browser player</a></h2>
-<p>Play your recording and save a note. If the file includes a timed Apple transcript, click a timestamp to hear that passage. The player doesn’t create transcripts.</p>
-<p>Use a file you have permission to store here. The audio, filename, transcript and notes stay in this browser until the site data is cleared.</p>
-
-<section id="mac">
-<h2>Make a remix on your Mac</h2>
-<p>The Mac beta plays matching passages from several recordings together. Searching by phrase works without a model.</p>
-<p>Requires Apple silicon (M1 or later) and macOS 13 or later. This ad-hoc signed beta installs a background service. It starts at login and checks the Inbox and any connected Voice Memos folder every five minutes.</p>
-<nav class="actions" aria-label="Mac beta">
-<a data-count="download" href="Memos-Beta-Mac.zip" download>Download Memos Beta for Mac</a>
-<a data-count="source" href="https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src">Source code</a>
-<a data-count="source" href="https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/DEVELOPMENT.md#removing-the-beta">Remove the beta</a>
-</nav>
-<h3>Try it with two recordings</h3>
+<p>Find the same phrase in different recordings and play those moments together.</p>
+<nav class="actions" aria-label="Start"><a data-count="trial" href="try/">Open Memos</a><a href="#install">Install the web app</a><a href="#mac">Get the Mac beta</a></nav>
+<section id="install">
+<h2>Install the web app</h2>
+<p>Open Memos above and choose <strong>Install</strong>. If you don’t see a prompt, use your browser menu.</p>
+<ul>
+<li><a data-count="help" href="https://support.apple.com/en-us/104996">Safari on Mac</a> (macOS 14 or later) — File → Add to Dock.</li>
+<li><a data-count="help" href="https://support.google.com/chrome/answer/9658361">Chrome on desktop</a> — Menu → Cast, save, and share → Install page as app.</li>
+<li>Safari on iPhone or iPad — Share → Add to Home Screen.</li>
+</ul>
+<p>Open the installed app before adding recordings. Safari gives the app its own library. Audio, transcripts and notes stay on your device. Clearing site data removes them.</p>
+<h2>Try it with two recordings</h2>
 <ol>
-<li>Unzip the download. Move <strong>Memos Beta</strong> to Applications and open it. If macOS blocks the app, see <a data-count="help" href="https://support.apple.com/en-us/102445">Apple’s guidance</a>.</li>
-<li>If asked, choose <strong>Download</strong> for the 26 MB Python runtime. The app opens a local reader in your browser.</li>
-<li>Choose <strong>Setup → Open Inbox</strong>. Drag in two M4A files with embedded transcripts. Choose <strong>Scan now</strong>.</li>
-<li>Pick a phrase that appears in both transcripts. Choose <strong>Make a remix</strong>, type the phrase and press Enter. Click any excerpt to hear it again.</li>
+<li>Click <strong>Choose recordings</strong>. Pick two Voice Memos files with timed Apple transcripts.</li>
+<li>Search for a phrase you remember saying in both. Choose <strong>Play matches</strong>.</li>
+<li>Choose <strong>Open recording</strong> to hear what came before or after a match.</li>
 </ol>
-<p>To import new recordings as they sync, choose <strong>Setup → Connect Voice Memos</strong> and allow read-only access to the Recordings folder. Use the Inbox for older files.</p>
+<p>Without a transcript, you can still listen and take notes. The web app doesn’t make transcripts.</p>
 </section>
-
+<section id="mac">
+<h2>Mac beta · automatic imports</h2>
+<p>Use the Mac beta if you want new Apple Voice Memos to show up on their own. It needs an Apple silicon Mac (M1 or newer) with macOS 13 or later.</p>
+<p><a data-count="download" href="Memos-Beta-Mac.zip" download>Download Memos Beta for Mac (.zip)</a></p>
+<ol>
+<li>Open the ZIP, move <strong>Memos Beta</strong> to Applications and open it. If asked, choose <strong>Download</strong> for the 26 MB Python runtime. The reader opens in your browser.</li>
+<li>For older recordings, choose <strong>Setup → Open Inbox</strong> and drag in your M4A files. Choose <strong>Scan now</strong>, then <strong>Done</strong>. Allow a minute. Reopen Setup to check the scan.</li>
+<li>Choose <strong>Make a remix</strong>, type a phrase from the transcripts and press Return. Phrase search works without a model.</li>
+</ol>
+<p>To import new recordings, choose <strong>Setup → Connect Voice Memos</strong> and allow read-only access to the Recordings folder.</p>
+<p>This ad-hoc signed beta installs a helper that starts at login. It checks the Inbox and any connected folder every five minutes. If macOS blocks the app, read <a data-count="help" href="https://support.apple.com/en-us/102445">Apple’s guidance</a>. You can use the web app without the helper.</p>
+<nav aria-label="Manage the Mac beta"><a data-count="source" href="https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src">Source code</a><a data-count="source" href="https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/DEVELOPMENT.md#removing-the-beta">Remove the beta</a></nav>
+</section>
 <section id="stories">
-<h2>Make a story on your Mac (optional)</h2>
-<p>Run Ollama with a local text model installed, such as <code>llama3.2:3b</code>. In <strong>Make a remix</strong>, type “find me all the good stories” and press Enter.</p>
-<p>The model selects and orders transcript excerpts. Memos plays the original audio. Reopen <strong>Make a remix</strong> to see <strong>Saved stories</strong>.</p>
-<p>If you connect to Codex, excerpts you discuss there become part of that chat.</p>
+<h2>Make a story on your Mac</h2>
+<p>Optional. Run Ollama with a local text model such as <code>llama3.2:3b</code>. In <strong>Make a remix</strong>, type “find me all the good stories” and press Return.</p>
+<p>The model selects and orders excerpts. Memos plays the original audio. Reopen <strong>Make a remix</strong> to find <strong>Saved stories</strong>. Excerpts you discuss in Codex become part of that chat.</p>
 </section>
 </main>
-<footer><small>Google Apps Script counts views, clicks, scroll depth, active time, bot activity and campaign tags. Your browser stores the last visit time. The counters receive no visitor IDs, recordings or notes.</small></footer>
+<footer><small>Google Apps Script counts views, clicks, scroll depth, active time, bot activity and campaign tags on this setup page. The player has no analytics.</small></footer>
 </body>
 </html>

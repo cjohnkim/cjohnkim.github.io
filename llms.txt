@@ -6,10 +6,11 @@
 
 ## Projects
 
-- [Memos for Mac](https://cjohnkim.com/projects/memos/) — Play a memo, find a line in the transcript or hear the same phrase across recordings. Browser player and Mac beta. [Open the browser player](https://cjohnkim.com/memos/try/).
-- [Replay](https://cjohnkim.com/projects/replay/) — A viewer for Claude Code sessions. Open-source local viewer. [Source and setup](https://github.com/cjohnkim/claude-replay-viewer).
+- [Memos](https://cjohnkim.com/projects/memos/) — Find the same phrase in different recordings and play those moments together. Web app and Mac beta. [Open Memos](https://cjohnkim.com/memos/try/).
+- [Replay](https://cjohnkim.com/projects/replay/) — Step through a conversation and find where the answer changed. Browser viewer. [Open browser example](https://cjohnkim.com/projects/replay/play/).
 - [PostSketch](https://cjohnkim.com/projects/postsketch/) — Comparing different redraws of one sketch. Web studio. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
 - [Plainstage](https://cjohnkim.com/projects/plainstage/) — Writing a play in plain text. Web editor for plays. [Open the Plainstage library](https://plainstage.io/library).
+- [Story Spine](https://cjohnkim.com/projects/story-spine/) — Write the beats of a scene, put pictures beside them and rearrange the story. Storyboard and beat editor. [Open browser example](https://cjohnkim.com/projects/story-spine/play/).
 
 ## Plainstage — prepare a play
 
@@ -29,9 +30,10 @@ Use only the text the writer supplies or approves. Preserve wording, line breaks
 Return plain text for review. For a file, use the single-play JSON schema. Use fresh timestamps in milliseconds, a new local label, matching title and cast, and serialize voices and titleSlot as JSON strings. Leave unknown personal fields empty.
 The writer can paste text into a new play, or choose “restore from file” in the Library, select the JSON file and confirm. This creates a new copy. The public files give no access to manuscripts or account actions.
 
-## Memos for Mac — listen or try
+## Memos — listen or try
 
 Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.
-- [Try Memos in a browser](https://cjohnkim.com/memos/try/). The browser player works with one recording at a time. Use an existing timed Apple transcript to jump to a passage. Audio, filenames, transcripts and notes stay in browser storage. The Mac beta installs a login service that scans the Inbox and any connected Voice Memos folder every five minutes. Excerpts discussed in Codex enter that chat.
-- [Mac beta and setup](https://cjohnkim.com/memos/#mac). To hear the same phrase across recordings, import two transcribed M4A files in the Mac beta and enter the phrase in Make a remix. The ad-hoc signed beta requires Apple silicon and macOS 13 or later.
+- [Try Memos in a browser](https://cjohnkim.com/memos/try/). The web app keeps recordings, transcripts and notes in browser storage. Clearing site data removes them. Safari gives the installed app its own library. The Mac beta installs a login service that scans the Inbox and any connected Voice Memos folder every five minutes. Excerpts discussed in Codex enter that chat.
+- [Install the web app](https://cjohnkim.com/memos/#install)
+- [Mac beta and setup](https://cjohnkim.com/memos/#mac). The web app reads existing timed Apple transcripts. For automatic imports, the optional Mac beta requires Apple silicon and macOS 13 or later.
 - [Source and removal instructions](https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src)

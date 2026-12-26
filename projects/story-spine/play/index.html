@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Story Spine · cjohnkim</title>
+<style>*{box-sizing:border-box}body{margin:0}body:has(#spine[open]){overflow:hidden}
+#spine{--paper:#fffffd;--aside:#faf9f6;--ink:#272621;--line:#eceae5;--dim:#726f65;--rust:#924e3b;--tint:#f2e5da;--ui:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Iowan Old Style",serif;--mono:"SFMono-Regular",Menlo,monospace;position:fixed;inset:0;box-sizing:border-box;padding:0;margin:0;border:0;border-radius:0;max-width:none;max-height:none;width:100%;height:100dvh;background:var(--paper);color-scheme:light;color:var(--ink);font:14px/1.4 var(--ui);overflow:hidden}
+#spine[open]{display:flex;flex-direction:column}
+#spine [hidden]{display:none!important}
+#spine :is(input,button,summary,textarea,select,a){font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-radius:5px;padding:0;box-shadow:none;margin:0;text-decoration:none;text-align:left}
+#spine :is(button,summary,a,select){cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;white-space:nowrap;font:500 13px/1.4 var(--ui)}
+#spine :is(button:not(:disabled),a,summary):hover{background:#eae7df;color:#292620}
+#spine :is(a,summary,button,select):focus-visible{outline:2px solid var(--rust);outline-offset:1px}
+#spine button:disabled{opacity:.32;cursor:default}
+#spine .sTop{position:relative;z-index:5;display:flex;align-items:center;gap:12px;min-height:57px;padding:0 19px;border-bottom:1px solid var(--line);background:var(--paper)}
+#spine .sBrand{display:flex;align-items:center;gap:15px;margin-right:auto}
+#spine .sBrand b{font:italic 29px/1 var(--serif);letter-spacing:-1.5px}
+#spine .sBrand span{border-left:1px solid #d7d2c8;padding-left:15px;font-size:14px;font-weight:450}
+#spine #sSaved{font-size:12px;color:var(--dim)}
+#spine .warn{color:var(--rust)!important}
+#spine .sHistory{display:flex;padding:0 12px;border-inline:1px solid var(--line)}
+#spine .sHistory button{font:21px/1 var(--ui);padding:5px 8px}
+#spine #sMore{position:relative}
+#spine #sMore summary{list-style:none;color:var(--ink);border:1px solid var(--line);padding:6px 11px}
+#spine summary::-webkit-details-marker{display:none}
+#spine #sMore summary:hover{background:var(--aside)}
+#spine #sMore>div{position:absolute;right:0;top:calc(100% + 7px);padding:6px;width:max-content;background:var(--paper);border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 40px #2d211719}
+#spine #sMore button{display:flex;justify-content:flex-start;width:100%;padding:10px 16px}
+#spine #sMore button:last-child{border-top:1px solid var(--line)}
+#spine .sBody{min-height:0;display:flex;flex:1}
+#spine .sSide{display:flex;flex-direction:column;background:var(--aside);width:clamp(230px,22vw,294px);padding:25px 14px 12px;border-right:1px solid var(--line);flex-shrink:0}
+#spine .sFind{margin:0 6px;display:flex;gap:8px;align-items:center;padding:9px 10px;border-radius:6px;background:var(--paper);border:1px solid #ddd9d0;color:var(--dim);font-size:13px}
+#spine .sFind svg{width:16px;flex-shrink:0}
+#spine .sFind input{min-width:0;width:100%;outline:none;color:var(--ink)}
+#spine .sFind:focus-within{border-color:var(--rust)}
+#spine .sFind kbd{font:11px var(--ui);white-space:nowrap}
+#spine .sNavHead,#spine .sEyebrow{font:600 10px/1.5 var(--ui);letter-spacing:1.65px;text-transform:uppercase;color:var(--dim)}
+#spine .sNavHead{display:flex;justify-content:space-between;margin:28px 12px 10px}
+#spine #sNav{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:3px}
+#spine #sNav button{display:grid;flex:none;grid-template-columns:22px minmax(0,1fr) 22px;gap:6px;text-align:left;white-space:normal;padding:11px 12px;font:450 14px/1.35 var(--ui);color:#48473f}
+#spine #sNav button span,#spine #sNav button small{font:11px var(--mono);color:var(--dim)}
+#spine #sNav button small{text-align:right}
+#spine #sNav button[aria-current]{background:#e9e1d6;color:var(--rust);font-weight:630}
+#spine #sNav button[aria-current] :is(span,small){color:inherit}
+#spine .sSideFoot{margin-top:auto;padding:16px 12px 0;font-size:12px;color:var(--dim)}
+#spine .sSideFoot button{display:flex;padding:10px 0;color:var(--rust)}
+#spine #sNav button.sResult{display:block}
+#spine #sNav .sResult span{display:block;margin-bottom:5px;color:var(--rust)}
+#spine #sNav p{padding:10px;color:var(--dim);font-size:13px}
+#spine #sPage{overflow:auto;flex:1;min-width:0;scroll-padding-block:45px;overscroll-behavior:contain}
+#spine #sPaper{max-width:960px;margin:auto;padding:clamp(26px,4vw,54px) clamp(24px,5vw,76px) 64px}
+#spine .sEyebrow{color:var(--rust);margin-bottom:6px}
+#spine .sLead,#spine .sSceneHead,#spine .sChapterEnd,#spine .sBeat,#spine .sFoot{display:flex;align-items:center}
+#spine .sLead{gap:10px;padding-bottom:24px;border-bottom:1px solid #c8c4ba}
+#spine .sLead input{font:normal clamp(32px,3.6vw,48px)/1.13 var(--serif);letter-spacing:-1.55px;color:#201f1b}
+#spine .sLead button{border:1px solid var(--line);color:#504f49}
+#spine .sLead input,#spine .sSceneHead input{flex:1;min-width:0;outline:none;border-radius:0}
+#spine .sLead input:focus,#spine .sSceneHead input:focus{box-shadow:0 1px 0 var(--rust)}
+#spine .sScene{border-bottom:1px solid var(--line);padding:22px 0 21px;scroll-margin-top:6px}
+#spine .sSceneHead{gap:7px;min-height:35px;margin-bottom:9px}
+#spine .sSceneHead input{font:500 16px/1.4 var(--ui);letter-spacing:-.3px}
+#spine .sSceneHead :is(button,a){font-size:12px;color:var(--dim);padding:5px 7px}
+#spine .sSceneHead .sRef{color:var(--rust);font:12px var(--mono);min-width:46px;background:#f7eee6}
+#spine .sSceneHead [aria-pressed="true"]{background:var(--tint);color:var(--rust)}
+#spine .sSceneHead .sToggle{padding:6px 4px;width:19px;}
+#spine .sSceneHead .sCount{display:none}
+#spine .sScene.folded{padding:9px 0}
+#spine .folded .sSceneHead{margin:0}
+#spine .folded .sCount{display:block;color:var(--dim);font-size:12px}
+#spine .folded .sInside{display:none}
+#spine .sBeat{border-radius:4px;position:relative;padding:5px 0;gap:7px;border-left:2px solid transparent;min-height:40px}
+#spine .sBeat:hover{background:#f7f5ef}
+#spine .sBeat:focus-within{background:#f8f2e9;border-color:var(--rust)}
+#spine .sBeat textarea,#spine .sSideNote{display:block;resize:none;flex:1;min-width:0;overflow:hidden;outline:none;padding:0 3px;white-space:pre-wrap;font:18px/1.55 var(--serif);overflow-wrap:anywhere;field-sizing:content}
+#spine .sBeat textarea::placeholder{color:#928e83;font-style:italic}
+#spine .sBeat .sGrip{flex:0 0 46px;align-self:stretch;cursor:grab;display:flex;justify-content:space-evenly;align-items:center;color:#827b71;font:11px/1 var(--mono);user-select:none}
+#spine .sGrip svg{height:15px;width:11px;opacity:.58}
+#spine .sBeat:hover .sGrip,#spine .sBeat:focus-within .sGrip{color:var(--rust)}
+#spine .sBeat .sOps{visibility:hidden;display:flex;align-self:center;align-items:center;margin-left:auto;padding-right:4px}
+#spine .sBeat:is(:hover,:focus-within) .sOps{visibility:visible}
+#spine .sOps button{font-size:17px;line-height:1;padding:6px;min-width:26px;color:var(--dim)}
+#spine .sOps button:hover{color:var(--rust);background:#ecdfd3}
+#spine .sDropBefore:before,#spine .sDropAfter:after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--rust)}
+#spine .sDropBefore:before{top:-1px}
+#spine .sDropAfter:after{bottom:-1px}
+#spine .sDragging{opacity:.42}
+#spine .sSideNote{background:#faf1d6;border-left:2px solid #b9943e;padding:10px 14px;font:15px/1.5 var(--ui);width:calc(100% - 50px);margin:10px 0 0 auto;border-radius:0}
+#spine .sTools{display:flex;margin:6px 0 0 50px;gap:8px}
+#spine .sTools button{color:var(--dim);font-size:12px}
+#spine .sTools button:first-child{color:var(--rust)}
+#spine .sChapterEnd{margin-top:26px;justify-content:space-between}
+#spine .sChapterEnd button{color:var(--rust)}
+#spine .sFoot{gap:22px;min-height:34px;padding:0 25px;color:var(--dim);background:var(--paper);border-top:1px solid var(--line);font-size:12px}
+#spine .sFoot strong{font-weight:550;color:var(--ink)}
+#spine .sFoot span:last-child{margin-left:auto}
+#spine #sAlert{position:absolute;z-index:20;bottom:50px;align-self:center;padding:10px 19px;border-radius:7px;color:white;background:#302e29;box-shadow:0 2px 20px #302e291a}
+#spine .sMobileNav{display:none}
+@media(hover:none){#spine .sBeat .sOps{visibility:visible}}
+@media(max-width:950px){
+ #spine .sTop{gap:4px;padding:0 14px}#spine #sPaper{padding-inline:22px}#spine .sSide{width:212px;padding-inline:8px}
+ #spine #sNav button{font-size:13px;padding-inline:8px}#spine .sFoot{font-size:11px;gap:12px}
+ #spine .sBrand{gap:8px}#spine .sBrand span{padding-left:8px}#spine #sSaved{display:none}
+ #spine .sHistory{padding-inline:4px}#spine .sBeat textarea{font-size:17px}
+}
+@media(max-width:740px){
+ #spine .sSide,#spine .sFoot,#spine .sBrand span,#spine .sWatch{display:none}
+ #spine .sTop{min-height:51px;gap:3px;padding:0 10px}#spine .sBrand b{font-size:24px}
+ #spine .sBody{flex-direction:column;position:relative}#spine .sMobileNav{display:flex;align-items:center;justify-content:space-between;background:var(--aside);border-bottom:1px solid var(--line);padding:5px 12px}
+ #spine .sMobileNav select{max-width:75%;font-size:15px}
+ #spine.searching .sSide{display:flex;position:absolute;inset:42px 0 0;z-index:2;width:100%;padding:15px}
+ #spine #sPaper{padding:18px 12px 65px}
+ #spine .sLead{padding-bottom:12px}#spine .sLead input{font-size:28px}
+ #spine .sLead button{font-size:11px;padding:5px 6px}
+ #spine .sSceneHead{gap:3px}#spine .sSceneHead input{font-size:15px}
+ #spine .sSceneHead :is(button,a){padding-inline:5px}
+ #spine .sScene{padding:12px 0}
+ #spine .sBeat{gap:3px;padding:6px 0}#spine .sBeat textarea{font-size:17px}
+ #spine .sBeat .sGrip{flex:0 0 26px}#spine .sGrip svg{display:none}
+ #spine .sBeat .sOps{display:none;padding-right:0;flex-direction:column;position:absolute;right:0;z-index:1;top:2px;background:#f8f2e9;box-shadow:0 2px 6px #392a1619}
+ #spine .sBeat:focus-within{padding-right:32px;min-height:68px}
+ #spine .sBeat:focus-within .sOps{display:grid;grid-template-columns:30px;top:0}
+ #spine .sOps button{height:32px;font-size:19px}
+ #spine .sOps button[data-s="moveUp"],#spine .sOps button[data-s="moveDown"]{display:none}
+ #spine .sTools{margin-left:24px}#spine .sTop button,#spine #sMore summary{padding-inline:6px}
+ #spine .sSceneHead .sCount{display:none}
+}
+
+#spine #sDrawerToggle{padding:5px;color:#655f55}
+#spine.drawerClosed .drawerLines{display:none}
+#spine #sPage{overflow-anchor:none}
+#spine #sSaved.warn{display:block}
+@media(min-width:741px){#spine.drawerClosed #sDrawer{display:none}}
+@media(max-width:740px){#spine #sSaved.warn{position:absolute;top:100%;right:0;background:var(--paper);padding:4px 9px}}
+
+#spine #sDesk{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column}
+#spine #sZoom{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:14px;padding:11px clamp(16px,3vw,52px);background:var(--paper);min-height:54px}
+#spine #sLevels{display:flex;align-items:center;gap:3px;font-size:14px;color:#ada69b}
+#spine #sLevels button{font-size:13px;color:#514d44;padding:6px 11px}
+#spine #sLevels [aria-current],#spine #sRelated{color:var(--rust);background:#f1e4d8;font-weight:500}
+#spine #sLocation{font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#spine .sSide{padding-top:18px}
+#spine .sNavHead{margin-top:20px;margin-bottom:6px}
+#spine #sNav{gap:0}
+#spine #sNav button b{font-weight:inherit}
+#spine #sNav button{padding-block:8px}
+#spine #sNav .dPart,#spine #sNav .dRoot{font-weight:530}
+#spine #sNav .dPart{margin-top:9px}
+#spine #sNav .dPart span,#spine #sNav .dRoot span{color:var(--rust)}
+#spine #sNav .dUnit{padding-left:29px;font-size:13px;padding-block:7px}
+#spine #sNav .dUnit[aria-current]{font-weight:500}
+#spine #sNav .dUnit small{font-size:10px}
+#spine #sPaper{max-width:940px;padding-top:clamp(18px,4vh,40px)}
+#spine .dLead{border:none;padding-bottom:10px;margin-bottom:0}
+#spine .dLead h1{font:normal clamp(32px,3.5vw,47px)/1.2 var(--serif);margin:auto auto auto 0;color:var(--ink);letter-spacing:-1.3px}
+#spine .dWrite{display:block;width:100%;border:0;resize:none;overflow:hidden;outline:none;field-sizing:content;white-space:pre-wrap;overflow-wrap:anywhere;font:18px/1.54 var(--serif);margin:0;padding:3px 5px;color:#312c27;transition:background .12s}
+#spine .dWrite:hover,#spine .dHead input:hover{background:#f8f6f0}
+#spine .dWrite:focus{background:#f8f2e9;box-shadow:inset 2px 0 var(--rust)}
+#spine .dOpen{color:var(--rust);font:530 13px/1.4 var(--ui);padding:6px 9px;gap:9px}
+#spine .dOpen span{font:17px/1 var(--ui)}
+#spine .dLead .dOpen{background:#f5eee5;color:var(--rust);border:1px solid #e9d9cc;min-height:32px}
+#spine .dSynopsis{padding:13px 0 18px;border-block:1px solid var(--line);margin-top:4px}
+#spine .dParagraph{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:7px 0}
+#spine .dParagraph button{font:italic 17px/1.6 var(--serif);color:var(--rust);padding:5px 0}
+#spine .dParagraph .dWrite{font:clamp(19px,1.6vw,22px)/1.5 var(--serif);letter-spacing:-.2px}
+#spine .dDeck{display:grid;grid-template-columns:repeat(3,1fr);margin-top:23px}
+#spine .dDeck button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:7px;padding:9px 18px;white-space:normal;border-radius:0}
+#spine .dDeck button+button{border-left:1px solid var(--line)}
+#spine .dDeck button span{font:600 11px/1.4 var(--ui);color:var(--rust);text-transform:uppercase;letter-spacing:1.6px}
+#spine .dDeck button small{font-size:12px;color:var(--dim)}
+#spine .dDeck button b{font:500 20px/1.22 var(--serif);letter-spacing:-.35px}
+#spine .dBlock{border-top:1px solid var(--line);position:relative;padding:22px 0 26px;scroll-margin-top:4px}
+#spine .dBlock.dCompact{padding:13px 0 16px}
+#spine .dLeadText{margin:0 -5px 19px}
+#spine .dHead{display:flex;gap:9px;align-items:center;margin-bottom:7px}
+#spine .dHead input{flex:1;min-width:0;padding:5px;font-weight:500;font-size:18px;letter-spacing:-.3px;outline:none}
+#spine .dHead input:focus{box-shadow:inset 0 -1px var(--rust)}
+#spine .dNo{min-width:53px;font:12px var(--mono);color:var(--rust);white-space:nowrap}
+#spine .dHead .dGrip{color:#9c9387;font-size:19px;line-height:1;cursor:grab;user-select:none;padding:6px 4px;flex:0 0 22px}
+#spine .dBlock>.dWrite{width:calc(100% - 89px);margin-left:89px}
+#spine .dChips{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin:10px 0 0 94px}
+#spine .dChips button{color:#64574c;background:var(--aside);font-size:12px;padding:5px 9px;white-space:normal}
+#spine .dTurns{margin:10px 0 0 94px;padding:4px 0 4px 15px;border-left:1px solid #d4c9be}
+#spine .dTurns>div,#spine .dUnder{display:flex;gap:8px;align-items:flex-start}
+#spine .dTurns button,#spine .dPin{font:11px var(--mono);padding:8px 4px;min-width:39px;color:var(--rust)}
+#spine .dTurns .dSceneLine,#spine .dUnder .dSceneLine{font:14px/1.55 var(--ui);color:#605b54}
+#spine .dHint{margin-bottom:12px;color:var(--dim);font-size:12px}
+#spine .dPin,#spine .sSceneHead .dPin{min-width:25px;padding:4px 5px;font:18px/1 var(--ui);color:#9f9484}
+#spine .dPin[aria-pressed=true],#spine .sOps [aria-pressed=true]{color:var(--rust)}
+#spine .dUnder{padding:0 0 9px;margin:0 0 9px 19px;border-bottom:1px dashed var(--line)}
+#spine .dUnder .dPin{width:26px}
+#spine .dPinned .sGrip{color:var(--rust);font-weight:bold}
+#spine .dPinned .sGrip:before{content:"★";font-size:12px}
+#spine .dPinned .sGrip svg{display:none}
+#spine .dMove{position:relative}
+#spine .dMove>button{color:var(--dim);padding:7px}
+#spine .dMove .dPopover{position:absolute;z-index:3;right:0;top:100%;display:flex;flex-direction:column;min-width:180px;max-width:248px;padding:6px;background:#fffefa;border-radius:7px;border:1px solid var(--line);box-shadow:0 8px 27px #3024161c}
+#spine .dMove .dPopover button{justify-content:flex-start}
+#spine .dPopover label{font:12px/1.4 var(--ui);color:var(--dim);display:grid;margin:4px 10px 8px;gap:5px}
+#spine .dPopover select{min-width:0;max-width:210px;display:block;border:1px solid var(--line);color:var(--ink);padding:5px}
+#spine #sReview{width:min(92vw,660px);max-height:85dvh;border:1px solid var(--line);padding:22px 26px;background:var(--paper);color:var(--ink);border-radius:10px;box-shadow:0 8px 70px #211d1734}
+#spine #sReview[open]{display:flex;flex-direction:column;gap:13px}
+#spine #sReview::backdrop{background:#20150749}
+#spine :is(.revHead,.revPair,.revFoot,#revBar){display:flex;align-items:center;gap:12px}
+#spine .revHead b{font:25px var(--serif);margin-right:auto}
+#spine .revHead button{font-size:20px}
+#spine #sDelta,#spine #revBar,#spine #sChanges p{font-size:13px;color:var(--dim)}
+#spine .revPair label{display:grid;flex:1;gap:6px;min-width:0;font-size:12px}
+#spine .revPair input{border:1px solid #c9c4ba;padding:8px 10px;background:white;width:100%;font-size:15px}
+#spine #sChanges{overflow:auto;min-height:60px}
+#spine #sChanges label{display:flex;align-items:flex-start;border-top:1px solid var(--line);padding:12px 4px;gap:12px;cursor:pointer}
+#spine #sChanges input{accent-color:var(--rust);margin-top:3px}
+#spine #sChanges span{display:grid;gap:4px;font:16px/1.4 var(--serif)}
+#spine #sChanges span b{font:600 12px var(--ui);color:var(--rust)}
+#spine #sChanges del{color:#887d73}
+#spine #sChanges ins{text-decoration:none;color:#205740}
+#spine .revFoot{border-top:1px solid var(--line);padding-top:14px;justify-content:flex-end}
+#spine #sMatchCount{margin-right:auto}
+#spine #sApply{background:#302d28;color:white;padding:8px 14px}
+#sourceMap.withOutline [data-m="act"],#sourceMap.withOutline [data-m="changeKind"]{display:none!important}
+@media(max-width:1080px){
+ #spine #sLocation{display:none}#spine #sZoom{justify-content:center}
+ #spine #sNav .dUnit{padding-left:17px}
+ #spine .dBlock>.dWrite,#spine .dTurns,#spine .dChips{width:auto;margin-left:24px}
+ #spine .dBlock>.dWrite{width:calc(100% - 24px)}
+}
+@media(max-width:740px){
+ #spine #sZoom{padding:7px 3px;min-height:42px}
+ #spine #sLevels {gap:0}
+ #spine #sLevels button{padding:5px 6px;font-size:12px}
+ #spine .dDeck{grid-template-columns:1fr;gap:4px;margin:15px 0}
+ #spine .dDeck button{padding:9px 5px;flex-direction:row;justify-content:space-between;align-items:center}
+ #spine .dDeck button+button{border-left:0;border-top:1px solid var(--line)}
+ #spine .dDeck button b{font-size:16px;margin-right:auto}#spine .dDeck button small{display:none}
+ #spine .dParagraph{grid-template-columns:20px 1fr;gap:5px}
+ #spine .dHead{flex-wrap:wrap;gap:5px}
+ #spine .dHead input{font-size:16px;flex:auto;width:calc(100% - 96px)}
+ #spine .dHead .dOpen{margin-left:auto}
+ #spine .dBlock>.dWrite,#spine .dTurns,#spine .dChips{margin-left:0;width:100%}
+ #spine .dTurns{padding-left:4px}
+ #spine .dUnder{margin-left:0}
+ #spine .sBeat:focus-within{min-height:96px}
+ #spine #sRelated{font-size:11px;padding:3px 5px;white-space:normal}
+ #spine .sTop:has(#sRelated:not([hidden])) .sBrand{display:none}
+ #spine .dLead input{font-size:23px}
+ #spine .dLead{gap:4px}
+ #spine .dLead .dOpen{padding:5px}
+}
+#spine #sExact{display:flex;flex-direction:column;gap:10px;min-height:0}
+#spine #sCompare{align-self:flex-start;color:var(--rust);background:var(--aside);padding:7px 10px}
+#spine #sComparison{overflow:auto}
+#spine #sCompareLabel,#spine #sContext label{display:block;font:600 12px/1.4 var(--ui);color:var(--rust)}
+#spine #sNow{color:#3a332d;padding:7px 0 13px;font:17px/1.42 var(--serif)}
+#spine #sContext label{padding:10px 0;border-top:1px solid var(--line)}
+#spine #sContext textarea{display:block;width:100%;resize:none;overflow:hidden;font:16px/1.4 var(--serif);color:var(--ink);padding:6px 9px;box-sizing:border-box;background:#f6f4ef;margin-top:4px}
+#spine .dWrite.dPremise{font:italic clamp(20px,1.75vw,24px)/1.45 var(--serif);padding:2px 0;margin:0 0 19px;letter-spacing:-.25px}
+#spine .dPremiseSmall .dPremise{font:16px/1.45 var(--serif);color:var(--dim);margin-bottom:16px}
+#spine .dParagraph .dWrite{font:clamp(17px,1.37vw,20px)/1.47 var(--serif);letter-spacing:0}
+#spine .dParagraph{padding:5px 0}
+#spine .dSynopsis{padding:10px 0 12px}
+#spine .dDeck{margin-top:13px}
+#spine .dPremise:focus{padding-left:8px}
+#spine .dCompact .dHead .dPin{font-size:19px}
+
+#spine .pStrip{display:flex;gap:4px;margin:5px 0 16px;overflow:hidden;border-radius:5px;background:#140f10}
+#spine .pStill{display:block;position:relative;flex:1;min-width:0;aspect-ratio:16/9;overflow:hidden;border-radius:0;padding:0;background:#110f0e;isolation:isolate}
+#spine .pStill img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .16s}
+#spine .pStill span{position:absolute;inset:auto 0 0;text-align:left;font:500 11px/1.2 var(--mono);color:white;padding:16px 6px 5px;background:linear-gradient(transparent,#000b);font-variant-numeric:tabular-nums}
+#spine .pStill:hover img,#spine .pStill:focus-visible img{filter:brightness(1.24)}
+#spine .pStill:focus-visible{outline-offset:-3px;outline-color:white}
+#spine .pRead{min-width:0}
+#spine .pRead .pStrip{margin:4px 4px 14px}
+#spine .dParagraph{margin:15px 0 22px}
+#spine .pCaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 9px}
+#spine .pCaption input{min-width:0;flex:1;outline:none;padding:4px 2px;font:500 15px/1.45 var(--ui);color:var(--ink)}
+#spine .pCaption small{font:12px var(--mono);font-variant-numeric:tabular-nums;color:var(--dim)}
+#spine .dBlock>.pStrip{margin:8px 4px 14px 94px}
+#spine .pScene{display:flex;gap:16px;align-items:flex-start;margin-left:94px}
+#spine .pScene .dWrite{min-width:0;flex:1}
+#spine .pStill.pMini{flex:0 0 130px;border-radius:4px;margin-top:4px}
+#spine .sBeat .pStill.pMini{flex-basis:110px;align-self:flex-start;margin:2px 5px 2px 0}
+#spine #sProject{padding:0;border:none;border-radius:0;background:#090909;color:#eee;width:100vw;max-width:100%;height:100dvh;max-height:100%;overflow:hidden}
+#spine #sProject[open]{display:grid;grid-template-rows:48px minmax(0,1fr)}
+#spine #sProject::backdrop{background:#070707}
+#spine #sProject header{padding:0 16px;display:flex;align-items:center;gap:20px;font:13px var(--ui);border-bottom:1px solid #282828}
+#spine #sProject button{color:white;white-space:nowrap}
+#spine #sProject button:hover{background:#252525}
+#sProject #sCueLabel{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#c4c0ba}
+#sProject header small{margin-left:auto;white-space:nowrap}
+#sCinema iframe{border:0;display:block;height:100%;width:100%}
+#spine .pHint{font:12px/1.4 var(--ui);color:var(--dim);margin:10px 4px 16px}
+@media(max-width:770px){
+ #spine .dBlock>.pStrip,#spine .pScene{margin-left:4px}
+ #spine .pScene{gap:9px}
+ #spine .pStill.pMini{flex-basis:95px}
+ #spine .sBeat .pStill.pMini{flex-basis:76px}
+ #spine .pStill span{font-size:10px;padding:10px 3px 3px}
+ #sProject header small{display:none}
+}
+@media(max-width:450px){#spine .pStrip{gap:2px}#spine .pCaption small{display:none}#spine .pStill span{font-size:9px}}
+#spine .pHint{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#spine button.pVersions{font-size:12px;color:var(--rust);padding:2px}
+#spine #sLog{padding:22px 26px;border:1px solid var(--line);background:var(--paper);border-radius:10px;color:var(--ink);width:min(560px,92vw);max-height:78dvh;overflow:auto}
+#sLog::backdrop{background:rgb(30 26 20 / .46)}
+#spine #sLog header{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+#sLog section{padding:14px 0;border-bottom:1px solid var(--line)}
+#sLog small{font:12px var(--ui);color:var(--dim)}
+#spine #sLog p{font:18px/1.5 var(--serif);white-space:pre-wrap;margin:5px 0 9px}
+#spine #sLog button{color:var(--rust);background:var(--aside)}
+
+/* The film runs vertically. The left edge of every still is the same, at all depths. */
+#spine #sZoom{gap:9px}
+#spine #sLocation{margin-left:auto}
+#spine .fSwitch{color:var(--rust);border:0;font-weight:450;gap:7px;padding:6px 11px}
+#spine #fBar{display:flex;align-items:center;gap:14px;padding:10px clamp(14px,2.5vw,38px);border-bottom:1px solid var(--line);min-height:54px;background:var(--paper)}
+#spine #fLevels,#spine #fSingle,.fSizer{display:flex;align-items:center;gap:3px}
+#spine #fLevels{padding:3px}
+#spine #fLevels button,#spine #fLayout{font-size:13px;padding:5px 10px;font-weight:500;color:#544f46}
+#spine #fLevels button[aria-pressed=true]{color:var(--rust);background:transparent;box-shadow:inset 0 -1.5px var(--rust);border-radius:0}
+#spine #fLayout{border:0;min-width:56px}
+#spine #fLayout[aria-pressed=true]{color:var(--rust);background:var(--aside)}
+#spine .fSizer{gap:1px;margin-left:auto}
+#spine .fSizer label{font-size:12px;color:var(--dim);white-space:nowrap;margin-right:3px}
+#spine .fSizer button{font:400 18px/1 var(--ui);width:28px;height:28px;padding:3px}
+#spine #fSlider{display:block;-webkit-appearance:auto;appearance:auto;width:clamp(86px,10vw,160px);height:18px;accent-color:var(--rust);padding:0;cursor:ew-resize;touch-action:pan-y}
+#spine #fSlider:focus-visible{outline:2px solid var(--rust)}
+#spine #fSingle button{font-size:20px;line-height:20px;padding:4px 9px}
+#spine #fSingle button:first-child{font-size:13px;color:var(--rust)}
+#spine #fSingle b{font:500 12px var(--mono);color:var(--dim)}
+#spine.stripOn #sPaper{max-width:1500px;padding:15px clamp(16px,2.5vw,42px) 100px;--fWidth:clamp(90px,var(--cell-size,22%),64%);--fGap:clamp(10px,1.6vw,28px)}
+#spine.stripOn #sPage{overflow-anchor:none;scroll-padding-block:12px;scrollbar-gutter:stable}
+#spine .fKicker{display:flex;align-items:center;gap:12px;padding:2px 0 7px;font:500 10px/1.35 var(--ui);letter-spacing:1.65px;color:var(--rust);text-transform:uppercase}
+#spine .fKicker span+span{font:normal 12px/1.25 var(--ui);text-transform:none;letter-spacing:0;color:var(--dim)}
+#spine .fGroup{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;margin-top:16px}
+#spine .fGroup-act{margin-top:30px;padding-block:8px;border-color:#ddd9d1}
+#spine .fKicker+.fGroup,#spine .fGroup+.fGroup{margin-top:0}
+#spine .fGroup .fGroupLabel{display:inline-flex;justify-content:flex-start;gap:9px;padding:5px 4px;min-width:82px}
+#spine .fGroup input{min-width:0;flex:1;padding:4px 6px;font:500 15px/1.32 var(--ui);outline:none;text-overflow:ellipsis}
+#spine .fGroup-act input{font:normal 22px/1.2 var(--serif);letter-spacing:-.55px}
+#spine .fGroup small{font:12px var(--ui);color:var(--dim)}
+#spine .fNum{font:400 11px/1.2 var(--mono);letter-spacing:.3px;color:var(--rust);white-space:nowrap}
+#spine .fCell{display:grid;grid-template-columns:var(--fWidth) minmax(0,1fr);position:relative;align-items:start;gap:var(--fGap);padding:11px 0;border-bottom:1px solid var(--line)}
+#spine .fCell:focus-within{background:#fbf8f2}
+#spine .fImage{position:relative;width:100%;min-width:0}
+#spine .fImage .pStill,#spine .fPlaceholder{width:100%;border-radius:4px;aspect-ratio:16/9;display:block;position:relative;overflow:hidden}
+#spine .fPlaceholder{display:grid;place-items:center;background:var(--aside);color:var(--dim);font-size:12px}
+#spine .fWords{min-width:0;align-self:center;padding:0 0 2px}
+#spine .fHead{display:flex;align-items:center;gap:7px;min-width:0;margin:0 0 4px 5px}
+#spine .fHead input{flex:1;min-width:0;outline:none;padding:4px 3px;font:500 clamp(15px,var(--strip-font),19px)/1.25 var(--ui);letter-spacing:-.22px;text-overflow:ellipsis}
+#spine .fHead input:focus{background:#f8f2e9;box-shadow:inset 0 -2px var(--rust)}
+#spine .fWords .dWrite{font:var(--strip-font)/1.42 var(--serif);padding:2px 5px}
+#spine .fWords .dActLine{font-size:clamp(15px,var(--strip-font),19px)}
+#spine .fCell-act .fImage{position:sticky;top:8px}
+#spine .fFold,#spine .fFocus{display:inline-flex;align-items:center;gap:5px;color:var(--dim);font-size:12px;padding:5px 6px;min-height:28px}
+#spine :is(.fFold,.fFocus):hover,#spine .fFold[aria-expanded=true]{color:var(--rust);background:#f4ece2}
+#spine .fBeats{background:#fcfcfa;border-bottom:1px solid var(--line)}
+#spine .fBeats .sBeat{display:grid;grid-template-columns:var(--fWidth) minmax(0,1fr);align-items:start;gap:0 var(--fGap);padding:7px 0;border-left:0;border-bottom:1px solid var(--line)}
+#spine .fBeats .sBeat .pStill.pMini{grid-row:1/3;grid-column:1;width:100%;margin:0;border-radius:4px}
+#spine .fBeats .sGrip{grid-area:1/2;width:42px;height:28px;align-self:start;margin-left:-1px}
+#spine .fBeats .sOps{grid-area:1/2;align-self:start;justify-self:end}
+#spine .fBeats .sBeat textarea{grid-area:2/2;align-self:start;box-sizing:border-box;padding:3px 6px;width:100%;font:var(--strip-font)/1.42 var(--serif)}
+#spine .fBeats .sBeat:focus-within{box-shadow:inset -2px 0 var(--rust)}
+#spine .fAdd{padding:0 0 6px calc(var(--fWidth) + var(--fGap))}
+#spine .fAdd button{color:var(--rust);font-size:12px;padding:3px 6px}
+#spine .fSmall .fCell{padding:6px 0}
+#spine .fSmall .fHead{margin-bottom:0}
+#spine .fSmall .fHead input{font-size:14px}
+#spine .fSmall .fWords .dWrite{line-height:1.28}
+#spine .fSmall .fBeats .sBeat{padding:4px 0}
+#spine .fSmall .fWords{padding-bottom:0}
+#spine .fSmall .fFold,#spine .fSmall .fFocus{padding-block:1px;min-height:22px}
+#spine .fFlatBeats .fAdd{display:none}
+#spine .fFlatBeats .fBeats{border:none;background:transparent}
+#spine .fSoloCell{padding-top:4px}
+@media(max-width:1180px){
+ #spine .fSizer label,#spine .fFocus span,#spine #sLocation{display:none}
+ #spine #sZoom{justify-content:space-between}
+ #spine #fBar{gap:7px}
+ #spine #fLevels button{padding-inline:8px}
+}
+@media(max-width:960px){
+ #spine .fSwitch{padding-inline:6px}#spine #fBar{padding-inline:9px;gap:6px;flex-wrap:wrap}
+ #spine #fLevels button,#spine #fLayout{font-size:12px;padding-inline:5px}
+ #spine #fLayout{min-width:44px}
+ #spine #fSlider{width:80px}
+ #spine .fSizer button{width:21px}
+ #spine .fHead{flex-wrap:wrap;gap:2px}
+ #spine .fHead input{min-width:72px}
+ #spine .fFold span{display:none}
+}
+@media(max-width:740px){
+ #spine #sZoom{flex-wrap:wrap;padding:6px;justify-content:space-between;gap:4px}
+ #spine #sLevels button{padding-inline:4px}
+ #spine .fSwitch{font-size:12px;gap:4px;padding:5px}
+ #spine #sZoom .fSwitch svg{display:none}
+ #spine.stripOn #sPaper{padding:8px 11px 80px;--fWidth:clamp(76px,var(--cell-size),57%);--fGap:9px}
+ #spine .fCell{padding-block:7px}
+ #spine .fGroup small{display:none}
+ #spine .fWords .dWrite,#spine .fBeats .sBeat textarea{font-size:clamp(14px,var(--strip-font),17px)}
+ #spine .fHead .fNum{font-size:11px}
+ #spine .fHead .fFocus,#spine .fHead .fFold{padding-inline:4px}
+ #spine .fHead input{font-size:14px}
+ #spine .fBeats .sBeat .sOps{top:3px;flex-direction:row;position:relative;right:auto}
+ #spine .fBeats .sBeat .sOps button{padding:4px}
+ #spine .fBeats .sBeat:focus-within{min-height:60px}
+}
+@media(max-width:570px){
+ #spine #fBar{display:grid;grid-template-columns:1fr 1fr;padding:6px 10px;gap:5px}
+ #spine #fLevels,#spine #fSingle{grid-area:1/1/2/3;justify-content:space-around}
+ #spine #fLevels button{flex:1}
+ #spine #fLayout{grid-area:2/1;justify-self:end}
+ #spine #fBack{grid-area:2/1;justify-self:start}
+ #spine .fSizer{grid-area:2/2;justify-self:end}
+ #spine #fSlider{width:94px}
+ #spine #sZoom{justify-content:center}
+ #spine #sLevels button{padding-inline:3px}
+ #spine .fHead input{order:5;flex-basis:100%;width:100%;font-size:14px}
+ #spine .fHead .fNum{margin-right:auto}
+ #spine .fHead{margin-left:2px}
+ #spine .fWords .dWrite{padding-inline:3px}
+ #spine .fBeats .sGrip{margin-left:0}
+}
+#spine :is(.fGroup,.fHead,.pCaption,.sSceneHead,.sLead,.dHead) input{cursor:text;transition:box-shadow .12s,background .12s}
+#spine :is(.fGroup,.fHead,.pCaption,.sSceneHead,.sLead,.dHead) input:hover{background:#f9f8f4;box-shadow:inset 0 -1px #d7cfc7}
+#spine :is(.fGroup,.fHead,.pCaption,.sSceneHead,.sLead,.dHead) input:focus{background:#fbfaf7;box-shadow:inset 0 -1px var(--rust);border-radius:1px}
+#spine .fFold,#spine .fFocus,#spine .fSizer label{font-weight:400}
+#spine .fFocus{color:#726e66}
+#spine .fHead input{letter-spacing:-.12px}
+#spine .fGroupLabel svg{color:var(--dim)}
+@media (hover:hover){
+ #spine .fFocus span{display:none}
+ #spine .fGroup:not(:hover,:focus-within) .fFocus,#spine .fCell:not(:hover,:focus-within) .fFocus{opacity:.72}
+}
+@media(max-width:570px){
+ #spine .fGroup input{font-size:15px}
+ #spine .fGroup-act input{font-size:18px}
+ #spine .fGroup .fGroupLabel{min-width:66px;gap:4px}
+}
+
+/* Use one text column that can shrink all the way down at any drawer width. */
+#spine #sDrawer{padding-inline:10px}
+#spine #sDrawer .sFind{margin-inline:5px}
+#spine #sDrawer .sNavHead{align-items:center;gap:4px;margin:13px 6px 5px 11px;min-height:27px}
+#spine #navAll{font:400 12px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--rust);padding:5px 6px}
+#spine #sNav{display:block;overflow-x:hidden;overflow-y:auto;overflow-anchor:none;overscroll-behavior:contain;scroll-padding:6px}
+#spine #sNav .treeRow{--indent:0px;display:flex;align-items:center;min-width:0;padding-left:var(--indent);border-radius:5px}
+#spine #sNav .treeRow:hover{background:#efeee9}
+#spine #sNav .treeRow:has([aria-current]){background:#f3ece6}
+#spine #sNav .treeRow button{min-width:0;white-space:nowrap;line-height:1.35;padding:6px 3px;background:transparent;font-size:13px;border-radius:4px}
+#spine #sNav .treeRow button:focus-visible{outline-offset:-2px}
+#spine #sNav .treeRow .treeFold{display:inline-flex;justify-content:center;align-items:center;flex:none;width:22px;padding:5px 2px;align-self:stretch;color:var(--dim)}
+#spine #sNav .treeRow .treeFold:hover{background:#e6e4dd;color:var(--ink)}
+#spine #sNav .treeRow .treeFold svg{width:12px;height:12px}
+#spine #sNav .treeRow .treeLink{flex:1;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:5px;align-items:baseline;padding-right:7px}
+#spine #sNav .treeRow b,#spine #sNav button.sResult{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#spine #sNav .treeRow .treeLink small{font:10px/1 var(--mono);color:#817e73}
+#spine #sNav .treeRow.dPart{margin-top:7px}
+#spine #sNav .treeRow.dRoot{--indent:22px}
+#spine #sNav :is(.dPart,.dRoot) .treeLink{font-size:14px;font-weight:550;color:var(--ink)}
+#spine #sNav .treeRow.dUnit{--indent:11px}
+#spine #sNav .treeRow.dScene{--indent:22px}
+#spine #sNav .treeRow.dBeat{--indent:58px}
+#spine #sNav .dScene .treeLink{font-weight:450;padding-block:5px}
+#spine #sNav .dBeat .treeLink{font-size:12.5px;font-weight:400;color:#605e56;grid-template-columns:18px minmax(0,1fr);padding-block:4px}
+#spine #sNav .dBeat .treeLink span{font-size:10px;color:#888375}
+#spine #sNav .treeRow .treeLink[aria-current]{color:var(--rust);font-weight:530}
+#spine #sNav button.sResult{width:100%;padding:7px 9px;font-size:13px}
+#spine #sNav button.sResult span{display:inline;margin:0 7px 0 0;color:var(--rust)}
+#spine #sNav button.sResult span::after{content:" ·"}
+@media(min-width:741px) and (max-width:1000px){
+ #spine #sDrawer{padding-inline:5px}
+ #spine #sNav .treeRow.dUnit{--indent:7px}
+ #spine #sNav .treeRow.dScene{--indent:14px}
+ #spine #sNav .treeRow.dBeat{--indent:43px}
+ #spine #sNav .treeRow .treeLink{gap:3px;padding-right:4px}
+}
+@media(hover:none){
+ #spine #sNav .treeRow button{min-height:36px}
+ #spine #sNav .treeRow .treeFold{width:30px}
+}
+
+#spine .sBrand{min-width:0;flex:1;gap:12px}
+#spine .sBrand a{font:italic 25px/1.1 var(--serif);letter-spacing:-1.1px;text-decoration:none;padding:6px 3px}
+#spine #boardTitle{min-width:0;width:100%;max-width:26em;font-size:15px;font-weight:500;outline:none;border-left:1px solid #ddd8d1;padding:4px 12px}
+#spine #boardTitle:focus{background:var(--aside);box-shadow:0 1px var(--rust)}
+#spine .start{background:#873f2c;color:white;border-radius:5px;font-weight:500}
+#spine .start:hover{background:#682d1d;color:white}
+#spine #sMore>div{width:max-content;min-width:238px;padding:5px}
+#spine #sMore a{font-size:13px;text-decoration:none}
+#spine #sMore :is(button,a){display:flex;width:100%;justify-content:flex-start;padding:9px 12px}
+#spine .sTop{z-index:7}
+#spine .sBeat .sOps{visibility:visible}
+#spine .sBeat:not(:hover,:focus-within) .sOps button:not([aria-pressed=true]){color:#746d62}
+#spine .sBeat .pStill.pMini{flex-basis:126px}
+#spine .pStill.noPicture{display:grid;place-items:center;border:dashed 1px #c8c4b9;background:#faf8f4;box-shadow:none}
+#spine .pStill span.emptyArt{font:12px var(--ui);position:static;padding:0;color:var(--dim);background:none}
+#spine dialog.tool{width:min(92vw,520px);border:none;box-shadow:0 16px 60px #211e1b33;color:var(--ink);background:var(--paper);border-radius:9px;padding:22px 24px}
+#spine .tool::backdrop{background:#1a191670}
+#spine .tool header,#spine .tool .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#spine .tool header{border-bottom:1px solid var(--line);padding-bottom:10px}
+#spine .tool header b{font:normal 24px/1.15 var(--serif);overflow-wrap:anywhere}
+#spine .tool p{margin:15px 0;line-height:1.5;overflow-wrap:anywhere}
+#spine .tool .row{flex-wrap:wrap;margin-top:18px}
+#spine .tool .row button{border:1px solid var(--line)}
+#spine .tool small{display:block;margin-top:16px;font-size:13px;color:var(--dim)}
+#spine #artBox{width:min(92vw,720px)}
+#spine #artLarge{display:block;width:100%;max-height:51vh;object-fit:contain;border-radius:4px;margin-top:14px}
+#spine #artLine{font:21px/1.4 var(--serif)}
+#spine #artError:empty{display:none}
+#spine #artError{color:var(--rust)}
+#spine #artBox .row{justify-content:flex-start}
+#spine #artBox .start{margin-left:auto}
+#spine .sBrand input{white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:740px){
+ #spine .sTop{flex-wrap:wrap;padding:6px 10px;row-gap:5px}
+ #spine .sBrand{order:-2;flex:1 0 100%;gap:8px}
+ #spine .sBrand a{font-size:21px}
+ #spine #boardTitle{font-size:16px;padding-block:3px}
+ #spine .sHistory{margin-right:auto;border:none}
+ #spine .sBeat{display:grid;grid-template-columns:22px minmax(62px,25%) 1fr;gap:3px 6px}
+ #spine .sBeat .pStill.pMini{width:100%;align-self:center}
+ #spine .sBeat textarea{width:100%;font-size:16px}
+ #spine .sBeat .sOps,#spine .sBeat:focus-within .sOps{display:flex;grid-column:2/-1;position:static;background:none;box-shadow:none;gap:6px;margin-left:auto}
+ #spine .sBeat:focus-within{padding-right:0}
+ #spine .sBeat .sOps button[data-s]{display:inline-flex;width:34px;height:30px}
+ #spine.stripOn .sBeat .sOps,#spine.stripOn .sBeat:focus-within .sOps{grid-column:1/-1}
+ #spine .pStill .emptyArt{font-size:11px}
+ #spine #sMore>div{max-width:90vw}
+ #spine #sRelated{font-size:12px}
+ #spine .sLead input{width:0}
+ #spine .tool{max-height:90dvh}
+}
+</style></head>
+<body><noscript>This editor needs JavaScript. It runs in this browser.</noscript>
+<dialog id="spine" aria-label="Story Spine">
+ <div class="sTop">
+  <button type="button" data-s="drawer" id="sDrawerToggle" aria-expanded="true" aria-controls="sDrawer" aria-label="Hide sidebar" title="Hide sidebar"><svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.8" y="3.4" width="18.4" height="15.2" rx="2.4"/><path d="M8 4v14"/><path d="M4 7h2m-2 3h2" class="drawerLines"/></svg></button>
+  <div class="sBrand"><a href="/projects/story-spine/" title="About Story Spine">Story Spine</a>
+  <input id="boardTitle" placeholder="Untitled" aria-label="Story title" maxlength="120" autocomplete="off"></div>
+  <button data-s="review" id="sRelated" hidden>Review change</button><span role="status" id="sSaved"></span>
+  <div class="sHistory"><button data-s="undo" title="Undo (⌘Z)" aria-label="Undo" disabled>↶</button><button data-s="redo" title="Redo (⇧⌘Z)" aria-label="Redo" disabled>↷</button></div>
+  <button data-s="newBoard" class="start">New story</button>
+  <details id="sMore"><summary>File ▾</summary><div>
+    <button data-s="saveBoard">Save editable copy (.json)</button>
+    <button data-s="loadBoard">Open saved copy…</button>
+    <button data-s="markdown">Download outline and notes (.md)</button>
+    <button data-s="copy">Copy outline and notes</button>
+    <button data-s="exampleBoard">Open example…</button>
+    <button data-s="tips">How to use Story Spine</button>
+    <a href="/projects/story-spine/">About Story Spine</a>
+  </div></details>
+  <input id="fileBoard" type="file" hidden accept=".json,application/json">
+
+ </div>
+ <div class="sBody">
+  <div id="sDrawer" class="sSide">
+   <div class="sFind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="M15 15l6 6"/></svg><input type="search" id="sFind" aria-label="Search the story" placeholder="Search the story" autocomplete="off"><kbd>⌘K</kbd></div>
+   <div class="sNavHead"><span id="sNavTitle">Sequences</span><button type="button" id="navAll" data-s="navAll" aria-controls="sNav">Expand all</button></div>
+   <nav id="sNav" aria-label="Story outline"></nav>
+   <div class="sSideFoot"><span id="sTotals"></span><button data-s="findReplace">Find and replace…</button></div>
+  </div>
+  <div class="sMobileNav"><select id="sSelect" aria-label="Choose sequence"></select><button data-s="search">Find</button></div>
+  <div id="sDesk">
+   <div id="sZoom"><nav aria-label="Story levels" id="sLevels"></nav><div id="sLocation"></div>
+    <button class="fSwitch" data-s="filmstrip" aria-label="Open filmstrip"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1.5" width="14" height="13" rx="1.5"/><path d="M4 2v12M12 2v12M1 5h3M1 8h3M1 11h3M12 5h3M12 8h3M12 11h3M4 8h8"/></svg>Filmstrip</button>
+   </div>
+   <div id="fBar" hidden>
+    <button data-s="filmstrip" id="fBack" class="fSwitch" aria-label="Return to outline">← Outline</button>
+    <div id="fLevels" role="group" aria-label="Filmstrip detail"></div>
+    <div id="fSingle" tabindex="-1" hidden></div>
+    <button id="fLayout" data-s="filmFlat" aria-pressed="false" title="Hide group headings to see one continuous list">Flat</button>
+    <div class="fSizer"><label for="fSlider">Cell size</label><button data-s="filmLess" id="fLess" aria-label="Smaller cells">−</button><input type="range" aria-label="Filmstrip cell size" id="fSlider" min="12" max="62" value="22" step="1"><button data-s="filmMore" id="fMore" aria-label="Larger cells">+</button></div>
+   </div>
+   <div id="sPage"><div id="sPaper"></div></div>
+  </div>
+ </div>
+ <div class="sFoot" id="sFooter"><span><strong>Return</strong> split or add a beat</span><span><strong>⌥ ↑ ↓</strong> move a beat</span><span>Drag the dotted handle to reorder</span><span>Saved on this device</span></div>
+ <dialog class="tool" id="artBox" aria-label="Beat picture">
+  <header><b id="artScene">Beat picture</b><button data-s="closeTool" aria-label="Close picture">Done</button></header>
+  <img id="artLarge" alt="Selected frame" hidden>
+  <p id="artLine"></p>
+  <div class="row"><button id="artBack" data-s="artBack" aria-label="Previous frame">←</button><button id="artNext" data-s="artNext" aria-label="Next frame">→</button>
+  <button class="start" data-s="pickArt">Choose picture</button><button id="clearArt" data-s="clearArt">Remove picture</button></div>
+  <small>Pick a JPEG, PNG or WebP. A smaller copy stays with the beat on this device.</small>
+  <p id="artError" role="alert"></p>
+  <input id="artInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+ </dialog>
+ <dialog class="tool" id="switchBox" aria-labelledby="switchTitle">
+  <header><b id="switchTitle">New story</b><button data-s="closeTool">Cancel</button></header>
+  <p id="switchBody"></p>
+  <p>This browser keeps one working draft. Save a copy first if you want to keep it, including pictures and notes.</p>
+  <div class="row"><button data-s="saveBoard">Save current copy</button><button class="start" id="switchAction" data-s="switchBoard">Start</button></div>
+ </dialog>
+ <dialog class="tool" id="tipsBox" aria-label="Using Story Spine">
+  <header><b>Story Spine</b><button data-s="closeTool">Done</button></header>
+  <p>Write one action per line. Press Return to split a beat. Drag its handle or use the up and down buttons to move it. Click the frame to add a picture.</p>
+  <p>Star a beat. Switch to Scenes and edit the description. The same line changes in Beats. Unstar it to bring back your earlier description.</p>
+  <p>Use Filmstrip to see the whole story. Change the level or the frame size. Pick Focus to read one scene at a time.</p>
+  <p>Your draft stays in this browser. Save an editable copy before switching devices or clearing browser storage.</p>
+ </dialog>
+
+  <dialog id="sReview" aria-label="Review related edits">
+   <div class="revHead"><b>Related edits</b><button data-s="cancelReview" aria-label="Close review">×</button></div>
+   <button data-s="reviewMode" id="sCompare">Edit related levels</button>
+   <div id="sComparison" hidden><span id="sCompareLabel"></span><p id="sNow"></p><div id="sContext"></div></div>
+   <div id="sExact"><div id="sDelta"></div>
+   <div class="revPair"><label>Find<input type="text" id="sFrom"></label><span>→</span><label>Replace with<input type="text" id="sTo"></label></div>
+   <div id="revBar"><span id="sMatchCount"></span><button data-s="allMatches">Select all</button><button data-s="noMatches">Clear</button></div>
+   <div id="sChanges"></div></div>
+   <div class="revFoot"><button data-s="dismissReview">Keep this edit only</button><button data-s="applyReview" id="sApply">Apply selected</button></div>
+  </dialog>
+  <div id="sAlert" role="status" hidden></div>
+</dialog>
+<script src="board.js?v=1"></script></body></html>

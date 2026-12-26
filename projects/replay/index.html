@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Replay — cjohnkim</title>
-<meta name="description" content="A viewer for Claude Code sessions.">
+<meta name="description" content="Step through a conversation and find where the answer changed.">
 
 <link rel="canonical" href="https://cjohnkim.com/projects/replay/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for agents">
 <link rel="alternate" type="application/json" href="/works.json" title="Examples and actions">
 <link rel="stylesheet" href="/projects/reading.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Replay","description":"A viewer for Claude Code sessions.","url":"https://cjohnkim.com/projects/replay/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Building knowledge locally","inLanguage":"en","creditText":"Quoted project requests are cjohnkim’s words. Instructions by Codex."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Replay","description":"Step through a conversation and find where the answer changed.","url":"https://cjohnkim.com/projects/replay/","publisher":{"@type":"Person","name":"cjohnkim","url":"https://cjohnkim.com/"},"articleSection":"Conversations","inLanguage":"en","creditText":"Quoted project requests are cjohnkim’s words. Instructions by Codex."}</script>
 <script defer src="/traffic.js?v=5" data-page="projects/replay"></script>
 </head>
 <body>
@@ -18,19 +18,17 @@
 <main>
 <article>
 <h1>Replay</h1>
-<p class="status">Open-source local viewer</p>
+<p class="status">Browser viewer</p>
 
 <blockquote>“i want a way to pick through sessions - not just search”</blockquote>
-<p>Where did a coding session go off track? Replay puts each request beside the response and the commands Claude ran. You can step back through the changes one at a time.</p>
+<p>You have the last draft. How did you get there? Replay puts the requests and replies in order. Find a phrase, then step back to see what prompted it.</p>
 
-<div class="directions"><h2>Look through a session on your computer</h2><aside>The maze is a demonstration in the repository. Real session logs can contain private prompts, paths and code. Keep the viewer and your logs local.</aside><nav class="actions" aria-label="Get started"><a href="https://github.com/cjohnkim/claude-replay-viewer" data-count="visit" rel="noreferrer">Source and setup</a></nav><ol><li>With Node.js installed, clone the Claude Code Replay Viewer repository. In its folder, run npm install and then npm run dev -- --hostname 127.0.0.1.</li>
-<li>Open the viewer on local port 3033. Select a project and session. Search for a line you remember typing or move the scrubber to a file change.</li>
-<li>Step back to the request. Read it alongside the command Claude ran.</li></ol></div>
-<figure><figcaption>Bunny Maze · demonstration session</figcaption><p class="sample">1   Draw the first maze by hand.
-2   Discover that the exit can’t be reached.
-3   Generate a maze and check for a path.</p><details data-count="example"><summary>Which step is worth keeping?</summary><p>Step three gives the next version a test. Start at the rabbit, visit each reachable square, and check that the exit is among them. A new drawing alone would fix only this board.</p></details></figure>
+<div class="directions"><h2>Try a conversation</h2><aside>The example is fictional. The viewer reads up to 5 MB and 10,000 turns on this device. It does not upload or save a copy. The separate local project viewer is for Claude Code.</aside><nav class="actions" aria-label="Get started"><a href="/projects/replay/play/" data-count="visit">Open Replay</a> <a href="https://github.com/cjohnkim/claude-replay-viewer" data-count="visit" rel="noreferrer">Claude Code viewer and source</a></nav><ol><li>In the example, an editor and an assistant work on a waitlist notice. Use Next and Previous or drag the slider. Find the turn that changed what the reader was promised.</li>
+<li>Choose Open a session. Paste a conversation with a speaker at the start of each turn, or choose a text, Markdown, JSON or JSONL file. Claude Code and Codex logs can include tool activity.</li>
+<li>Search for a phrase and press Enter to jump between matches. Choose Use example to clear the session.</li></ol></div>
 
-<p class="related">See also <a href="/projects/memos/" data-count="story">Memos for Mac</a> — Play a memo, find a line in the transcript or hear the same phrase across recordings.</p>
+
+<p class="related">See also <a href="/projects/memos/" data-count="story">Memos</a> — Find the same phrase in different recordings and play those moments together.</p>
 </article>
 </main>
 <footer><a href="/projects/" data-count="projects">All projects</a><a href="/#principles" data-count="visit">How I build</a><nav aria-label="For agents"><span>For agents</span><a href="/llms.txt" data-count="guide">Text</a><a href="/works.json" data-count="catalog">JSON</a></nav><small>Quoted project requests are cjohnkim’s words. Instructions by Codex. Google Apps Script counts views, clicks, plays, scroll depth, active time, bot activity and campaign tags. Your browser stores the last visit time. No visitor IDs.</small></footer>

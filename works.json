@@ -38,93 +38,93 @@
   "works": [
     {
       "id": "memos",
-      "name": "Memos for Mac",
+      "name": "Memos",
       "url": "https://cjohnkim.com/memos/",
       "description": "Search transcribed Voice Memos, play matches in sequence and follow a passage back to the recording.",
       "type": "SoftwareApplication",
       "trial": "https://cjohnkim.com/memos/try/",
-      "requirements": "To hear the same phrase across recordings, import two transcribed M4A files in the Mac beta and enter the phrase in Make a remix. The ad-hoc signed beta requires Apple silicon and macOS 13 or later.",
-      "privacy": "The browser player works with one recording at a time. Use an existing timed Apple transcript to jump to a passage. Audio, filenames, transcripts and notes stay in browser storage. The Mac beta installs a login service that scans the Inbox and any connected Voice Memos folder every five minutes. Excerpts discussed in Codex enter that chat.",
+      "install": "https://cjohnkim.com/memos/#install",
+      "requirements": "The web app reads existing timed Apple transcripts. For automatic imports, the optional Mac beta requires Apple silicon and macOS 13 or later.",
+      "privacy": "The web app keeps recordings, transcripts and notes in browser storage. Clearing site data removes them. Safari gives the installed app its own library. The Mac beta installs a login service that scans the Inbox and any connected Voice Memos folder every five minutes. Excerpts discussed in Codex enter that chat.",
       "source": "https://github.com/cjohnkim/cjohnkim.github.io/tree/main/memos/src",
       "group": "Listening",
-      "status": "Browser player and Mac beta",
+      "status": "Web app and Mac beta",
       "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
       "story": "https://cjohnkim.com/projects/memos/",
-      "summary": "Play a memo, find a line in the transcript or hear the same phrase across recordings.",
+      "summary": "Find the same phrase in different recordings and play those moments together.",
       "context": "“find me all the good stories. and then you go through all the transcripts and put a story together for me across recordings”",
-      "purpose": "You remember talking about an idea a few times. Which recordings was it in? On a Mac, Memos can find the passages and play them together. You can hear how the idea changed.",
+      "purpose": "You remember talking about an idea a few times. Which recordings was it in? Pick a phrase you remember saying. Memos plays the passages back to back so you can hear how the idea changed.",
       "instructions": {
-        "title": "What you can do with Memos",
+        "title": "Get started",
         "steps": [
-          "Choose an audio file from your device. Play it and save a note. If the file includes a timed Apple transcript, click a timestamp to hear that part. The browser player reads existing transcripts. It can’t create one or combine recordings.",
-          "Import two voice memos with transcripts. In Make a remix, enter a phrase they have in common. The Mac app plays the matching clips back to back. You can do this without an AI model.",
-          "With a local text model running in Ollama, ask for a story in Make a remix. The model looks for passages in the transcripts and tries to arrange them into a story using the original audio."
+          "Choose two recordings with timed Apple transcripts. Search for a phrase they have in common. Press Play matches to hear the clips in order. Open recording takes you back to that moment in the full memo.",
+          "Open Memos and choose Install before adding files. On a Mac with Safari, choose File → Add to Dock. Open the app from the Dock and add your recordings there.",
+          "For automatic imports, download Memos Beta. Move the app to Applications, open it and choose Setup → Connect Voice Memos. You can also make a story with a local model in Ollama."
         ],
         "choices": [
           {
-            "title": "Listen to one recording",
-            "detail": "Nothing to install. Your audio, filename, transcript and notes stay in this browser on this device until the site data is cleared."
+            "title": "Try it in your browser",
+            "detail": "No account or model needed. You can play and take notes on files without transcripts. The web app can’t transcribe them."
           },
           {
-            "title": "Find a phrase across recordings on a Mac",
-            "detail": "Requires an Apple silicon Mac (M1 or newer) with macOS 13 or later. The beta installs a helper that starts when you log in."
+            "title": "Keep it on your device",
+            "detail": "Recordings and notes stay in this browser or installed app. Safari uses a separate library for the app. Clearing site data removes the local copy."
           },
           {
-            "title": "Make a story from several memos"
+            "title": "Connect Apple Voice Memos",
+            "detail": "Optional. The Mac beta requires Apple silicon and macOS 13 or later. It installs a helper that starts at login. Use the Inbox for older recordings."
           }
         ]
       },
       "actions": [
         {
-          "label": "Open the browser player",
+          "label": "Open Memos",
           "url": "https://cjohnkim.com/memos/try/"
         },
         {
-          "label": "Check requirements and download the Mac beta",
-          "url": "https://cjohnkim.com/memos/#mac"
+          "label": "Install instructions",
+          "url": "https://cjohnkim.com/memos/#install"
         },
         {
-          "label": "Set up story editing on the Mac",
-          "url": "https://cjohnkim.com/memos/#stories"
+          "label": "Get the Mac beta",
+          "url": "https://cjohnkim.com/memos/#mac"
         }
       ],
-      "agentHelp": "Use a timestamp to take the listener back to a passage. Distinguish transcript text from a listener’s note or your interpretation.",
+      "agentHelp": "Use a timestamp to go back to the recording. Keep a listener’s notes separate from the transcript.",
       "related": "https://cjohnkim.com/projects/replay/"
     },
     {
       "id": "replay",
       "name": "Replay",
       "url": "https://cjohnkim.com/projects/replay/",
-      "description": "A viewer for Claude Code sessions.",
-      "group": "Building knowledge locally",
-      "status": "Open-source local viewer",
+      "description": "Step through a conversation and find where the answer changed.",
+      "group": "Conversations",
+      "status": "Browser viewer",
       "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
       "story": "https://cjohnkim.com/projects/replay/",
-      "summary": "A viewer for Claude Code sessions.",
+      "summary": "Step through a conversation and find where the answer changed.",
       "context": "“i want a way to pick through sessions - not just search”",
-      "purpose": "Where did a coding session go off track? Replay puts each request beside the response and the commands Claude ran. You can step back through the changes one at a time.",
+      "purpose": "You have the last draft. How did you get there? Replay puts the requests and replies in order. Find a phrase, then step back to see what prompted it.",
       "instructions": {
-        "title": "Look through a session on your computer",
+        "title": "Try a conversation",
         "steps": [
-          "With Node.js installed, clone the Claude Code Replay Viewer repository. In its folder, run npm install and then npm run dev -- --hostname 127.0.0.1.",
-          "Open the viewer on local port 3033. Select a project and session. Search for a line you remember typing or move the scrubber to a file change.",
-          "Step back to the request. Read it alongside the command Claude ran."
+          "In the example, an editor and an assistant work on a waitlist notice. Use Next and Previous or drag the slider. Find the turn that changed what the reader was promised.",
+          "Choose Open a session. Paste a conversation with a speaker at the start of each turn, or choose a text, Markdown, JSON or JSONL file. Claude Code and Codex logs can include tool activity.",
+          "Search for a phrase and press Enter to jump between matches. Choose Use example to clear the session."
         ]
       },
-      "availability": "The maze is a demonstration in the repository. Real session logs can contain private prompts, paths and code. Keep the viewer and your logs local.",
-      "illustration": {
-        "label": "Bunny Maze · demonstration session",
-        "text": "1   Draw the first maze by hand.\n2   Discover that the exit can’t be reached.\n3   Generate a maze and check for a path.",
-        "reveal": "Which step is worth keeping?",
-        "answer": "Step three gives the next version a test. Start at the rabbit, visit each reachable square, and check that the exit is among them. A new drawing alone would fix only this board."
-      },
+      "availability": "The example is fictional. The viewer reads up to 5 MB and 10,000 turns on this device. It does not upload or save a copy. The separate local project viewer is for Claude Code.",
       "actions": [
         {
-          "label": "Source and setup",
+          "label": "Open Replay",
+          "url": "https://cjohnkim.com/projects/replay/play/"
+        },
+        {
+          "label": "Claude Code viewer and source",
           "url": "https://github.com/cjohnkim/claude-replay-viewer"
         }
       ],
-      "agentHelp": "Identify the request, the change it produced and the check that followed. Cite a session event only from material the owner has chosen to share.",
+      "agentHelp": "Identify the turn that changed the outcome. Use only material the session owner chose to share.",
       "related": "https://cjohnkim.com/projects/memos/"
     },
     {
@@ -211,7 +211,37 @@
         }
       ],
       "agentHelp": "Prepare a new scene from approved text. Preserve the words, flag uncertain speaker assignments and give the writer the import file to review.",
-      "related": "https://cjohnkim.com/projects/postsketch/"
+      "related": "https://cjohnkim.com/projects/story-spine/"
+    },
+    {
+      "id": "story-spine",
+      "name": "Story Spine",
+      "url": "https://cjohnkim.com/projects/story-spine/",
+      "description": "Write the beats of a scene, put pictures beside them and rearrange the story.",
+      "group": "Writing",
+      "status": "Storyboard and beat editor",
+      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
+      "story": "https://cjohnkim.com/projects/story-spine/",
+      "summary": "Write the beats of a scene, put pictures beside them and rearrange the story.",
+      "context": "“write the story beats out in a way where i can edit so that we can recompile them or update the images”",
+      "purpose": "A scene can sound right in an outline and still feel wrong when you read it beat by beat. Change the order. See what happens when you show something earlier.",
+      "instructions": {
+        "title": "Try the storyboard",
+        "steps": [
+          "Start with the example about a lost mitten. Click a line to edit it. Return splits it into two beats. Drag the handle to move a beat and its picture together.",
+          "Star a beat, then choose Scenes. That line is now the scene description. Edit it and go back to Beats. The same line changes in both places.",
+          "Choose Filmstrip to see the pictures in order. Click a frame to replace it. Use New story to start your own."
+        ]
+      },
+      "availability": "One draft stays in this browser. File → Save editable copy includes notes and pictures. Use Open saved copy to keep working on another device. The example is fictional.",
+      "actions": [
+        {
+          "label": "Open Story Spine",
+          "url": "https://cjohnkim.com/projects/story-spine/play/"
+        }
+      ],
+      "agentHelp": "Keep each beat on its own line. Keep the writer’s words separate from suggestions and preserve the scene references.",
+      "related": "https://cjohnkim.com/projects/plainstage/"
     }
   ]
 }
