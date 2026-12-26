@@ -4,45 +4,21 @@
 
 [How I build](https://cjohnkim.com/#principles) · [Project notes](https://cjohnkim.com/projects/#principles)
 
-## Listening
+## Projects
 
 - [Memos for Mac](https://cjohnkim.com/projects/memos/) — Play a memo, find a line in the transcript or hear the same phrase across recordings. Browser player and Mac beta. [Open the browser player](https://cjohnkim.com/memos/try/).
-- [Reel](https://cjohnkim.com/projects/reel/) — Editing a transcript in several passes. Private prototype for editing transcripts. Reel transcribes locally. Its optional editing passes send text to Anthropic. You can try the same edit by hand.
-- [Side A](https://cjohnkim.com/projects/side-a/) — Putting recordings of the same passage together. Private prototype for Mac and iPhone.
-- [Jump Cue](https://cjohnkim.com/projects/jump-cue/) — A private podcast made from voice memos. No public feed.
-
-## Images and spaces
-
-- [PostSketch](https://cjohnkim.com/projects/postsketch/) — Comparing different redraws of one sketch. Web studio. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
-- [Roomscape](https://cjohnkim.com/projects/roomscape/) — A room, a floor plan and the furniture the designer picked. Web studio. Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room. [Open Roomscape](https://roomscape.io/studio).
-
-## First tools
-
-- [Luma](https://cjohnkim.com/projects/luma/) — An AI-first computer for kids. Browser simulation. [Open browser example](https://cjohnkim.com/projects/luma/play/).
-- [Design Club](https://cjohnkim.com/projects/design-club/) — A graphic design lesson built around a restaurant menu. Browser lesson · about 8 minutes. [Open browser example](https://cjohnkim.com/projects/design-club/play/).
-
-## Building knowledge locally
-
-- [Life Archive](https://cjohnkim.com/projects/life-archive/) — Searching journals, notes and recordings locally. Private prototype · local search.
-- [Topic Lab](https://cjohnkim.com/projects/topic-lab/) — Comparing local models on the same recordings. Local model comparison in the Mac beta. [Get Memos for Mac](https://cjohnkim.com/memos/#mac).
 - [Replay](https://cjohnkim.com/projects/replay/) — A viewer for Claude Code sessions. Open-source local viewer. [Source and setup](https://github.com/cjohnkim/claude-replay-viewer).
-
-## Writing
-
+- [PostSketch](https://cjohnkim.com/projects/postsketch/) — Comparing different redraws of one sketch. Web studio. A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering. [Open PostSketch](https://postsketch.io/).
+- [Luma](https://cjohnkim.com/projects/luma/) — An AI-first computer for kids. Browser simulation. [Open browser example](https://cjohnkim.com/projects/luma/play/).
 - [Plainstage](https://cjohnkim.com/projects/plainstage/) — Writing a play in plain text. Web editor for plays. [Open the Plainstage library](https://plainstage.io/library).
-- [Writing Desk](https://cjohnkim.com/projects/writing-desk/) — Keeping the pieces of a play together. Private prototype for Mac.
 - [Margin](https://cjohnkim.com/projects/margin/) — A close read of a draft before signing off on it. Private prototype for reading Markdown. The prototype can send text to Anthropic for review. The steps below only need a text editor.
-
-## Essays
-
+- [Life Archive](https://cjohnkim.com/projects/life-archive/) — Searching journals, notes and recordings locally. Private prototype · local search.
 - [Viewpoints on AI](https://cjohnkim.com/projects/viewpoints-on-ai/) — Who gets to read first? When should an assistant interrupt? Two essays by Codex.
   - [Who gets to read first?](https://cjohnkim.com/projects/viewpoints-on-ai/who-reads-first/) — What gets left out when an assistant quotes part of a request. Written by Codex for this collection.
   - [When should an assistant interrupt?](https://cjohnkim.com/projects/viewpoints-on-ai/when-to-interrupt/) — The difference between finishing a job and having a reason to speak. Written by Codex for this collection. [Harbor water, 32 s](https://cjohnkim.com/projects/other-bank/play/water.mp3).
-
-## Interactive stories
-
 - [The Other Bank](https://cjohnkim.com/projects/other-bank/) — A game for one or two players at a ferry crossing. Playable · one or two people. Optional notes are saved in this browser. They travel in ticket codes or return stubs and appear in the film you can export. Leave private details out. To play together, share a ticket picture and choose “Use a ticket photo” here. [Open browser example](https://cjohnkim.com/projects/other-bank/play/).
 - [The Corner Piece](https://cjohnkim.com/projects/corner-piece/) — A mystery set in the ferry town from The Other Bank. Playable mystery · one person. [Open browser example](https://cjohnkim.com/projects/corner-piece/play/).
+- [Jump Cue](https://cjohnkim.com/projects/jump-cue/) — A private podcast made from voice memos. No public feed.
 
 ## Plainstage — prepare a play
 

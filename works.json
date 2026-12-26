@@ -89,141 +89,7 @@
         }
       ],
       "agentHelp": "Use a timestamp to take the listener back to a passage. Distinguish transcript text from a listener’s note or your interpretation.",
-      "related": "https://cjohnkim.com/projects/topic-lab/"
-    },
-    {
-      "id": "postsketch",
-      "name": "PostSketch",
-      "url": "https://cjohnkim.com/projects/postsketch/",
-      "description": "Comparing different redraws of one sketch.",
-      "group": "Images and spaces",
-      "status": "Web studio",
-      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
-      "story": "https://cjohnkim.com/projects/postsketch/",
-      "summary": "Comparing different redraws of one sketch.",
-      "context": "“i see my kid start wanting to add refinements right away as soon as the redraw is in progress.”",
-      "purpose": "Seeing the same drawing in ink can give you an idea for the next sketch. PostSketch lets you flip between the two and see what changed.",
-      "instructions": {
-        "title": "Redraw a sketch",
-        "steps": [
-          "Choose “Sketch in app” to draw, or “Add sketches” to upload a picture. Try Ink for the first redraw.",
-          "Switch between Original and Redrawn. Pick one detail to change in your own drawing and try it again.",
-          "To show the versions in order, place them on pages and choose “Play slideshow.”"
-        ]
-      },
-      "availability": "A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering.",
-      "actions": [
-        {
-          "label": "Open PostSketch",
-          "url": "https://postsketch.io/"
-        }
-      ],
-      "agentHelp": "Separate what must stay, what may change and which area to edit. Give the artist two short directions to choose between before requesting a render.",
-      "related": "https://cjohnkim.com/projects/roomscape/"
-    },
-    {
-      "id": "roomscape",
-      "name": "Roomscape",
-      "url": "https://cjohnkim.com/projects/roomscape/",
-      "description": "A room, a floor plan and the furniture the designer picked.",
-      "group": "Images and spaces",
-      "status": "Web studio",
-      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
-      "story": "https://cjohnkim.com/projects/roomscape/",
-      "summary": "A room, a floor plan and the furniture the designer picked.",
-      "context": "“i want the room i uploaded to be the background and then for all the furniture to be properly placed and positioned as if done in real life within the room”",
-      "purpose": "Will the chair face the window? Can you still get past it? Roomscape makes a picture of the arrangement so you can see what to move before moving the furniture.",
-      "instructions": {
-        "title": "Try a different arrangement",
-        "steps": [
-          "Add a photo of the room and a floor plan. Under Things, add a photo of each piece of furniture.",
-          "Under Describe, say where the chair goes and which way it faces. Choose Render.",
-          "Compare the picture with your plan. Count the pieces and check the space behind the chair. Measure the actual clearance in the room."
-        ]
-      },
-      "availability": "Rendering can send pictures, floor plans and instructions to a paid image service. Use a sample without faces, addresses or private details. Usage limits may pause rendering. Check actual dimensions in the room.",
-      "actions": [
-        {
-          "label": "Open Roomscape",
-          "url": "https://roomscape.io/studio"
-        },
-        {
-          "label": "See a finished room",
-          "url": "https://roomscape.io/"
-        }
-      ],
-      "agentHelp": "Ask for a reference measurement and a fixed viewpoint. List the objects to move and the measurements the designer still needs to verify.",
-      "related": "https://cjohnkim.com/projects/postsketch/"
-    },
-    {
-      "id": "luma",
-      "name": "Luma",
-      "url": "https://cjohnkim.com/projects/luma/",
-      "description": "An AI-first computer for kids.",
-      "group": "First tools",
-      "status": "An AI-first computer for kids · Browser simulation",
-      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
-      "story": "https://cjohnkim.com/projects/luma/",
-      "summary": "An AI-first computer for kids.",
-      "context": "“how cheap could we make it. how could we get one into every kids hands”",
-      "purpose": "What would a kid’s first computer look like if they could just describe a place and start exploring it? In this simulation by Codex, typing “pink forest” brings up the woods. A tap wakes the fireflies.",
-      "instructions": {
-        "title": "Explore the four worlds",
-        "steps": [
-          "Choose “Look away” under The shy moon, then “Look again.”",
-          "Try the reef and call the shoal. Or type “pink forest” to change the setting and its color.",
-          "Open My shelf to revisit a world. Choose Side profile to see the physical device concept."
-        ]
-      },
-      "availability": "Try an imaginary place and leave names and personal details out. The web demo recognizes a small set of words and uses four built-in scenes. The shelf lasts until you leave the page. It uses no microphone or live model.",
-      "actions": [
-        {
-          "label": "Explore Luma",
-          "url": "https://cjohnkim.com/projects/luma/play/"
-        }
-      ],
-      "agentHelp": "Offer one small change at a time. Ask the child what they think will happen before they try it. Stick to the four built-in worlds.",
-      "related": "https://cjohnkim.com/projects/design-club/"
-    },
-    {
-      "id": "topic-lab",
-      "name": "Topic Lab",
-      "url": "https://cjohnkim.com/projects/topic-lab/",
-      "description": "Comparing local models on the same recordings.",
-      "group": "Building knowledge locally",
-      "status": "Local model comparison in the Mac beta",
-      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
-      "story": "https://cjohnkim.com/projects/topic-lab/",
-      "summary": "Comparing local models on the same recordings.",
-      "context": "“test models on the same data set (memos)”",
-      "purpose": "When two models give different answers, did they read the same passages? Topic Lab saves the passages, prompt and model with each run so you can check.",
-      "instructions": {
-        "title": "Compare two models on your Mac",
-        "steps": [
-          "In the Mac beta, choose Topic lab and freeze a small set of transcribed recordings. Ask one question. Inspect the selected passages, up to twelve at a time.",
-          "Run two installed Ollama models against the same evidence. Keep the prompt unchanged on the first pass.",
-          "Open the citations. Check whether the passage supports the claim even when the label is valid. Save your observation, then change one part of the prompt and try again."
-        ]
-      },
-      "availability": "Use the Memos Mac beta with Ollama and two local text models installed. The beta installs a helper that starts at login.",
-      "illustration": {
-        "label": "A two-line test",
-        "text": "[1] Polonius asks what Hamlet is reading.\n[2] Hamlet replies, “Words, words, words.”\n\nQuestion — What book is he reading?",
-        "reveal": "Compare two possible readings",
-        "answer": "A literal reading says that Hamlet gives the contents in the broadest possible terms [2]. A dramatic reading hears him evading a question [1, 2]. Neither supplies a title. These are editorial examples you can use to check a model’s answer."
-      },
-      "actions": [
-        {
-          "label": "Get Memos for Mac",
-          "url": "https://cjohnkim.com/memos/#mac"
-        },
-        {
-          "label": "Read the comparison code",
-          "url": "https://github.com/cjohnkim/cjohnkim.github.io/blob/main/memos/src/reader/research.py"
-        }
-      ],
-      "agentHelp": "Keep the question, prompt, model identity and source set with each answer. Separate differences in wording from disagreements about the evidence.",
-      "related": "https://cjohnkim.com/projects/life-archive/"
+      "related": "https://cjohnkim.com/projects/jump-cue/"
     },
     {
       "id": "replay",
@@ -260,6 +126,66 @@
       ],
       "agentHelp": "Identify the request, the change it produced and the check that followed. Cite a session event only from material the owner has chosen to share.",
       "related": "https://cjohnkim.com/projects/margin/"
+    },
+    {
+      "id": "postsketch",
+      "name": "PostSketch",
+      "url": "https://cjohnkim.com/projects/postsketch/",
+      "description": "Comparing different redraws of one sketch.",
+      "group": "Images and spaces",
+      "status": "Web studio",
+      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
+      "story": "https://cjohnkim.com/projects/postsketch/",
+      "summary": "Comparing different redraws of one sketch.",
+      "context": "“i see my kid start wanting to add refinements right away as soon as the redraw is in progress.”",
+      "purpose": "Seeing the same drawing in ink can give you an idea for the next sketch. PostSketch lets you flip between the two and see what changed.",
+      "instructions": {
+        "title": "Redraw a sketch",
+        "steps": [
+          "Choose “Sketch in app” to draw, or “Add sketches” to upload a picture. Try Ink for the first redraw.",
+          "Switch between Original and Redrawn. Pick one detail to change in your own drawing and try it again.",
+          "To show the versions in order, place them on pages and choose “Play slideshow.”"
+        ]
+      },
+      "availability": "A redraw can send your sketch and instructions to a paid image service. Try a drawing you can share and keep your own original. Usage limits may pause rendering.",
+      "actions": [
+        {
+          "label": "Open PostSketch",
+          "url": "https://postsketch.io/"
+        }
+      ],
+      "agentHelp": "Separate what must stay, what may change and which area to edit. Give the artist two short directions to choose between before requesting a render.",
+      "related": "https://cjohnkim.com/projects/luma/"
+    },
+    {
+      "id": "luma",
+      "name": "Luma",
+      "url": "https://cjohnkim.com/projects/luma/",
+      "description": "An AI-first computer for kids.",
+      "group": "First tools",
+      "status": "An AI-first computer for kids · Browser simulation",
+      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
+      "story": "https://cjohnkim.com/projects/luma/",
+      "summary": "An AI-first computer for kids.",
+      "context": "“how cheap could we make it. how could we get one into every kids hands”",
+      "purpose": "What would a kid’s first computer look like if they could just describe a place and start exploring it? In this simulation by Codex, typing “pink forest” brings up the woods. A tap wakes the fireflies.",
+      "instructions": {
+        "title": "Explore the four worlds",
+        "steps": [
+          "Choose “Look away” under The shy moon, then “Look again.”",
+          "Try the reef and call the shoal. Or type “pink forest” to change the setting and its color.",
+          "Open My shelf to revisit a world. Choose Side profile to see the physical device concept."
+        ]
+      },
+      "availability": "Try an imaginary place and leave names and personal details out. The web demo recognizes a small set of words and uses four built-in scenes. The shelf lasts until you leave the page. It uses no microphone or live model.",
+      "actions": [
+        {
+          "label": "Explore Luma",
+          "url": "https://cjohnkim.com/projects/luma/play/"
+        }
+      ],
+      "agentHelp": "Offer one small change at a time. Ask the child what they think will happen before they try it. Stick to the four built-in worlds.",
+      "related": "https://cjohnkim.com/projects/postsketch/"
     },
     {
       "id": "plainstage",
@@ -315,37 +241,7 @@
         }
       ],
       "agentHelp": "Prepare a new scene from approved text. Preserve the words, flag uncertain speaker assignments and give the writer the import file to review.",
-      "related": "https://cjohnkim.com/projects/writing-desk/"
-    },
-    {
-      "id": "design-club",
-      "name": "Design Club",
-      "url": "https://cjohnkim.com/projects/design-club/",
-      "description": "A graphic design lesson built around a restaurant menu.",
-      "group": "First tools",
-      "status": "Browser lesson · about 8 minutes",
-      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
-      "story": "https://cjohnkim.com/projects/design-club/",
-      "summary": "A graphic design lesson built around a restaurant menu.",
-      "context": "“they are making a restaurant design, so gear towards that”",
-      "purpose": "What do you read first on a menu? This lesson by Codex lets you change the type, spacing and color, then print the menu and see what stands out.",
-      "instructions": {
-        "title": "Make a menu",
-        "steps": [
-          "Choose “Browse templates,” pick a starting layout and continue the lesson. Give the restaurant a name.",
-          "Edit the dishes and prices. Add a graphic and try a color change. Look away for a second, then see which word you read first when you look back.",
-          "Use Undo and Redo to compare two choices. Download the menu as a PNG when it’s ready to print."
-        ]
-      },
-      "availability": "Use an invented restaurant name. The exercise saves progress in this tab. Download a copy before you close it.",
-      "actions": [
-        {
-          "label": "Start the menu lesson",
-          "url": "https://cjohnkim.com/projects/design-club/play/"
-        }
-      ],
-      "agentHelp": "Let the learner name the restaurant and choose the dishes. Give them one design question to test on the page before suggesting an edit.",
-      "related": "https://cjohnkim.com/projects/luma/"
+      "related": "https://cjohnkim.com/projects/margin/"
     },
     {
       "id": "margin",
@@ -371,7 +267,7 @@
       "access": "Private prototype",
       "actions": [],
       "agentHelp": "Quote the sentence, explain what needs checking, and propose the smallest revision the evidence supports. Preserve the author’s original.",
-      "related": "https://cjohnkim.com/projects/reel/"
+      "related": "https://cjohnkim.com/projects/plainstage/"
     },
     {
       "id": "life-archive",
@@ -396,82 +292,6 @@
       "access": "Private prototype",
       "actions": [],
       "agentHelp": "Return the strongest passage, one plausible counterexample and any coverage gap. Qualify “first” as “earliest among the sources checked.”",
-      "related": "https://cjohnkim.com/projects/topic-lab/"
-    },
-    {
-      "id": "reel",
-      "name": "Reel",
-      "url": "https://cjohnkim.com/projects/reel/",
-      "description": "Editing a transcript in several passes.",
-      "group": "Listening",
-      "status": "Private prototype for editing transcripts",
-      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
-      "story": "https://cjohnkim.com/projects/reel/",
-      "summary": "Editing a transcript in several passes.",
-      "context": "“here's something raw. now here's the same material simplified, clarified, cleaned up lines. there is nuance from audio to text where pauses determine some of how filters work. intonation might impact as well.”",
-      "purpose": "A readable transcript can lose the pause that made a line work. Reel keeps the recording, the transcript and each edit together so you can listen as you revise.",
-      "instructions": {
-        "title": "Try it with a minute of speech",
-        "steps": [
-          "Save the recording and an untouched copy of its transcript.",
-          "In a second copy, break the text into thoughts where you hear the speaker pause. Move the thoughts into the order you’d like to read them.",
-          "Shorten the passage. Play the original again and check whether a correction or a change of mind got lost."
-        ]
-      },
-      "availability": "Reel transcribes locally. Its optional editing passes send text to Anthropic. You can try the same edit by hand.",
-      "access": "Private prototype",
-      "actions": [],
-      "agentHelp": "Label each version with its time range and treatment. Never present condensed wording as a direct quote.",
-      "related": "https://cjohnkim.com/projects/margin/"
-    },
-    {
-      "id": "side-a",
-      "name": "Side A",
-      "url": "https://cjohnkim.com/projects/side-a/",
-      "description": "Putting recordings of the same passage together.",
-      "group": "Listening",
-      "status": "Private prototype for Mac and iPhone",
-      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
-      "story": "https://cjohnkim.com/projects/side-a/",
-      "summary": "Putting recordings of the same passage together.",
-      "context": "“build a compilation of everything hamlet from all of my recordings”",
-      "purpose": "It’s hard to compare readings of a line when they’re buried in different recordings. Side A puts the takes next to each other. Each clip still points to the original.",
-      "instructions": {
-        "title": "Compare two takes in an audio editor",
-        "steps": [
-          "Find the same line in two recordings. Note each filename and the start and end times.",
-          "Copy both readings into a new track. Keep the pause before the line in each take.",
-          "Play them back to back. Export the track as one audio file and keep the source times with it."
-        ]
-      },
-      "access": "Private prototype",
-      "actions": [],
-      "agentHelp": "Propose a cut list with source labels, in and out times, and the reason for each transition. The listener approves the order.",
-      "related": "https://cjohnkim.com/projects/jump-cue/"
-    },
-    {
-      "id": "writing-desk",
-      "name": "Writing Desk",
-      "url": "https://cjohnkim.com/projects/writing-desk/",
-      "description": "Keeping the pieces of a play together.",
-      "group": "Writing",
-      "status": "Private prototype for Mac",
-      "storyCredit": "Quoted project requests are cjohnkim’s words. Instructions by Codex.",
-      "story": "https://cjohnkim.com/projects/writing-desk/",
-      "summary": "Keeping the pieces of a play together.",
-      "context": "“i want to drop a continuous stream of thoughts ideas and scratch marks and drawings. collect all the pieces, all the breadcrumbs, and build new things out of it.”",
-      "purpose": "The script is in one place, a recording in another, and the note that connects them might be in a third. Writing Desk keeps links to all three with the play. The script stays in its editor.",
-      "instructions": {
-        "title": "Try this with one folder per play",
-        "steps": [
-          "Make a text file in the folder. Put a link to the current script at the top.",
-          "For each recording, add the filename, the time the passage starts and who’s speaking. Put your note on a separate line.",
-          "When you come back to the play, open the script and listen to that passage before deciding whether to use it."
-        ]
-      },
-      "access": "Private prototype",
-      "actions": [],
-      "agentHelp": "Return the project, source, location, speaker and exact words as separate fields. Keep your suggestions outside the quoted passage.",
       "related": "https://cjohnkim.com/projects/memos/"
     },
     {
@@ -634,7 +454,7 @@
       },
       "actions": [],
       "agentHelp": "Propose a sequence of chapters. Keep source times separate from episode times and ask the editor to check each cut.",
-      "related": "https://cjohnkim.com/projects/side-a/"
+      "related": "https://cjohnkim.com/projects/memos/"
     }
   ]
 }
