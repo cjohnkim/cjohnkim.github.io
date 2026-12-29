@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The Trumpeter · Two scenes by John Kim</title>
+<meta name="author" content="John Kim"><meta name="description" content="Seven lines over dinner. Dad asks the same question twice. Change the pause and play it back.">
+<meta property="og:type" content="website"><meta property="og:title" content="The Trumpeter · Two scenes by John Kim">
+<meta property="og:description" content="Seven lines over dinner. Dad asks the same question twice. Change the pause and play it back."><meta property="og:url" content="https://cjohnkim.com/takes/">
+<meta property="og:image" content="https://cjohnkim.com/trumpeter/frames/j7.jpg"><meta property="og:image:width" content="816"><meta property="og:image:height" content="459"><meta property="og:image:alt" content="Father and son face each other across an empty place at dinner.">
+<meta name="theme-color" content="#131412"><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--paper:#f8f3ea;--sub:#bebdb6;--line:#393a37;--t:#f4b782;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;-webkit-text-size-adjust:100%}
+body{margin:auto;color:var(--paper);background:#131412;font:16px/1.45 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;max-width:1376px;padding:0 max(4.5%,env(safe-area-inset-left)) 34px}
+h1,h2,p,figure{margin:0}button,a,summary,input{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit}
+button{appearance:none;background:none;border:0;font:inherit;padding:0}a{text-decoration:none}
+:focus-visible{outline:2px solid var(--t);outline-offset:4px}
+header,.by,.counter,.row,.options,.transport,footer,.next,.links,.marker,.posterLabel{display:flex;align-items:center}
+header,footer,.row,.next{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--line);margin-bottom:clamp(22px,5vh,65px)}
+.by{gap:15px;font-size:17px;letter-spacing:-.3px}.by em{font:italic 19px Georgia,serif;padding-right:16px;border-right:1px solid #66645f}
+.counter{gap:16px;font-size:15px;min-height:44px}
+.arrow{font-size:23px;line-height:1;color:var(--t)}
+main{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(323px,1fr);gap:0 4.7%;align-items:start;grid-template-rows:auto auto 1fr}
+.heading{grid-area:1/2}.mast{font:12px/1.4 var(--mono);letter-spacing:.11em;color:var(--t);text-transform:uppercase}
+h1{font:normal clamp(39px,4.25vw,64px)/1.1 Georgia,serif;letter-spacing:-.052em;margin:9px 0 15px}
+.heading p{color:var(--sub);font-size:17px;line-height:1.46;max-width:39ch}
+.studio{grid-area:1/1/4/2;min-width:0}
+.player{background:#060706;overflow:hidden;border-radius:5px;position:relative}
+.screen{display:block;position:relative;width:100%;isolation:isolate}
+.screen img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:black}
+.posterLabel{position:absolute;left:4.5%;bottom:8%;gap:10px;border-radius:40px;background:#faf7f0;color:#131412;padding:13px 21px;font-size:16px;font-weight:600;box-shadow:0 1px 14px #0004}
+.posterLabel::before,.go::before,.opt::before{content:"";border:solid transparent;border-width:7px 0 7px 11px;border-left-color:currentColor;display:inline-block}
+.player[data-mode=play] .posterLabel,.player[data-mode=pause] .posterLabel{display:none}
+#caption{font:500 clamp(18px,1.6vw,24px)/1.3 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;min-height:4.05em;padding:.38em 5% 0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;text-wrap:balance}
+#caption b,.script b{display:block;text-transform:uppercase;font:600 11px/1.4 var(--mono);color:var(--t);letter-spacing:.13em;margin-bottom:4px}
+#caption span{white-space:pre-line}.player[data-mode=ready] #caption span{color:#cac8c0;font:13px/1.5 var(--mono);letter-spacing:.05em}
+.transport{height:53px;gap:14px;padding:0 18px 3px 9px}.go{width:42px;min-height:44px;flex-shrink:0;display:grid;place-items:center}
+[data-mode=play] .go::before{border:solid currentColor;border-width:0 4px;width:5px;height:16px}
+input{appearance:none;min-width:0;margin:0;width:100%;height:35px;background:transparent;accent-color:var(--t);--pos:0%;--rail:linear-gradient(to right,var(--t) var(--pos),#565751 var(--pos))}
+input::-webkit-slider-runnable-track{background:var(--rail);height:3px;border-radius:4px}input::-moz-range-track{background:var(--rail);height:3px}input::-webkit-slider-thumb{appearance:none;height:12px;width:12px;border-radius:50%;background:var(--paper);margin-top:-4.5px}
+#copyFallback input{border:1px solid var(--line);background:#222;padding:7px}time,output{font:13px var(--mono);white-space:nowrap}time{color:#d2cec6}
+.row{gap:15px;color:var(--sub);font-size:14px;min-height:55px}
+.row button{min-height:44px}.row button:first-child:before{content:'↺';color:var(--t);margin-right:7px;font-size:19px;vertical-align:-1px}
+.choices{grid-area:2/2;border-top:1px solid var(--line);margin-top:23px;padding-top:20px}
+h2{font:normal 26px/1.14 Georgia,serif;letter-spacing:-.02em;text-wrap:balance}.choices p{margin:9px 0 17px;color:var(--sub);font-size:15px}
+.options{gap:9px;flex-wrap:wrap}.opt{display:flex;gap:9px;align-items:center;border:1px solid #62625b;flex:1;padding:13px 12px;line-height:1.35;justify-content:center;border-radius:5px;font-size:15px;white-space:nowrap}
+.opt::before{border-width:5px 0 5px 8px}.opt strong{font:600 14px var(--mono)}
+.opt[aria-pressed=true]{color:#131412;background:var(--t);border-color:var(--t)}
+.tweak{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:19px;font-size:14px;color:var(--sub)}
+.tweak input{grid-column:1/-1;height:40px}.tweak output{color:var(--t)}#delay::-webkit-slider-thumb{height:18px;width:18px;margin-top:-7.5px}
+details{grid-area:3/2;border-top:1px solid var(--line);margin:13px 0 0}summary{list-style:none;font-size:15px;display:flex;align-items:center;justify-content:space-between;min-height:50px}summary:after{content:'+';font:20px var(--mono);color:var(--t)}details[open] summary:after{content:'−'}summary::-webkit-details-marker{display:none}
+.script{font:16px/1.5 var(--mono)}.script div{margin:14px 0 20px;white-space:pre-line}
+.more{margin-top:clamp(18px,4vh,55px);padding:24px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:1.95fr 1fr;gap:4.7%;align-items:center}
+.links{gap:12px 24px;flex-wrap:wrap;font-size:15px}.links a{padding:9px 0}.links a:after,footer a:after{content:' ↗';color:var(--t)}
+.next img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:2px}.next{justify-content:flex-start;gap:17px}.next strong{display:block;font:normal 24px Georgia,serif;letter-spacing:-.04em}.next .arrow{margin-left:auto}.next .mast{font-size:10px}
+footer{padding-top:22px;color:var(--sub);gap:12px 24px;flex-wrap:wrap;font-size:13px}
+[hidden]{display:none!important}
+@media(hover:hover){a:hover,summary:hover,.row button:hover{color:var(--t)}.opt:hover{border-color:var(--t)}.posterLabel:hover{background:var(--t)}}
+@media(max-width:950px){body{max-width:710px;padding-inline:max(19px,env(safe-area-inset-left))}header{height:64px;margin-bottom:24px}main{display:flex;flex-direction:column;align-items:stretch}.heading{margin-bottom:18px}
+.heading p{font-size:16px;max-width:none}.mast{font-size:11px}h1{font-size:42px;margin:5px 0 7px}.by{font-size:15px;gap:10px}.by em{font-size:17px;padding-right:10px}.counter{font-size:14px;gap:9px}
+.choices{margin:0;padding-top:16px}.choices p{margin:6px 0 14px;font-size:14px}.opt{padding:13px 9px}
+#caption{font-size:18px;min-height:4.65em;padding-inline:4%}.posterLabel{font-size:14px;padding:10px 16px}
+.transport{gap:8px;padding:0 13px 2px 4px;height:45px}time{font-size:12px}.row{font-size:14px;min-height:49px}
+h2{font-size:24px}.more{display:flex;flex-direction:column-reverse;align-items:stretch;gap:12px;margin-top:14px;padding:18px 0 12px}.next img{width:90px}.links{justify-content:space-between;font-size:14px;gap:10px}
+footer{padding-top:18px}}
+@media(max-width:520px){.player{margin:0 -19px;border-radius:0}.by{font-size:14px}.counter{gap:5px}.counter .n{display:none}.next strong{font-size:23px}#caption{font-size:17px}header{margin-bottom:18px;height:57px}.tweak{margin-top:16px}.transport{padding-right:18px}}
+@media(max-width:370px){.opt{font-size:13px;gap:5px}.by em{display:none}.links{font-size:13px}h1{font-size:36px}#caption{font-size:15.5px}}
+@media(orientation:landscape) and (max-height:540px){.player{margin:auto;max-width:min(100%,145vh)}#caption{min-height:4.2em;font-size:16px}.screen img{height:61dvh}.studio{scroll-margin-top:2px}}
+</style>
+</head>
+<body>
+<header><div class="by"><em>Two scenes</em> John Kim</div><a class="counter" href="/takes/road/"><span class="n mast">02</span> Rte 01 <span class="arrow">→</span></a></header>
+<main>
+<div class="heading"><div class="mast">01 &nbsp; / &nbsp; Page 73</div><h1>The Trumpeter</h1><p>Jason tells his father he’s quitting math class. Then he tells him why.</p></div>
+<section class="studio" aria-label="Silent storyboard player">
+<div class="player" data-mode="ready">
+<button class="screen" aria-label="Play scene"><img id="still" alt="Father and son face each other across an empty place at dinner." src="/trumpeter/frames/j7.jpg" width="816" height="459"><span class="posterLabel">Play cut A</span></button>
+<div id="caption"><b hidden></b><span>Silent storyboard</span></div>
+<div class="transport"><button class="go" aria-label="Play"></button><input id="seek" type="range" min="0" max="20" value="0" step=".01" aria-label="Scene position"><time>0:00</time></div>
+</div>
+<div class="row"><button id="jump">From Dad’s question</button><button id="share">Share cut A ↗</button></div>
+<div id="copyFallback" hidden><label>Link to this cut <input type="text" readonly></label></div>
+</section>
+<div class="choices">
+<h2>How long do you give him to answer?</h2><p>Dad asks twice. Only the pause changes.</p>
+<div class="options"><button class="opt" id="a" aria-pressed="true"><strong>A</strong> Right away</button><button class="opt" id="b" aria-pressed="false"><strong>B</strong> Wait a beat</button></div>
+<div class="tweak"><label for="delay">Set your own pause</label><output for="delay" id="delayLabel">0.15 s</output><input type="range" id="delay" min="0" max="4" step=".05" value=".15" aria-label="Pause before the second question in seconds"></div>
+</div>
+<details><summary>Read the seven lines</summary><div class="script"><div><b>Jason</b>Dad... I’ve been taking trumpet lessons. That’s what I want to do. I want to play the trumpet.</div><div><b>Han</b>Trumpet lessons?</div><div><b>Jason</b>Yeah, and I’m good, dad. I-</div><div><b>Han</b>How’d you pay for trumpet lessons?</div><div><b>Jason</b>I- uh.</div><div><b>Han</b>How’d you pay for trumpet lessons?</div><div><b>Jason</b>With the money for my college.</div></div></details>
+</main>
+<section class="more" aria-label="More">
+<div class="links"><a href="/trumpeter/">Full storyboard</a><a href="/trumpeter/story/#T23">Filmstrip</a><a href="/projects/story-spine/play/">Try Story Spine</a></div>
+<a class="next" href="/takes/road/"><img alt="" src="/rte01/frames/r01x1.jpg"><div><div class="mast">Up next</div><strong>Rte 01</strong></div><span class="arrow">→</span></a>
+</section>
+<footer>Screenplay by John Kim · AI storyboard stills</footer>
+<script>
+'use strict';
+const shots=[["j6", 5.95, "Jason", "Dad... I’ve been taking trumpet lessons. That’s what I want to do. I want to play the trumpet."], ["q6", 1.65, "Han", "Trumpet lessons?"], ["j6", 2.4, "Jason", "Yeah, and I’m good, dad. I-"], ["j7", 2.5, "Han", "How’d you pay for trumpet lessons?"], ["j7", 1.1, "Jason", "I- uh."], ["j7", 2.5, "Han", "How’d you pay for trumpet lessons?"], ["j7", 3.1, "Jason", "With the money for my college."]],film='trumpeter', $=x=>document.querySelector(x);
+const player=$('.player'),screen=$('.screen'),picture=$('#still'),ctrl=$('.go'),seek=$('#seek'),delay=$('#delay'),a=$('#a'),b=$('#b'),share=$('#share'),jump=$('#jump'),poster=$('.posterLabel'),speaker=$('#caption b'),caption=$('#caption span');
+const frames=new Map();
+for(const [id] of shots)if(!frames.has(id)){
+ const image=new Image(); image.src='/'+film+'/frames/'+id+'.jpg'; frames.set(id,image)
+}
+const clip=t=>Math.max(0,Math.min(duration,t));
+const clock=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
+const tint=el=>el.style.setProperty('--pos',(el.value/el.max*100)+'%');
+let pos=0,started=0,loop,mode='ready',version='A',duration=0,marks=[],shareTimer=0;
+function label(){
+ share.textContent='Share '+(version?'cut '+version:'my cut')+' ↗';
+}
+function select(cut){
+ clearTimeout(shareTimer);$('#copyFallback').hidden=true;
+ if(delay){
+  if(cut==='A')delay.value=.15;
+  if(cut==='B')delay.value=1.85;
+  const n=+delay.value;version=n===.15?'A':n===1.85?'B':'';
+  $('#delayLabel').textContent=n.toFixed(2)+' s';tint(delay);
+ }else version=cut;
+ a.setAttribute('aria-pressed',version==='A');b.setAttribute('aria-pressed',version==='B');
+ label();
+ duration=0;marks=[];
+ shots.forEach((s,i)=>{marks.push(duration);duration+=s[1];if(i===4&&delay)duration+=Number(delay.value)});
+ seek.max=duration.toFixed(2);duration=Number(seek.max);
+ poster.textContent=version?'Play cut '+version:'Play my cut';
+}
+function state(to){
+ mode=to;player.dataset.mode=to;
+ const say=mode==='play'?'Pause':mode==='end'?'Replay':mode==='ready'?poster.textContent:'Resume';
+ for(const el of [screen,ctrl])el.setAttribute('aria-label',say+(el===screen?' scene':''));
+ if(mode==='end')poster.textContent='Replay'+(version?' '+version:'');
+}
+function show(t){
+ pos=clip(t);
+ const i=marks.findLastIndex(v=>v<=pos),[id,len,who,line]=shots[i];
+ if(mode!=='ready'){
+  if(picture.src!==frames.get(id).src){picture.src=frames.get(id).src;picture.alt='The Trumpeter · '+(delay?'Line ':'Shot ')+(i+1)}
+  let text=line;
+  if(delay&&i===0)text=pos<2.5?line.slice(0,line.indexOf(' That')):line.slice(line.indexOf(' That')+1);
+  if((delay&&i===4&&pos>=marks[i]+len)||(!delay&&i===shots.length-1&&version==='A'))text='';
+  if(caption.textContent!==text)caption.textContent=text;
+  if(speaker.textContent!==who)speaker.textContent=who;
+  speaker.hidden=!who||!text;
+ }
+ seek.value=pos;tint(seek);
+ const time=clock(pos>=duration?Math.ceil(duration):pos)+' / '+clock(Math.ceil(duration));
+ if($('time').textContent!==time)$('time').textContent=time;
+ seek.setAttribute('aria-valuetext',pos.toFixed(1)+' seconds');
+}
+function pause(){
+ cancelAnimationFrame(loop);if(mode==='play')state('pause')
+}
+function tick(){
+ if(mode!=='play')return;
+ show((performance.now()-started)/1000);
+ if(pos>=duration){state('end');return}
+ loop=requestAnimationFrame(tick)
+}
+function play(t){
+ pause();state('play');started=performance.now()-t*1000;tick();
+ const r=player.getBoundingClientRect();
+ if(r.top<0||r.bottom>innerHeight)player.scrollIntoView({block:'center',behavior:'instant'})
+}
+function toggle(){if(mode==='play')pause();else play(pos>=duration?0:pos)}
+screen.onclick=ctrl.onclick=toggle;
+const changePoint=()=>marks[delay?3:shots.length-2];
+a.onclick=b.onclick=event=>{select(event.currentTarget===a?'A':'B');play(0)};
+jump.onclick=()=>play(changePoint());
+seek.oninput=()=>{pause();state('pause');show(Number(seek.value))};
+if(delay){
+ delay.oninput=()=>{pause();select('');state('pause');show(changePoint())};
+ delay.onchange=()=>play(changePoint());
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('pagehide',pause);
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,button,summary,a'))return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();pause();state('pause');
+  show(e.key==='ArrowRight'?(marks.find(x=>x>pos+.01)??duration):([...marks].reverse().find(x=>x<pos-.01)??0))
+ }
+});
+share.onclick=async()=>{
+ pause();const url=location.origin+location.pathname+(version?(version==='B'?'#b':''):'#pause='+Number(delay.value).toFixed(2));
+ try{
+  if(navigator.share){await navigator.share({title:'The Trumpeter',url});return}
+  await navigator.clipboard.writeText(url);share.textContent='Link copied';clearTimeout(shareTimer);shareTimer=setTimeout(label,2200)
+ }catch(e){
+  if(e.name==='AbortError')return;
+  const input=$('#copyFallback input');$('#copyFallback').hidden=false;input.value=url;input.focus();input.select()
+ }
+};
+function load(){
+ pause();const hash=location.hash.toLowerCase();
+ if(delay&&/^#pause=[0-4](?:[.][0-9]{1,2})?$/.test(hash)){
+  delay.value=hash.split('=')[1];select('')
+ }else select(hash==='#b'?'B':'A');
+ picture.src='/trumpeter/frames/j7.jpg';picture.alt='Father and son face each other across an empty place at dinner.';caption.textContent='Silent storyboard';speaker.hidden=true;state('ready');show(0);
+}
+window.addEventListener('hashchange',load);load();
+</script>
+</body>
+</html>
